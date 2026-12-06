@@ -266,6 +266,7 @@
             <li><code>0.0.0.0</code> bindings, cleartext <code>http://</code>, <code>~/.ssh</code> / <code>~/.aws</code> / <code>/</code> mounts</li>
             <li>Prompt-injection &amp; tool-poisoning instructions in config metadata</li>
           </ul>
+          <a class="card-link" href="/mcp-security-scanner.html">Open dedicated MCP Security Scanner (18 rules) &rarr;</a>
         </section>
 
         <section class="card">
@@ -281,6 +282,7 @@
             <li>Missing <code>errorWorkflow</code>, <code>retryOnFail</code>, <code>timeout</code>, <code>executionTimeout</code></li>
             <li>SQL injection, runaway LLM loops, <code>meta.instanceId</code> &amp; <code>pinData</code> leaks</li>
           </ul>
+          <a class="card-link" href="/n8n-workflow-security-audit.html">Open dedicated n8n Workflow Auditor (20 rules) &rarr;</a>
         </section>
 
         <section class="card">
@@ -296,6 +298,7 @@
             <li>Plaintext secrets in <code>environment</code> &amp; missing <code>N8N_ENCRYPTION_KEY</code></li>
             <li>Missing <code>healthcheck</code>, <code>restart</code>, <code>mem_limit</code>, <code>user</code>, <code>no-new-privileges</code></li>
           </ul>
+          <a class="card-link" href="/docker-compose-security-checker.html">Open dedicated Docker Compose Checker (18 rules) &rarr;</a>
         </section>
       </div>
 
@@ -402,10 +405,13 @@
     <footer class="site-footer">
       <div class="wrap footer-row">
         <div>
-          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
           <a href="mailto:support@oriancy.com">support@oriancy.com</a>
         </div>
         <div class="footer-links">
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/support.html">Support &amp; Docs</a>
         </div>

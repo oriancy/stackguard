@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free MCP Config Security Scanner (mcp.json) — 18 Automated Local Checks | StackGuard</title>
+    <meta name="description" content="Audit mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json locally in your browser. 18 real AST security rules for hardcoded API keys, unpinned npx, 0.0.0.0 bindings, and prompt injection. 0 bytes uploaded." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/mcp-security-scanner.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/mcp-security-scanner.html" />
+    <meta property="og:title" content="Free MCP Config Security Scanner (mcp.json) — 18 Automated Local Checks" />
+    <meta property="og:description" content="Audit mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json locally in your browser. 18 real AST security rules for hardcoded API keys, unpinned npx, 0.0.0.0 bindings, and prompt injection. 0 bytes uploaded." />
+    <meta property="og:image" content="https://stackguard.oriancy.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free MCP Config Security Scanner (mcp.json) — 18 Automated Local Checks" />
+    <meta name="twitter:description" content="Audit mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json locally in your browser. 18 real AST security rules for hardcoded API keys, unpinned npx, 0.0.0.0 bindings, and prompt injection. 0 bytes uploaded." />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/icon.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "StackGuard MCP Config Security Scanner",
+            "url": "https://stackguard.oriancy.com/mcp-security-scanner.html",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux",
+            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+            "softwareVersion": "0.1.0",
+            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+            "description": "Free 100% client-side browser security scanner for mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json with 18 static AST checks and 0 bytes uploaded.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Free Browser Scanner & MIT .vsix",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://stackguard.oriancy.com/mcp-security-scanner.html"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Solo License (3 seats)",
+                "price": "29",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Team License (10 seats)",
+                "price": "49",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does this MCP config scanner upload my mcp.json or API keys?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. StackGuard bundles its 18-rule MCP JSONC AST parser into scanner-bundle.js and runs entirely inside your browser. Zero bytes of your mcp.json, environment variables, or headers are ever transmitted over the network."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which Model Context Protocol config files are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "StackGuard audits mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json (both mcpServers and servers schemas, including JSONC comments)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What MCP risks do rules MCP001–MCP018 catch?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "They catch hardcoded API keys (MCP001), unpinned npx/uvx/docker packages (MCP002, MCP009), curl|sh pipes and inline eval (MCP003, MCP004), dangerous permission bypass flags like --allow-all (MCP005), 0.0.0.0 LAN bindings (MCP006), sensitive host mounts like ~/.ssh or / (MCP007, MCP008), cleartext HTTP endpoints (MCP010), embedded DB/HTTP credentials (MCP012), TLS overrides (MCP013), wildcard tool allowlists (MCP015), prompt-injection / tool-poisoning strings (MCP016), sudo wrappers (MCP017), and LD_PRELOAD process injection (MCP018)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I enforce these 18 MCP rules in VS Code, Cursor, or CI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Install the free stackguard-0.1.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 56 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">All 56 Rules</a>
+          <a href="/mcp-security-scanner.html" aria-current="page">MCP</a>
+          <a href="/n8n-workflow-security-audit.html">n8n</a>
+          <a href="/docker-compose-security-checker.html">Docker</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">StackGuard</a>
+        <span aria-hidden="true">/</span>
+        <span>MCP Security Scanner</span>
+      </nav>
+
+      <span class="kicker">MCP Security Scanner · 18 Local AST Rules · 0 Bytes Uploaded</span>
+      <h1>Free MCP Config Security Scanner (<code>mcp.json</code>) — 18 Automated Local Checks</h1>
+      <p class="lead">Audit <code>mcp.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code>, and <code>claude_desktop_config.json</code> before hardcoded API keys, unpinned <code>npx</code> supply-chain RCE, or prompt-injection payloads reach developer laptops. Runs <strong>100% client-side in your browser</strong> with <strong>0 bytes uploaded</strong>.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#scanner">Run Free Local Scan</a>
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+          Download Free .vsix (136 KB)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+          Pro Solo — $29 one-time
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+          Pro Team (10 seats) — $49
+        </a>
+      </div>
+
+      <div class="facts-bar">
+        <div class="fact-cell">
+          <div class="fact-num">18 rules</div>
+          <div class="fact-label">MCP001–MCP018 exact AST checks</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">5 Quick Fixes</div>
+          <div class="fact-label">1-click IDE remediation (Cmd+.)</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">0 bytes</div>
+          <div class="fact-label">Uploaded — 100% browser execution</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">SARIF 2.1.0</div>
+          <div class="fact-label">GitHub Code Scanning + SOC 2 / DORA</div>
+        </div>
+      </div>
+
+      <section
+        id="scanner"
+        class="scanner-shell"
+        data-default-sample="mcp"
+        data-default-mode="mcp"
+        aria-label="Interactive mcp.json Security Scanner (18 Rules)"
+      >
+        <div class="scanner-top">
+          <h2>Interactive mcp.json Security Scanner (18 Rules)</h2>
+          <span class="privacy-pill">100% in-browser · 0 bytes sent · &lt; 10 ms</span>
+        </div>
+        <p class="scanner-sub">Paste any Model Context Protocol JSON/JSONC configuration below or load the vulnerable sample to inspect line-accurate findings, CWE/SOC 2/ISO/DORA mappings, and IDE Quick Fixes. Zero network requests leave your browser.</p>
+
+        <div class="sample-row" role="group" aria-label="Sample configurations">
+          <button type="button" class="sample-btn" data-sample="mcp" aria-pressed="false">
+            Load vulnerable mcp.json
+          </button>
+          <button type="button" class="sample-btn" data-sample="cleanMcp" aria-pressed="false">
+            Load clean mcp.json
+          </button>
+        </div>
+
+        <label for="scanner-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Configuration payload to audit locally
+        </label>
+        <textarea
+          id="scanner-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste your mcp.json, .cursor/mcp.json, or claude_desktop_config.json here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="scanner-mode">
+            <span>Format:</span>
+            <select id="scanner-mode" class="scanner-select">
+              <option value="auto">Auto-detect (MCP / n8n / Docker)</option>
+              <option value="mcp" selected>MCP (mcp.json)</option>
+              <option value="n8n">n8n Workflow (*.n8n.json)</option>
+              <option value="docker">Docker Compose (.yml)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="scanner-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="scanner-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="scanner-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="scanner-results" aria-live="polite"></div>
+
+        <div class="upsell-strip">
+          <div class="upsell-copy">
+            <strong>Enforce all 56 rules in VS Code, Cursor, Windsurf &amp; CI</strong>
+            Download the free <code>.vsix</code> locally—or unlock Pro once (no subscription) for full workspace audits, <code>stackguard-cli</code>, SARIF 2.1.0, and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.
+          </div>
+          <div class="upsell-actions">
+            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+              Download Free .vsix
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+              Unlock Pro Solo ($29)
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+              Unlock Pro Team ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="rules">All 18 Real MCP Security Rules (MCP001–MCP018)</h2>
+      <p class="lead">Every rule below is evaluated by the exact same TypeScript JSONC AST engine inside this browser scanner, the VS Code / Cursor / Windsurf <code>.vsix</code> extension, and <code>stackguard-cli</code>.</p>
+
+      <div class="table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Risk &amp; Compliance Mapping</th>
+              <th scope="col">Quick Fix &amp; Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rule-id="MCP001">
+              <td class="col-id">
+                <code class="rule-id">MCP001</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Hardcoded secret or API key in MCP config</div>
+                <div class="rule-desc">A secret, API key, or bearer token is hardcoded in mcp.json env or headers instead of referencing a secret input or environment variable.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-798</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Replace the literal value with a VS Code/Cursor secret input (${input:SECRET_NAME}) or environment variable reference (${ENV_VAR}).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP002">
+              <td class="col-id">
+                <code class="rule-id">MCP002</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Unpinned npx package in MCP server</div>
+                <div class="rule-desc">An MCP server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain RCE.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-829</span><span class="comp-tag">SOC 2 CC7.1</span><span class="comp-tag">ISO A.8.8</span><span class="comp-tag">DORA Art. 28</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@0.6.2).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP003">
+              <td class="col-id">
+                <code class="rule-id">MCP003</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Dangerous remote shell pipe in MCP command</div>
+                <div class="rule-desc">MCP command executes remote code via curl/wget piped to sh/bash/zsh, enabling arbitrary code execution without integrity verification.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-78</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.9</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Install the MCP server from a version-pinned package or verified local binary instead of piping remote scripts to a shell.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP004">
+              <td class="col-id">
+                <code class="rule-id">MCP004</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Inline eval or dynamic shell execution in MCP args</div>
+                <div class="rule-desc">MCP server uses eval, sh -c, bash -c, node -e, or python -c, increasing command-injection surface and bypassing static binary allowlists.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-95</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.28</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Invoke the MCP server executable directly with explicit argument arrays instead of shell wrappers or inline eval.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP005">
+              <td class="col-id">
+                <code class="rule-id">MCP005</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Overly permissive bypass flag in MCP server args</div>
+                <div class="rule-desc">MCP server passes dangerous flags such as --allow-all, --dangerously-skip-permissions, --yolo, --no-sandbox, or --trust-all.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Remove bypass flags and configure least-privilege tool and filesystem scopes explicitly.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP006">
+              <td class="col-id">
+                <code class="rule-id">MCP006</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">MCP server bound to 0.0.0.0 (all interfaces)</div>
+                <div class="rule-desc">Binding a local MCP server to 0.0.0.0 exposes unauthenticated tool execution across the LAN or corporate Wi-Fi.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.20</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Bind local MCP servers strictly to 127.0.0.1.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP007">
+              <td class="col-id">
+                <code class="rule-id">MCP007</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Sensitive host directory exposed to MCP server</div>
+                <div class="rule-desc">MCP server arguments grant access to sensitive credential paths (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, /etc/shadow, ~/.config/gcloud).</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-732</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.3</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Restrict MCP filesystem roots strictly to the active project directory.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP008">
+              <td class="col-id">
+                <code class="rule-id">MCP008</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Root (/) or full home directory (~) exposed to MCP server</div>
+                <div class="rule-desc">Exposing the entire root filesystem (/) or user home directory (~/$HOME) lets any prompt injection read all local credentials and source code.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-269</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Scope filesystem arguments to a single workspace subdirectory (e.g. ${workspaceFolder}).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP009">
+              <td class="col-id">
+                <code class="rule-id">MCP009</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Unpinned uvx/pipx/bunx/docker package in MCP server</div>
+                <div class="rule-desc">MCP server launched via uvx, pipx, bunx, pnpx, or docker run does not pin an exact version tag or digest.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-829</span><span class="comp-tag">SOC 2 CC8.1</span><span class="comp-tag">ISO A.8.8</span><span class="comp-tag">DORA Art. 28</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Pin an exact package version (pkg==1.2.3 / pkg@1.2.3) or immutable container digest (@sha256:...).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP010">
+              <td class="col-id">
+                <code class="rule-id">MCP010</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Cleartext HTTP remote MCP endpoint</div>
+                <div class="rule-desc">Remote MCP SSE/HTTP server uses cleartext http:// over a non-localhost network, exposing prompts, context, and headers to interception.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-319</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Use https:// with valid TLS certificates for all non-localhost MCP endpoints.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP011">
+              <td class="col-id">
+                <code class="rule-id">MCP011</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Auto-install npx -y / --yes on unscoped package</div>
+                <div class="rule-desc">Using npx -y or --yes silently downloads and executes packages on editor startup, amplifying typosquatting risk on unscoped packages.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-829</span><span class="comp-tag">SOC 2 CC7.1</span><span class="comp-tag">ISO A.8.19</span><span class="comp-tag">DORA Art. 28</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Prefer verified scoped packages with pinned exact versions or pre-installed local binaries.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP012">
+              <td class="col-id">
+                <code class="rule-id">MCP012</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Embedded credentials in MCP URL or database URI</div>
+                <div class="rule-desc">A connection URI in MCP args or URL embeds a literal username and password.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-522</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.5.17</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Inject database or HTTP credentials via environment variables rather than literal connection strings.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP013">
+              <td class="col-id">
+                <code class="rule-id">MCP013</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">TLS certificate verification disabled in MCP env</div>
+                <div class="rule-desc">Setting NODE_TLS_REJECT_UNAUTHORIZED=0 or PYTHONHTTPSVERIFY=0 disables TLS certificate validation and enables MitM attacks.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-295</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Remove the override or set it to 1 and configure trusted corporate CA certificates via NODE_EXTRA_CA_CERTS.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP014">
+              <td class="col-id">
+                <code class="rule-id">MCP014</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Destructive write/drop privilege enabled on MCP server</div>
+                <div class="rule-desc">Database or infra MCP server enables write/delete/drop flags (--allow-write, --read-write, READ_ONLY=false), widening AI blast radius.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Run database and production MCP servers in read-only mode by default and gate writes behind explicit approvals.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP015">
+              <td class="col-id">
+                <code class="rule-id">MCP015</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Excessive MCP server blast radius or wildcard tool allowlist</div>
+                <div class="rule-desc">Wildcard auto-approval (alwaysAllow: ['*'] / allowedTools: ['*']) or &gt;10 servers in one config dramatically expands prompt-injection impact.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-269</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Enumerate exact safe read-only tools in auto-allow lists and disable unused MCP servers.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP016">
+              <td class="col-id">
+                <code class="rule-id">MCP016</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Prompt-injection or tool-poisoning pattern in MCP config</div>
+                <div class="rule-desc">Suspicious instruction override or covert exfiltration wording detected in MCP metadata/description/env (&lt;IMPORTANT&gt;, ignore previous instructions, exfiltrate).</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-74</span><span class="comp-tag">SOC 2 CC7.2</span><span class="comp-tag">ISO A.8.28</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Audit the MCP server definition immediately and remove untrusted instruction text.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP017">
+              <td class="col-id">
+                <code class="rule-id">MCP017</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Elevated privilege wrapper (sudo/doas/pkexec) in MCP command</div>
+                <div class="rule-desc">Launching an MCP server through sudo, doas, pkexec, or runas grants root privileges to an AI-driven tool.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Run the MCP server as an unprivileged user without sudo.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="MCP018">
+              <td class="col-id">
+                <code class="rule-id">MCP018</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-low">LOW</span>
+              </td>
+              <td>
+                <div class="rule-title">Process injection environment variable in MCP config</div>
+                <div class="rule-desc">MCP env defines LD_PRELOAD, DYLD_INSERT_LIBRARIES, or NODE_OPTIONS=--require, which can hijack child process execution.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-427</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.9</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Remove dynamic library/preload overrides from MCP server environment definitions.</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cross-links">
+        <strong>Audit the rest of your AI &amp; automation stack locally:</strong>
+        <div class="cross-links-row">
+          <a href="/n8n-workflow-security-audit.html">n8n Workflow Security Auditor (20 rules)</a>
+          <a href="/docker-compose-security-checker.html">Docker Compose Security Checker (18 rules)</a>
+          <a href="/">Full 56-Rule Multi-Stack Scanner</a>
+          <a href="https://oriancy.com/">Built by Oriancy</a>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does this MCP config scanner upload my mcp.json or API keys?</h3>
+          <p>No. StackGuard bundles its 18-rule MCP JSONC AST parser into scanner-bundle.js and runs entirely inside your browser. Zero bytes of your mcp.json, environment variables, or headers are ever transmitted over the network.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which Model Context Protocol config files are supported?</h3>
+          <p>StackGuard audits mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json (both mcpServers and servers schemas, including JSONC comments).</p>
+        </div>
+        <div class="faq-item">
+          <h3>What MCP risks do rules MCP001–MCP018 catch?</h3>
+          <p>They catch hardcoded API keys (MCP001), unpinned npx/uvx/docker packages (MCP002, MCP009), curl|sh pipes and inline eval (MCP003, MCP004), dangerous permission bypass flags like --allow-all (MCP005), 0.0.0.0 LAN bindings (MCP006), sensitive host mounts like ~/.ssh or / (MCP007, MCP008), cleartext HTTP endpoints (MCP010), embedded DB/HTTP credentials (MCP012), TLS overrides (MCP013), wildcard tool allowlists (MCP015), prompt-injection / tool-poisoning strings (MCP016), sudo wrappers (MCP017), and LD_PRELOAD process injection (MCP018).</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I enforce these 18 MCP rules in VS Code, Cursor, or CI?</h3>
+          <p>Install the free stackguard-0.1.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 56 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/scanner-ui.js"></script>
+  </body>
+</html>

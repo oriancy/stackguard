@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free n8n Workflow Security Auditor (*.n8n.json) — 20 Automated Checks, 0 Upload | StackGuard</title>
+    <meta name="description" content="Audit exported n8n workflow JSON files locally in your browser with 20 static security and reliability rules. Catch unauthenticated webhooks, command/SQL injection, hardcoded tokens, TLS bypass, and missing errorWorkflow. 0 bytes uploaded." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/n8n-workflow-security-audit.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/n8n-workflow-security-audit.html" />
+    <meta property="og:title" content="Free n8n Workflow Security Auditor (*.n8n.json) — 20 Automated Checks, 0 Upload" />
+    <meta property="og:description" content="Audit exported n8n workflow JSON files locally in your browser with 20 static security and reliability rules. Catch unauthenticated webhooks, command/SQL injection, hardcoded tokens, TLS bypass, and missing errorWorkflow. 0 bytes uploaded." />
+    <meta property="og:image" content="https://stackguard.oriancy.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free n8n Workflow Security Auditor (*.n8n.json) — 20 Automated Checks, 0 Upload" />
+    <meta name="twitter:description" content="Audit exported n8n workflow JSON files locally in your browser with 20 static security and reliability rules. Catch unauthenticated webhooks, command/SQL injection, hardcoded tokens, TLS bypass, and missing errorWorkflow. 0 bytes uploaded." />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/icon.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "StackGuard n8n Workflow Security Auditor",
+            "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux",
+            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+            "softwareVersion": "0.1.0",
+            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+            "description": "Free 100% local browser security auditor for exported n8n workflow JSON files with 20 automated AST rules and zero data upload.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Free Browser Scanner & MIT .vsix",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Solo License (3 seats)",
+                "price": "29",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Team License (10 seats)",
+                "price": "49",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are my n8n workflows or credentials ever sent to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never. All 20 n8n AST checks execute strictly inside your browser tab via scanner-bundle.js. Zero bytes of your workflow JSON, webhook URLs, or expressions ever leave your machine."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I export a workflow from n8n to audit it here?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open your workflow in n8n, open the top-right menu, and select Download (or copy all nodes). Paste the exported JSON into the scanner above, or commit it to Git and audit automatically with the StackGuard VS Code/Cursor extension or stackguard-cli."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which n8n vulnerabilities and reliability gaps are checked?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "StackGuard checks 20 exact rules (N8N001–N8N020): unauthenticated webhooks, Execute Command OS injection, Code node eval/child_process, allowUnauthorizedCerts TLS bypass, hardcoded tokens, missing errorWorkflow/retryOnFail/timeout/executionTimeout, leaked meta.instanceId and pinData, $env secret exposure in URLs/responses, SQL injection, deprecated Function nodes, unbounded LLM loops, raw webhook responses, disabled error logging, cleartext HTTP, silent continueOnFail, and wildcard CORS."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I automate n8n workflow audits in GitHub Actions?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. With StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh), run stackguard-cli on every pull request to emit SARIF 2.1.0 directly into GitHub Code Scanning and generate SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">All 56 Rules</a>
+          <a href="/mcp-security-scanner.html">MCP</a>
+          <a href="/n8n-workflow-security-audit.html" aria-current="page">n8n</a>
+          <a href="/docker-compose-security-checker.html">Docker</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">StackGuard</a>
+        <span aria-hidden="true">/</span>
+        <span>n8n Workflow Security Auditor</span>
+      </nav>
+
+      <span class="kicker">n8n Security Auditor · 20 Local AST Rules · 0 Bytes Uploaded</span>
+      <h1>Free n8n Workflow Security Auditor (<code>*.n8n.json</code>) — 20 Automated Checks, 0 Upload</h1>
+      <p class="lead">Inspect exported <code>*.n8n.json</code> workflows directly in your browser before unauthenticated webhooks, <code>Execute Command</code> OS injection, SQL injection, TLS bypasses, or leaked <code>pinData</code> / <code>$env</code> secrets reach production. Runs <strong>100% locally with 0 bytes uploaded</strong>.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#scanner">Run Free Local Scan</a>
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+          Download Free .vsix (136 KB)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+          Pro Solo — $29 one-time
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+          Pro Team (10 seats) — $49
+        </a>
+      </div>
+
+      <div class="facts-bar">
+        <div class="fact-cell">
+          <div class="fact-num">20 rules</div>
+          <div class="fact-label">N8N001–N8N020 security &amp; reliability</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">9 Quick Fixes</div>
+          <div class="fact-label">1-click IDE remediation (Cmd+.)</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">0 bytes</div>
+          <div class="fact-label">Uploaded — runs locally in browser</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">SOC 2 / DORA</div>
+          <div class="fact-label">Auditor-ready Markdown + SARIF 2.1.0</div>
+        </div>
+      </div>
+
+      <section
+        id="scanner"
+        class="scanner-shell"
+        data-default-sample="n8n"
+        data-default-mode="n8n"
+        aria-label="Interactive n8n Workflow Security Auditor (20 Rules)"
+      >
+        <div class="scanner-top">
+          <h2>Interactive n8n Workflow Security Auditor (20 Rules)</h2>
+          <span class="privacy-pill">100% in-browser · 0 bytes sent · &lt; 10 ms</span>
+        </div>
+        <p class="scanner-sub">Paste any exported n8n workflow JSON below—or load the vulnerable n8n sample in 1 click—to see exact node lines, CWE / SOC 2 / ISO 27001 / DORA mappings, and recommended fixes. Verify in DevTools Network: zero outbound requests.</p>
+
+        <div class="sample-row" role="group" aria-label="Sample configurations">
+          <button type="button" class="sample-btn" data-sample="n8n" aria-pressed="false">
+            Load vulnerable n8n workflow
+          </button>
+        </div>
+
+        <label for="scanner-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Configuration payload to audit locally
+        </label>
+        <textarea
+          id="scanner-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste your exported n8n workflow JSON (*.n8n.json) here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="scanner-mode">
+            <span>Format:</span>
+            <select id="scanner-mode" class="scanner-select">
+              <option value="auto">Auto-detect (MCP / n8n / Docker)</option>
+              <option value="mcp">MCP (mcp.json)</option>
+              <option value="n8n" selected>n8n Workflow (*.n8n.json)</option>
+              <option value="docker">Docker Compose (.yml)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="scanner-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="scanner-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="scanner-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="scanner-results" aria-live="polite"></div>
+
+        <div class="upsell-strip">
+          <div class="upsell-copy">
+            <strong>Enforce all 56 rules in VS Code, Cursor, Windsurf &amp; CI</strong>
+            Download the free <code>.vsix</code> locally—or unlock Pro once (no subscription) for full workspace audits, <code>stackguard-cli</code>, SARIF 2.1.0, and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.
+          </div>
+          <div class="upsell-actions">
+            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+              Download Free .vsix
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+              Unlock Pro Solo ($29)
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+              Unlock Pro Team ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="rules">All 20 Real n8n Security &amp; Reliability Rules (N8N001–N8N020)</h2>
+      <p class="lead">Every check below runs deterministically over your n8n JSON AST in this browser auditor, the free VS Code / Cursor / Windsurf extension, and <code>stackguard-cli</code>.</p>
+
+      <div class="table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Risk &amp; Compliance Mapping</th>
+              <th scope="col">Quick Fix &amp; Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rule-id="N8N001">
+              <td class="col-id">
+                <code class="rule-id">N8N001</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Unauthenticated n8n Webhook trigger</div>
+                <div class="rule-desc">Webhook node has authentication set to 'none' or omitted, allowing anyone on the internet to trigger the workflow.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-306</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.5</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Enable Header Auth, Basic Auth, or JWT Auth on the Webhook node (and validate HMAC signatures for third-party webhooks).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N002">
+              <td class="col-id">
+                <code class="rule-id">N8N002</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Command injection in n8n Execute Command node</div>
+                <div class="rule-desc">Execute Command node interpolates dynamic n8n expressions (={{ ... }}) directly into a shell command without strict sanitization.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-78</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.28</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Avoid Execute Command on untrusted inputs; validate against a strict allowlist in a Code node or pass parameters safely.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N003">
+              <td class="col-id">
+                <code class="rule-id">N8N003</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Dangerous dynamic execution in n8n Code/Function node</div>
+                <div class="rule-desc">Code/Function node invokes eval(), new Function(), child_process, or raw filesystem writes, risking sandbox escape or RCE.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-95</span><span class="comp-tag">SOC 2 CC7.1</span><span class="comp-tag">ISO A.8.28</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Replace dynamic eval/child_process calls with pure JavaScript transforms and typed n8n nodes.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N004">
+              <td class="col-id">
+                <code class="rule-id">N8N004</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">TLS certificate verification disabled (allowUnauthorizedCerts)</div>
+                <div class="rule-desc">Node sets allowUnauthorizedCerts: true, accepting self-signed or attacker-forged TLS certificates.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-295</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Set allowUnauthorizedCerts to false and install trusted CA certificates on the n8n host.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N005">
+              <td class="col-id">
+                <code class="rule-id">N8N005</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Hardcoded API key or Bearer token in n8n workflow JSON</div>
+                <div class="rule-desc">A literal API key, Bearer token, or password is stored inside node parameters instead of n8n Credentials or $env.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-798</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.5.17</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Store secrets in n8n Credentials (encrypted with N8N_ENCRYPTION_KEY) or reference {{ $env.SECRET_NAME }}.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N006">
+              <td class="col-id">
+                <code class="rule-id">N8N006</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing errorWorkflow in n8n workflow settings</div>
+                <div class="rule-desc">Workflow settings do not configure an errorWorkflow, causing production failures to go unnoticed without dead-letter handling.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-755</span><span class="comp-tag">SOC 2 CC7.2</span><span class="comp-tag">ISO A.8.15</span><span class="comp-tag">DORA Art. 10</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Assign a dedicated Error Trigger workflow in settings.errorWorkflow to alert and log failed executions.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N007">
+              <td class="col-id">
+                <code class="rule-id">N8N007</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">HTTP Request node missing retryOnFail</div>
+                <div class="rule-desc">External HTTP Request node does not enable retryOnFail, causing transient 429/502/503 errors to drop production jobs.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-755</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.14</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Enable retryOnFail: true with bounded maxTries (e.g. 3) and waitBetweenTries backoff.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N008">
+              <td class="col-id">
+                <code class="rule-id">N8N008</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">HTTP Request node missing explicit timeout</div>
+                <div class="rule-desc">HTTP Request node lacks options.timeout, allowing unresponsive upstreams to hang workflow workers.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-400</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.6</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Set options.timeout (e.g. 15000 ms) on every external HTTP Request node.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N009">
+              <td class="col-id">
+                <code class="rule-id">N8N009</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">n8n meta.instanceId leaked in exported workflow JSON</div>
+                <div class="rule-desc">Exported workflow retains meta.instanceId, leaking the unique fingerprint of the source n8n instance in Git repositories.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-200</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.12</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Strip meta.instanceId before committing or sharing workflow JSON files.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N010">
+              <td class="col-id">
+                <code class="rule-id">N8N010</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Sensitive $env secret exposed in URL query or webhook response</div>
+                <div class="rule-desc">An $env secret/key expression is interpolated into a URL query parameter (logged by proxies/servers) or returned in a Respond to Webhook body.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-598</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.12</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Pass secrets exclusively in encrypted Authorization headers and never echo $env values in webhook responses.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N011">
+              <td class="col-id">
+                <code class="rule-id">N8N011</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">SQL injection risk via expression interpolation in n8n DB node</div>
+                <div class="rule-desc">Database node embeds dynamic expressions (={{ ... }}) directly inside a SQL query string instead of using parameterized queryReplacement.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-89</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.28</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Use positional placeholders ($1, $2 or ?) with options.queryReplacement instead of string interpolation.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N012">
+              <td class="col-id">
+                <code class="rule-id">N8N012</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Deprecated n8n Function / FunctionItem node</div>
+                <div class="rule-desc">Workflow uses legacy n8n-nodes-base.function or functionItem nodes which lack modern Code node isolation and maintenance.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-1104</span><span class="comp-tag">SOC 2 CC8.1</span><span class="comp-tag">ISO A.8.8</span><span class="comp-tag">DORA Art. 8</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Migrate Function/FunctionItem nodes to n8n-nodes-base.code.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N013">
+              <td class="col-id">
+                <code class="rule-id">N8N013</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Unbounded LLM/API loop blast-radius risk in n8n workflow</div>
+                <div class="rule-desc">Workflow pairs a SplitInBatches/loop construct with paid LLM or enrichment API nodes (OpenAI, Anthropic, HTTP) without a rate-limit Wait node or batch cap.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-834</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.6</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Add a Wait/rate-limiter node and enforce a strict maximum item/iteration guard before calling paid LLM/enrichment APIs.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N014">
+              <td class="col-id">
+                <code class="rule-id">N8N014</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Webhook returns allEntries or raw lastNode payload</div>
+                <div class="rule-desc">Webhook node configured with responseData: 'allEntries' or unfiltered lastNode response may leak internal fields or PII to external callers.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-200</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.12</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Use an explicit Respond to Webhook node returning only an allowlisted JSON schema.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N015">
+              <td class="col-id">
+                <code class="rule-id">N8N015</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-low">LOW</span>
+              </td>
+              <td>
+                <div class="rule-title">Error execution logging disabled in n8n settings</div>
+                <div class="rule-desc">settings.saveDataErrorExecution is set to 'none', eliminating forensic evidence when production incidents occur.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-778</span><span class="comp-tag">SOC 2 CC7.2</span><span class="comp-tag">ISO A.8.15</span><span class="comp-tag">DORA Art. 10</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Set saveDataErrorExecution to 'all' for incident investigation and SOC 2 / DORA auditability.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N016">
+              <td class="col-id">
+                <code class="rule-id">N8N016</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Cleartext HTTP endpoint in n8n HTTP Request node</div>
+                <div class="rule-desc">HTTP Request node calls a non-localhost http:// URL in cleartext, exposing payloads and headers on the wire.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-319</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Upgrade the target URL to https://.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N017">
+              <td class="col-id">
+                <code class="rule-id">N8N017</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Silent error swallowing (continueOnFail) on critical n8n node</div>
+                <div class="rule-desc">Node uses legacy continueOnFail: true or continueRegularOutput without routing failures to an error branch, risking silent data corruption.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-390</span><span class="comp-tag">SOC 2 CC7.2</span><span class="comp-tag">ISO A.8.15</span><span class="comp-tag">DORA Art. 10</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Use onError: 'continueErrorOutput' wired to a dedicated error-handling/DLQ branch.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N018">
+              <td class="col-id">
+                <code class="rule-id">N8N018</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing executionTimeout in n8n workflow settings</div>
+                <div class="rule-desc">Workflow does not specify settings.executionTimeout (or sets it &lt;= 0), allowing stuck executions to consume worker slots indefinitely.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-400</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.6</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Set a bounded settings.executionTimeout (e.g. 300 seconds).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N019">
+              <td class="col-id">
+                <code class="rule-id">N8N019</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Wildcard CORS (allowedOrigins: '*') on n8n Webhook</div>
+                <div class="rule-desc">Webhook options.allowedOrigins is set to '*', allowing arbitrary third-party websites to invoke the endpoint from user browsers.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-942</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.20</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Restrict options.allowedOrigins to your explicit frontend origin(s).</div>
+              </td>
+            </tr>
+            <tr data-rule-id="N8N020">
+              <td class="col-id">
+                <code class="rule-id">N8N020</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Pinned sample data (pinData) committed in n8n workflow JSON</div>
+                <div class="rule-desc">Workflow export contains non-empty pinData, which frequently leaks production PII, customer emails, or tokens into source control.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-359</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.11</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Clear pinData before exporting or committing workflows to Git.</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cross-links">
+        <strong>Related local scanners &amp; hardened n8n architecture resources:</strong>
+        <div class="cross-links-row">
+          <a href="/mcp-security-scanner.html">MCP Config Security Scanner (18 rules)</a>
+          <a href="/docker-compose-security-checker.html">Docker Compose Security Checker (18 rules)</a>
+          <a href="/">Full 56-Rule Multi-Stack Scanner</a>
+          <a href="https://stackblueprint.oriancy.com/" rel="noopener">StackBlueprint — Hardened AI &amp; n8n Workflow Blueprints</a>
+          <a href="https://oriancy.com/">Built by Oriancy</a>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Are my n8n workflows or credentials ever sent to a server?</h3>
+          <p>Never. All 20 n8n AST checks execute strictly inside your browser tab via scanner-bundle.js. Zero bytes of your workflow JSON, webhook URLs, or expressions ever leave your machine.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I export a workflow from n8n to audit it here?</h3>
+          <p>Open your workflow in n8n, open the top-right menu, and select Download (or copy all nodes). Paste the exported JSON into the scanner above, or commit it to Git and audit automatically with the StackGuard VS Code/Cursor extension or stackguard-cli.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which n8n vulnerabilities and reliability gaps are checked?</h3>
+          <p>StackGuard checks 20 exact rules (N8N001–N8N020): unauthenticated webhooks, Execute Command OS injection, Code node eval/child_process, allowUnauthorizedCerts TLS bypass, hardcoded tokens, missing errorWorkflow/retryOnFail/timeout/executionTimeout, leaked meta.instanceId and pinData, $env secret exposure in URLs/responses, SQL injection, deprecated Function nodes, unbounded LLM loops, raw webhook responses, disabled error logging, cleartext HTTP, silent continueOnFail, and wildcard CORS.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I automate n8n workflow audits in GitHub Actions?</h3>
+          <p>Yes. With StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh), run stackguard-cli on every pull request to emit SARIF 2.1.0 directly into GitHub Code Scanning and generate SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/scanner-ui.js"></script>
+  </body>
+</html>

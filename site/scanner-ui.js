@@ -19,6 +19,12 @@
     return;
   }
 
+  var scannerSection = document.getElementById("scanner");
+  var defaultSample =
+    (scannerSection && scannerSection.getAttribute("data-default-sample")) || "mcp";
+  var defaultMode =
+    (scannerSection && scannerSection.getAttribute("data-default-mode")) || "auto";
+
   var SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW"];
 
   function el(tag, className, text) {
@@ -220,7 +226,7 @@
     var payload = api.SAMPLE_PAYLOADS[sampleKey];
     if (!payload) return;
     inputEl.value = payload.content;
-    modeEl.value = "auto";
+    modeEl.value = defaultMode !== "auto" && payload.mode === defaultMode ? defaultMode : "auto";
     setActiveSampleButton(sampleKey);
     runScan();
   }
@@ -249,13 +255,13 @@
   if (clearBtn) {
     clearBtn.addEventListener("click", function () {
       inputEl.value = "";
-      modeEl.value = "auto";
+      modeEl.value = defaultMode;
       setActiveSampleButton("");
       runScan();
       inputEl.focus();
     });
   }
 
-  // Load realistic vulnerable mcp.json on initial render so visitors see real output immediately
-  loadSample("mcp");
+  // Load realistic vulnerable sample on initial render so visitors see real output immediately
+  loadSample(defaultSample);
 })();

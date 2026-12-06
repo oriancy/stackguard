@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free Docker Compose Security Linter (docker-compose.yml) — 18 Production Checks | StackGuard</title>
+    <meta name="description" content="Lint docker-compose.yml and compose.yaml files locally in your browser with 18 production security checks. Catch 0.0.0.0 database ports, privileged containers, docker.sock mounts, plaintext secrets, and missing limits. 0 bytes uploaded." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/docker-compose-security-checker.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/docker-compose-security-checker.html" />
+    <meta property="og:title" content="Free Docker Compose Security Linter (docker-compose.yml) — 18 Production Checks" />
+    <meta property="og:description" content="Lint docker-compose.yml and compose.yaml files locally in your browser with 18 production security checks. Catch 0.0.0.0 database ports, privileged containers, docker.sock mounts, plaintext secrets, and missing limits. 0 bytes uploaded." />
+    <meta property="og:image" content="https://stackguard.oriancy.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Free Docker Compose Security Linter (docker-compose.yml) — 18 Production Checks" />
+    <meta name="twitter:description" content="Lint docker-compose.yml and compose.yaml files locally in your browser with 18 production security checks. Catch 0.0.0.0 database ports, privileged containers, docker.sock mounts, plaintext secrets, and missing limits. 0 bytes uploaded." />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/icon.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "StackGuard Docker Compose Security Linter",
+            "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web, Windows, macOS, Linux",
+            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+            "softwareVersion": "0.1.0",
+            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+            "description": "Free 100% client-side browser security linter for docker-compose.yml and compose.yaml with 18 production checks and zero file upload.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Free Browser Scanner & MIT .vsix",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Solo License (3 seats)",
+                "price": "29",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Team License (10 seats)",
+                "price": "49",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does this Docker Compose security checker send my compose file to a backend?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. StackGuard parses your YAML AST directly inside your browser via scanner-bundle.js. Zero bytes of your docker-compose.yml, environment variables, or service topology are sent over the network."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does StackGuard flag ports like 5432:5432 or 6379:6379?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Docker publishes host ports on 0.0.0.0 by default, bypassing common UFW firewall rules on Linux VPS hosts. Rule DKR001 catches exposed database, cache, and admin ports and offers a 1-click IDE Quick Fix to bind strictly to 127.0.0.1."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it check self-hosted AI & n8n Docker Compose deployments?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Beyond container hardening (privileged: true, docker.sock, cap_add, root user, mem_limit, healthcheck, restart policy, no-new-privileges, read_only, log rotation), StackGuard specifically validates n8n production requirements such as N8N_ENCRYPTION_KEY (DKR015) and N8N_SECURE_COOKIE / TLS overrides (DKR016)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I run all 18 Docker rules locally in VS Code or CI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Download the free stackguard-0.1.0.vsix extension for instant Problems-panel diagnostics and 1-click Quick Fixes, or upgrade once to StackGuard Pro ($29 Solo / $49 Team via Polar.sh) to unlock all 56 rules across MCP, n8n, and Docker with SARIF 2.1.0 and compliance reports."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">All 56 Rules</a>
+          <a href="/mcp-security-scanner.html">MCP</a>
+          <a href="/n8n-workflow-security-audit.html">n8n</a>
+          <a href="/docker-compose-security-checker.html" aria-current="page">Docker</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">StackGuard</a>
+        <span aria-hidden="true">/</span>
+        <span>Docker Compose Security Checker</span>
+      </nav>
+
+      <span class="kicker">Docker Compose Linter · 18 Production Checks · 0 Bytes Uploaded</span>
+      <h1>Free Docker Compose Security Linter (<code>docker-compose.yml</code>) — 18 Production Checks</h1>
+      <p class="lead">Catch exposed Postgres/Redis/n8n ports on <code>0.0.0.0</code>, <code>privileged: true</code>, <code>/var/run/docker.sock</code> mounts, plaintext environment secrets, and missing resilience guardrails before running <code>docker compose up</code>. Executes <strong>100% locally in your browser</strong> with <strong>0 bytes uploaded</strong>.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#scanner">Run Free Local Scan</a>
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+          Download Free .vsix (136 KB)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+          Pro Solo — $29 one-time
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+          Pro Team (10 seats) — $49
+        </a>
+      </div>
+
+      <div class="facts-bar">
+        <div class="fact-cell">
+          <div class="fact-num">18 rules</div>
+          <div class="fact-label">DKR001–DKR018 production checks</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">5 Quick Fixes</div>
+          <div class="fact-label">1-click IDE remediation (Cmd+.)</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">0 bytes</div>
+          <div class="fact-label">Uploaded — 100% browser YAML AST</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">CI + IDE</div>
+          <div class="fact-label">VS Code / Cursor / Windsurf + SARIF</div>
+        </div>
+      </div>
+
+      <section
+        id="scanner"
+        class="scanner-shell"
+        data-default-sample="docker"
+        data-default-mode="docker"
+        aria-label="Interactive docker-compose.yml Security Checker (18 Rules)"
+      >
+        <div class="scanner-top">
+          <h2>Interactive docker-compose.yml Security Checker (18 Rules)</h2>
+          <span class="privacy-pill">100% in-browser · 0 bytes sent · &lt; 10 ms</span>
+        </div>
+        <p class="scanner-sub">Paste any <code>docker-compose.yml</code> or <code>compose.yaml</code> below—or load the vulnerable production sample in 1 click—to get line-accurate YAML AST findings, CWE/SOC 2/ISO/DORA mappings, and IDE Quick Fixes.</p>
+
+        <div class="sample-row" role="group" aria-label="Sample configurations">
+          <button type="button" class="sample-btn" data-sample="docker" aria-pressed="false">
+            Load vulnerable docker-compose.yml
+          </button>
+        </div>
+
+        <label for="scanner-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Configuration payload to audit locally
+        </label>
+        <textarea
+          id="scanner-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste your docker-compose.yml or compose.yaml here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="scanner-mode">
+            <span>Format:</span>
+            <select id="scanner-mode" class="scanner-select">
+              <option value="auto">Auto-detect (MCP / n8n / Docker)</option>
+              <option value="mcp">MCP (mcp.json)</option>
+              <option value="n8n">n8n Workflow (*.n8n.json)</option>
+              <option value="docker" selected>Docker Compose (.yml)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="scanner-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="scanner-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="scanner-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="scanner-results" aria-live="polite"></div>
+
+        <div class="upsell-strip">
+          <div class="upsell-copy">
+            <strong>Enforce all 56 rules in VS Code, Cursor, Windsurf &amp; CI</strong>
+            Download the free <code>.vsix</code> locally—or unlock Pro once (no subscription) for full workspace audits, <code>stackguard-cli</code>, SARIF 2.1.0, and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.
+          </div>
+          <div class="upsell-actions">
+            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+              Download Free .vsix
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+              Unlock Pro Solo ($29)
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+              Unlock Pro Team ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <h2 id="rules">All 18 Real Docker Compose Security Rules (DKR001–DKR018)</h2>
+      <p class="lead">Every production check below runs on the exact YAML AST engine powering this zero-upload browser linter, the <code>.vsix</code> IDE extension, and <code>stackguard-cli</code>.</p>
+
+      <div class="table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Risk &amp; Compliance Mapping</th>
+              <th scope="col">Quick Fix &amp; Remediation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rule-id="DKR001">
+              <td class="col-id">
+                <code class="rule-id">DKR001</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Database, cache, or admin port exposed on 0.0.0.0</div>
+                <div class="rule-desc">Sensitive service port (Postgres, MySQL, MongoDB, Redis, Elasticsearch, n8n, RabbitMQ, Docker API) is published on all network interfaces instead of 127.0.0.1.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.20</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Bind the port to localhost (127.0.0.1:HOST:CONTAINER) or remove public port publishing behind a TLS reverse proxy.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR002">
+              <td class="col-id">
+                <code class="rule-id">DKR002</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Privileged container enabled (privileged: true)</div>
+                <div class="rule-desc">Running a container with privileged: true grants near-complete root access to the host kernel and devices.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Set privileged: false and drop unnecessary Linux capabilities.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR003">
+              <td class="col-id">
+                <code class="rule-id">DKR003</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Docker daemon socket (/var/run/docker.sock) mounted</div>
+                <div class="rule-desc">Mounting /var/run/docker.sock into a container enables trivial host root takeover by spawning privileged containers.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-269</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Remove the docker.sock bind mount or place a strict read-only Docker socket proxy in front of it.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR004">
+              <td class="col-id">
+                <code class="rule-id">DKR004</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Unpinned container image tag (:latest or missing tag)</div>
+                <div class="rule-desc">Service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-829</span><span class="comp-tag">SOC 2 CC8.1</span><span class="comp-tag">ISO A.8.8</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Pin an explicit immutable version tag (e.g. postgres:16.4-alpine) or @sha256 digest.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR005">
+              <td class="col-id">
+                <code class="rule-id">DKR005</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Host network mode enabled (network_mode: host)</div>
+                <div class="rule-desc">network_mode: host disables Docker network namespace isolation, exposing all host loopback services to the container.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.20</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Use an isolated user-defined bridge network and publish only required ports.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR006">
+              <td class="col-id">
+                <code class="rule-id">DKR006</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">Dangerous Linux capability added in cap_add</div>
+                <div class="rule-desc">Service adds high-risk Linux capabilities (ALL, SYS_ADMIN, NET_ADMIN, SYS_PTRACE, DAC_OVERRIDE, SYS_MODULE) that allow container escape.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Drop ALL capabilities (cap_drop: [ALL]) and add back only minimal non-privileged capabilities if strictly required.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR007">
+              <td class="col-id">
+                <code class="rule-id">DKR007</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing healthcheck on Docker Compose service</div>
+                <div class="rule-desc">Service does not define a healthcheck, preventing Docker and dependent services from detecting stalled processes.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-755</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.14</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Add a healthcheck with test, interval, timeout, and retries.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR008">
+              <td class="col-id">
+                <code class="rule-id">DKR008</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing restart policy on Docker Compose service</div>
+                <div class="rule-desc">Service lacks a restart policy (or sets restart: 'no'), causing downtime after host reboots or transient crashes.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-755</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.14</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Set restart: unless-stopped (or deploy.restart_policy) on production services.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR009">
+              <td class="col-id">
+                <code class="rule-id">DKR009</code><br />
+                <span class="tier-tag tier-free" style="margin-top:6px;display:inline-block;">Free</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Hardcoded secret or password in Docker Compose environment</div>
+                <div class="rule-desc">A plaintext password, API key, or encryption key is hardcoded in service environment instead of using ${VAR} interpolation or Docker secrets.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-798</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.5.17</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Use ${VAR:?required} interpolation from an excluded runtime environment or Docker secrets.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR010">
+              <td class="col-id">
+                <code class="rule-id">DKR010</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Container runs as root (missing non-root user directive)</div>
+                <div class="rule-desc">Service explicitly runs as root (user: root / 0) or omits a non-root user directive, increasing impact of in-container RCE.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.2</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Specify an unprivileged UID:GID (e.g. user: &quot;1000:1000&quot;) or ensure the image enforces a non-root USER.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR011">
+              <td class="col-id">
+                <code class="rule-id">DKR011</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing memory limit (mem_limit / deploy.resources.limits.memory)</div>
+                <div class="rule-desc">Service defines no memory ceiling, allowing a memory leak or runaway workflow to trigger host-wide OOM kills.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-770</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.6</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Set mem_limit (e.g. 1g) or deploy.resources.limits.memory.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR012">
+              <td class="col-id">
+                <code class="rule-id">DKR012</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-critical">CRITICAL</span>
+              </td>
+              <td>
+                <div class="rule-title">Sensitive host path bind-mounted into container</div>
+                <div class="rule-desc">Service bind-mounts a sensitive host path (/, /etc, /root, /proc, /sys, ~/.ssh, ~/.aws) into the container.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-732</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.3</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Use named Docker volumes or narrowly scoped application data directories.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR013">
+              <td class="col-id">
+                <code class="rule-id">DKR013</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Host PID or IPC namespace shared (pid: host / ipc: host)</div>
+                <div class="rule-desc">Sharing the host PID or IPC namespace lets container processes inspect or signal processes running on the host.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.22</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Remove pid: host and ipc: host from the service definition.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR014">
+              <td class="col-id">
+                <code class="rule-id">DKR014</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing no-new-privileges security option</div>
+                <div class="rule-desc">Service does not set security_opt: ['no-new-privileges:true'], allowing processes to gain privileges via setuid/setgid binaries.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-250</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">ISO A.8.9</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Add security_opt: [&quot;no-new-privileges:true&quot;] to harden the container.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR015">
+              <td class="col-id">
+                <code class="rule-id">DKR015</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-high">HIGH</span>
+              </td>
+              <td>
+                <div class="rule-title">n8n container missing N8N_ENCRYPTION_KEY</div>
+                <div class="rule-desc">An n8n service does not configure N8N_ENCRYPTION_KEY, risking random key regeneration and permanent loss of encrypted credentials on redeploy.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-321</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Set N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?required} using a persistent 32+ char key stored securely.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR016">
+              <td class="col-id">
+                <code class="rule-id">DKR016</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-medium">MEDIUM</span>
+              </td>
+              <td>
+                <div class="rule-title">Insecure TLS or cookie override in Docker environment</div>
+                <div class="rule-desc">Service environment sets N8N_SECURE_COOKIE=false or NODE_TLS_REJECT_UNAUTHORIZED=0, weakening transport/session security.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-614</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-auto">1-Click IDE Quick Fix</span>
+                <div class="rule-rem">Set N8N_SECURE_COOKIE=true behind HTTPS and remove NODE_TLS_REJECT_UNAUTHORIZED=0.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR017">
+              <td class="col-id">
+                <code class="rule-id">DKR017</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-low">LOW</span>
+              </td>
+              <td>
+                <div class="rule-title">Writable root filesystem (read_only not enabled)</div>
+                <div class="rule-desc">Service does not enable read_only: true, allowing compromised processes to drop binaries or tamper with runtime files.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-732</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.9</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Enable read_only: true with explicit tmpfs or named volumes for writable paths.</div>
+              </td>
+            </tr>
+            <tr data-rule-id="DKR018">
+              <td class="col-id">
+                <code class="rule-id">DKR018</code><br />
+                <span class="tier-tag tier-pro" style="margin-top:6px;display:inline-block;">Pro</span>
+              </td>
+              <td class="col-sev">
+                <span class="sev-badge sev-low">LOW</span>
+              </td>
+              <td>
+                <div class="rule-title">Missing container log rotation (logging.options.max-size)</div>
+                <div class="rule-desc">Service does not configure logging rotation (max-size / max-file), risking host disk exhaustion on noisy production containers.</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-770</span><span class="comp-tag">SOC 2 A1.2</span><span class="comp-tag">ISO A.8.6</span><span class="comp-tag">DORA Art. 11</span></div>
+              </td>
+              <td>
+                <span class="qf-badge qf-guided">Guided Remediation</span>
+                <div class="rule-rem">Configure logging driver json-file with options max-size: '10m' and max-file: '3'.</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cross-links">
+        <strong>Audit the rest of your self-hosted AI &amp; automation stack locally:</strong>
+        <div class="cross-links-row">
+          <a href="/mcp-security-scanner.html">MCP Config Security Scanner (18 rules)</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Workflow Security Auditor (20 rules)</a>
+          <a href="/">Full 56-Rule Multi-Stack Scanner</a>
+          <a href="https://oriancy.com/">Built by Oriancy</a>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does this Docker Compose security checker send my compose file to a backend?</h3>
+          <p>No. StackGuard parses your YAML AST directly inside your browser via scanner-bundle.js. Zero bytes of your docker-compose.yml, environment variables, or service topology are sent over the network.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does StackGuard flag ports like 5432:5432 or 6379:6379?</h3>
+          <p>Docker publishes host ports on 0.0.0.0 by default, bypassing common UFW firewall rules on Linux VPS hosts. Rule DKR001 catches exposed database, cache, and admin ports and offers a 1-click IDE Quick Fix to bind strictly to 127.0.0.1.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does it check self-hosted AI &amp; n8n Docker Compose deployments?</h3>
+          <p>Yes. Beyond container hardening (privileged: true, docker.sock, cap_add, root user, mem_limit, healthcheck, restart policy, no-new-privileges, read_only, log rotation), StackGuard specifically validates n8n production requirements such as N8N_ENCRYPTION_KEY (DKR015) and N8N_SECURE_COOKIE / TLS overrides (DKR016).</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I run all 18 Docker rules locally in VS Code or CI?</h3>
+          <p>Download the free stackguard-0.1.0.vsix extension for instant Problems-panel diagnostics and 1-click Quick Fixes, or upgrade once to StackGuard Pro ($29 Solo / $49 Team via Polar.sh) to unlock all 56 rules across MCP, n8n, and Docker with SARIF 2.1.0 and compliance reports.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/scanner-ui.js"></script>
+  </body>
+</html>
