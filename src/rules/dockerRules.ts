@@ -1,0 +1,590 @@
+import { parseDocument, isMap, isSeq, isScalar, isPair, YAMLMap, Pair, Scalar } from "yaml";
+import { detectHardcodedSecret, LineIndex } from "../engine/textUtils";
+import { Finding } from "../engine/types";
+import { makeFinding } from "./findingBuilder";
+
+const SENSITIVE_PORTS = new Set([
+  5432, // PostgreSQL
+  3306, // MySQL / MariaDB
+  27017, // MongoDB
+  6379, // Redis
+  6380, // Redis TLS
+  9200, // Elasticsearch
+  9300, // Elasticsearch transport
+  5678, // n8n
+  5672, // RabbitMQ AMQP
+  15672, // RabbitMQ Admin
+  2375, // Docker daemon HTTP
+  2376, // Docker daemon TLS
+  8080, // Admin / internal HTTP
+  9000, // Portainer / MinIO / Sonar
+  9090, // Prometheus
+  5984, // CouchDB
+  11211, // Memcached
+  9042, // Cassandra
+]);
+
+const DANGEROUS_CAPS = new Set([
+  "ALL",
+  "SYS_ADMIN",
+  "NET_ADMIN",
+  "SYS_PTRACE",
+  "DAC_OVERRIDE",
+  "SYS_MODULE",
+  "SYS_RAWIO",
+  "NET_RAW",
+]);
+
+const SENSITIVE_HOST_MOUNTS = new Set([
+  "/",
+  "/etc",
+  "/root",
+  "/proc",
+  "/sys",
+  "/dev",
+  "/boot",
+  "/var/run",
+]);
+
+function getRange(node: unknown): [number, number] {
+  if (node && typeof node === "object" && "range" in node) {
+    const r = (node as { range?: [number, number, number] }).range;
+    if (Array.isArray(r) && typeof r[0] === "number" && typeof r[1] === "number") {
+      return [r[0], r[1]];
+    }
+  }
+  return [0, 0];
+}
+
+function getMapPair(map: YAMLMap, key: string): Pair | undefined {
+  for (const item of map.items) {
+    if (isPair(item) && isScalar(item.key) && String(item.key.value) === key) {
+      return item;
+    }
+  }
+  return undefined;
+}
+
+function parsePortMapping(raw: string): { hostIp: string | null; hostPort: number | null; containerPort: number | null } {
+  const cleaned = raw.replace(/\/(?:tcp|udp)$/i, "").trim();
+  const parts = cleaned.split(":");
+  if (parts.length === 1) {
+    const p = Number(parts[0]);
+    return { hostIp: null, hostPort: Number.isFinite(p) ? p : null, containerPort: Number.isFinite(p) ? p : null };
+  }
+  if (parts.length === 2) {
+    const hp = Number(parts[0]);
+    const cp = Number(parts[1]);
+    return { hostIp: null, hostPort: Number.isFinite(hp) ? hp : null, containerPort: Number.isFinite(cp) ? cp : null };
+  }
+  if (parts.length >= 3) {
+    const cp = Number(parts[parts.length - 1]);
+    const hp = Number(parts[parts.length - 2]);
+    const ip = parts.slice(0, parts.length - 2).join(":");
+    return { hostIp: ip, hostPort: Number.isFinite(hp) ? hp : null, containerPort: Number.isFinite(cp) ? cp : null };
+  }
+  return { hostIp: null, hostPort: null, containerPort: null };
+}
+
+function isSensitiveHostPath(hostPath: string): boolean {
+  const p = hostPath.trim().replace(/\/+$/, "") || "/";
+  if (SENSITIVE_HOST_MOUNTS.has(p)) return true;
+  if (/(?:^|\/)(?:\.ssh|\.aws|\.gnupg|\.kube)(?:$|\/)/i.test(p)) return true;
+  return false;
+}
+
+function detectServiceIndent(content: string, serviceKeyStart: number): string {
+  const lineStart = content.lastIndexOf("\n", serviceKeyStart) + 1;
+  const prefix = content.slice(lineStart, serviceKeyStart);
+  const baseIndent = prefix.match(/^\s*/)?.[0] ?? "  ";
+  return `${baseIndent}  `;
+}
+
+export function auditDockerCompose(filePath: string, content: string): Finding[] {
+  const findings: Finding[] = [];
+  const lineIndex = new LineIndex(content);
+  const doc = parseDocument(content, { keepSourceTokens: true });
+  if (!doc.contents || !isMap(doc.contents)) return findings;
+
+  const servicesPair = getMapPair(doc.contents, "services");
+  if (!servicesPair || !isMap(servicesPair.value)) return findings;
+
+  for (const svcItem of servicesPair.value.items) {
+    if (!isPair(svcItem) || !isScalar(svcItem.key) || !isMap(svcItem.value)) continue;
+    const svcName = String(svcItem.key.value);
+    const svcMap = svcItem.value;
+    const [svcStart, svcEnd] = getRange(svcItem.key);
+    const svcIndent = detectServiceIndent(content, svcStart);
+
+    // DKR004: image tag check + detect n8n service
+    const imagePair = getMapPair(svcMap, "image");
+    const imageStr = imagePair && isScalar(imagePair.value) ? String(imagePair.value.value ?? "").trim() : "";
+    const isN8nService =
+      /(?:^|\/)n8n(?::|$|@)/i.test(imageStr) || /^n8n(?:[-_].*)?$/i.test(svcName);
+
+    if (imagePair && isScalar(imagePair.value) && imageStr.length > 0 && !/^\$\{[^}]+\}$/.test(imageStr)) {
+      const [s, e] = getRange(imagePair.value);
+      const hasDigest = imageStr.includes("@sha256:");
+      // Strip registry port (e.g., localhost:5000/myimg) before checking tag colon
+      const lastSlash = imageStr.lastIndexOf("/");
+      const tagPart = imageStr.slice(lastSlash + 1);
+      const hasTag = tagPart.includes(":");
+      const isLatest = /:latest$/i.test(tagPart);
+
+      if (!hasDigest && (!hasTag || isLatest)) {
+        findings.push(
+          makeFinding({
+            ruleId: "DKR004",
+            filePath,
+            lineIndex,
+            startOffset: s,
+            endOffset: e,
+            message: `Service '${svcName}' uses unpinned image '${imageStr}'. Pin an explicit version tag or @sha256 digest.`,
+          }),
+        );
+      }
+    }
+
+    // DKR001: exposed DB / Redis / admin ports on 0.0.0.0
+    const portsPair = getMapPair(svcMap, "ports");
+    if (portsPair && isSeq(portsPair.value)) {
+      for (const portItem of portsPair.value.items) {
+        if (isScalar(portItem) && (typeof portItem.value === "string" || typeof portItem.value === "number")) {
+          const rawPort = String(portItem.value).trim();
+          const [s, e] = getRange(portItem);
+          const parsed = parsePortMapping(rawPort);
+          const exposedAll = parsed.hostIp === null || parsed.hostIp === "0.0.0.0" || parsed.hostIp === "::";
+          const isSens =
+            (parsed.containerPort !== null && SENSITIVE_PORTS.has(parsed.containerPort)) ||
+            (parsed.hostPort !== null && SENSITIVE_PORTS.has(parsed.hostPort));
+
+          if (exposedAll && isSens) {
+            const fixedPort =
+              parsed.hostIp === "0.0.0.0"
+                ? rawPort.replace(/^0\.0\.0\.0:/, "127.0.0.1:")
+                : rawPort.includes(":")
+                  ? `127.0.0.1:${rawPort}`
+                  : `127.0.0.1:${rawPort}:${rawPort}`;
+            const rawSlice = content.slice(s, e);
+            const quoted = rawSlice.startsWith('"') || rawSlice.startsWith("'");
+            const replacement = quoted ? `"${fixedPort}"` : `"${fixedPort}"`;
+            findings.push(
+              makeFinding({
+                ruleId: "DKR001",
+                filePath,
+                lineIndex,
+                startOffset: s,
+                endOffset: e,
+                message: `Service '${svcName}' exposes sensitive port '${rawPort}' on 0.0.0.0. Bind to 127.0.0.1.`,
+                quickFix: {
+                  title: `Bind port to 127.0.0.1 (${fixedPort})`,
+                  startOffset: s,
+                  endOffset: e,
+                  replacement,
+                },
+              }),
+            );
+          }
+        } else if (isMap(portItem)) {
+          // Long-form port syntax: { target: 5432, published: 5432, host_ip: 0.0.0.0 }
+          const targetP = getMapPair(portItem, "target");
+          const hostIpP = getMapPair(portItem, "host_ip");
+          const targetNum = targetP && isScalar(targetP.value) ? Number(targetP.value.value) : null;
+          const hostIpVal = hostIpP && isScalar(hostIpP.value) ? String(hostIpP.value.value) : null;
+          if (targetNum !== null && SENSITIVE_PORTS.has(targetNum) && (!hostIpVal || hostIpVal === "0.0.0.0")) {
+            const [s, e] = getRange(portItem);
+            findings.push(
+              makeFinding({
+                ruleId: "DKR001",
+                filePath,
+                lineIndex,
+                startOffset: s,
+                endOffset: e,
+                message: `Service '${svcName}' publishes sensitive port ${targetNum} without host_ip: 127.0.0.1.`,
+              }),
+            );
+          }
+        }
+      }
+    }
+
+    // DKR002: privileged: true
+    const privPair = getMapPair(svcMap, "privileged");
+    if (privPair && isScalar(privPair.value) && privPair.value.value === true) {
+      const [s, e] = getRange(privPair.value);
+      findings.push(
+        makeFinding({
+          ruleId: "DKR002",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: `Service '${svcName}' runs with privileged: true (host root breakout risk).`,
+          quickFix: {
+            title: "Set privileged: false",
+            startOffset: s,
+            endOffset: e,
+            replacement: "false",
+          },
+        }),
+      );
+    }
+
+    // DKR003 (docker.sock) & DKR012 (sensitive host bind mounts)
+    const volumesPair = getMapPair(svcMap, "volumes");
+    if (volumesPair && isSeq(volumesPair.value)) {
+      for (const volItem of volumesPair.value.items) {
+        let sourcePath = "";
+        let range: [number, number] = [svcStart, svcEnd];
+        if (isScalar(volItem) && typeof volItem.value === "string") {
+          sourcePath = volItem.value.split(":")[0].trim();
+          range = getRange(volItem);
+        } else if (isMap(volItem)) {
+          const srcP = getMapPair(volItem, "source");
+          if (srcP && isScalar(srcP.value) && typeof srcP.value.value === "string") {
+            sourcePath = srcP.value.value.trim();
+            range = getRange(srcP.value);
+          }
+        }
+        if (!sourcePath) continue;
+
+        if (/docker\.sock/i.test(sourcePath)) {
+          findings.push(
+            makeFinding({
+              ruleId: "DKR003",
+              filePath,
+              lineIndex,
+              startOffset: range[0],
+              endOffset: range[1],
+              message: `Service '${svcName}' mounts the Docker socket (${sourcePath}), granting host root control.`,
+            }),
+          );
+        } else if (isSensitiveHostPath(sourcePath)) {
+          findings.push(
+            makeFinding({
+              ruleId: "DKR012",
+              filePath,
+              lineIndex,
+              startOffset: range[0],
+              endOffset: range[1],
+              message: `Service '${svcName}' bind-mounts sensitive host path '${sourcePath}'.`,
+            }),
+          );
+        }
+      }
+    }
+
+    // DKR005: network_mode: host
+    const netPair = getMapPair(svcMap, "network_mode");
+    if (netPair && isScalar(netPair.value) && String(netPair.value.value).trim() === "host") {
+      const [s, e] = getRange(netPair.value);
+      findings.push(
+        makeFinding({
+          ruleId: "DKR005",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: `Service '${svcName}' uses network_mode: host, bypassing container network isolation.`,
+        }),
+      );
+    }
+
+    // DKR006: dangerous cap_add
+    const capPair = getMapPair(svcMap, "cap_add");
+    if (capPair && isSeq(capPair.value)) {
+      for (const capItem of capPair.value.items) {
+        if (isScalar(capItem) && typeof capItem.value === "string") {
+          const cap = capItem.value.trim().toUpperCase().replace(/^CAP_/, "");
+          if (DANGEROUS_CAPS.has(cap)) {
+            const [s, e] = getRange(capItem);
+            findings.push(
+              makeFinding({
+                ruleId: "DKR006",
+                filePath,
+                lineIndex,
+                startOffset: s,
+                endOffset: e,
+                message: `Service '${svcName}' adds dangerous Linux capability '${capItem.value}'.`,
+              }),
+            );
+          }
+        }
+      }
+    }
+
+    // DKR007: missing healthcheck
+    const hcPair = getMapPair(svcMap, "healthcheck");
+    if (!hcPair) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR007",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `Service '${svcName}' is missing a healthcheck definition.`,
+        }),
+      );
+    }
+
+    // DKR008: missing restart policy
+    const restartPair = getMapPair(svcMap, "restart");
+    const deployPair = getMapPair(svcMap, "deploy");
+    const deployRestart =
+      deployPair && isMap(deployPair.value) ? getMapPair(deployPair.value, "restart_policy") : undefined;
+    const restartVal = restartPair && isScalar(restartPair.value) ? String(restartPair.value.value) : null;
+    if ((!restartPair && !deployRestart) || restartVal === "no") {
+      const lineEndIdx = content.indexOf("\n", svcEnd);
+      const insertAt = lineEndIdx === -1 ? content.length : lineEndIdx;
+      const quickFix =
+        restartPair && isScalar(restartPair.value)
+          ? {
+              title: "Set restart: unless-stopped",
+              startOffset: getRange(restartPair.value)[0],
+              endOffset: getRange(restartPair.value)[1],
+              replacement: "unless-stopped",
+            }
+          : {
+              title: "Add restart: unless-stopped",
+              startOffset: insertAt,
+              endOffset: insertAt,
+              replacement: `\n${svcIndent}restart: unless-stopped`,
+            };
+      findings.push(
+        makeFinding({
+          ruleId: "DKR008",
+          filePath,
+          lineIndex,
+          startOffset: restartPair ? getRange(restartPair.key)[0] : svcStart,
+          endOffset: restartPair ? getRange(restartPair.value)[1] : svcEnd,
+          message: `Service '${svcName}' has no production restart policy.`,
+          quickFix,
+        }),
+      );
+    }
+
+    // DKR009 (plaintext secrets), DKR015 (n8n N8N_ENCRYPTION_KEY), DKR016 (insecure cookie/TLS)
+    const envPair = getMapPair(svcMap, "environment");
+    let hasN8nEncryptionKey = false;
+    const checkEnvEntry = (k: string, v: string, valRange: [number, number]) => {
+      if (k === "N8N_ENCRYPTION_KEY" && v.trim().length > 0) {
+        hasN8nEncryptionKey = true;
+      }
+
+      if (
+        (k === "N8N_SECURE_COOKIE" && v.trim().toLowerCase() === "false") ||
+        (k === "NODE_TLS_REJECT_UNAUTHORIZED" && v.trim() === "0")
+      ) {
+        const isCookie = k === "N8N_SECURE_COOKIE";
+        const rawSlice = content.slice(valRange[0], valRange[1]);
+        const replacement = rawSlice.includes("=")
+          ? `${k}=${isCookie ? "true" : "1"}`
+          : isCookie
+            ? "true"
+            : '"1"';
+        findings.push(
+          makeFinding({
+            ruleId: "DKR016",
+            filePath,
+            lineIndex,
+            startOffset: valRange[0],
+            endOffset: valRange[1],
+            message: `Service '${svcName}' weakens transport/session security with ${k}=${v}.`,
+            quickFix: {
+              title: isCookie ? "Set N8N_SECURE_COOKIE=true" : "Set NODE_TLS_REJECT_UNAUTHORIZED=1",
+              startOffset: valRange[0],
+              endOffset: valRange[1],
+              replacement,
+            },
+          }),
+        );
+        return;
+      }
+
+      const secretKind = detectHardcodedSecret(v, k);
+      if (secretKind) {
+        const safeVar = k.toUpperCase().replace(/[^A-Z0-9_]/g, "_") || "SECRET";
+        const rawSlice = content.slice(valRange[0], valRange[1]);
+        const replacement = rawSlice.includes("=") ? `${k}=\${${safeVar}:?required}` : `"\${${safeVar}:?required}"`;
+        findings.push(
+          makeFinding({
+            ruleId: "DKR009",
+            filePath,
+            lineIndex,
+            startOffset: valRange[0],
+            endOffset: valRange[1],
+            message: `Service '${svcName}' hardcodes ${secretKind} in environment variable '${k}'.`,
+            quickFix: {
+              title: `Replace plaintext secret with \${${safeVar}:?required}`,
+              startOffset: valRange[0],
+              endOffset: valRange[1],
+              replacement,
+            },
+          }),
+        );
+      }
+    };
+
+    if (envPair && isMap(envPair.value)) {
+      for (const eItem of envPair.value.items) {
+        if (!isPair(eItem) || !isScalar(eItem.key)) continue;
+        const k = String(eItem.key.value);
+        const v = isScalar(eItem.value) && eItem.value.value !== null && eItem.value.value !== undefined
+          ? String(eItem.value.value)
+          : "";
+        if (k === "N8N_ENCRYPTION_KEY") hasN8nEncryptionKey = true;
+        if (v) checkEnvEntry(k, v, getRange(eItem.value));
+      }
+    } else if (envPair && isSeq(envPair.value)) {
+      for (const eItem of envPair.value.items) {
+        if (!isScalar(eItem) || typeof eItem.value !== "string") continue;
+        const raw = eItem.value;
+        const eq = raw.indexOf("=");
+        if (eq === -1) {
+          if (raw.trim() === "N8N_ENCRYPTION_KEY") hasN8nEncryptionKey = true;
+          continue;
+        }
+        const k = raw.slice(0, eq).trim();
+        const v = raw.slice(eq + 1).trim();
+        checkEnvEntry(k, v, getRange(eItem));
+      }
+    }
+
+    // DKR015: n8n container missing N8N_ENCRYPTION_KEY
+    if (isN8nService && !hasN8nEncryptionKey) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR015",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `n8n service '${svcName}' does not define N8N_ENCRYPTION_KEY in environment.`,
+        }),
+      );
+    }
+
+    // DKR010: root user or missing non-root user
+    const userPair = getMapPair(svcMap, "user");
+    const userVal = userPair && isScalar(userPair.value) ? String(userPair.value.value).trim() : null;
+    if (!userPair || userVal === "root" || userVal === "0" || userVal === "0:0") {
+      const range = userPair ? getRange(userPair.value) : [svcStart, svcEnd];
+      findings.push(
+        makeFinding({
+          ruleId: "DKR010",
+          filePath,
+          lineIndex,
+          startOffset: range[0],
+          endOffset: range[1],
+          message: userPair
+            ? `Service '${svcName}' explicitly runs as root (user: ${userVal}).`
+            : `Service '${svcName}' does not specify a non-root 'user:' directive.`,
+        }),
+      );
+    }
+
+    // DKR011: missing memory limit
+    const memLimitPair = getMapPair(svcMap, "mem_limit");
+    let hasDeployMemLimit = false;
+    if (deployPair && isMap(deployPair.value)) {
+      const resources = getMapPair(deployPair.value, "resources");
+      if (resources && isMap(resources.value)) {
+        const limits = getMapPair(resources.value, "limits");
+        if (limits && isMap(limits.value) && getMapPair(limits.value, "memory")) {
+          hasDeployMemLimit = true;
+        }
+      }
+    }
+    if (!memLimitPair && !hasDeployMemLimit) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR011",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `Service '${svcName}' has no memory limit (mem_limit or deploy.resources.limits.memory).`,
+        }),
+      );
+    }
+
+    // DKR013: pid: host or ipc: host
+    for (const nsKey of ["pid", "ipc"] as const) {
+      const nsPair = getMapPair(svcMap, nsKey);
+      if (nsPair && isScalar(nsPair.value) && String(nsPair.value.value).trim() === "host") {
+        const [s, e] = getRange(nsPair.value);
+        findings.push(
+          makeFinding({
+            ruleId: "DKR013",
+            filePath,
+            lineIndex,
+            startOffset: s,
+            endOffset: e,
+            message: `Service '${svcName}' shares host namespace (${nsKey}: host).`,
+          }),
+        );
+      }
+    }
+
+    // DKR014: missing security_opt no-new-privileges:true
+    const secOptPair = getMapPair(svcMap, "security_opt");
+    let hasNoNewPriv = false;
+    if (secOptPair && isSeq(secOptPair.value)) {
+      hasNoNewPriv = secOptPair.value.items.some(
+        (it) => isScalar(it) && String(it.value).replace(/\s+/g, "") === "no-new-privileges:true",
+      );
+    }
+    if (!hasNoNewPriv) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR014",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `Service '${svcName}' is missing security_opt: ["no-new-privileges:true"].`,
+        }),
+      );
+    }
+
+    // DKR017: missing read_only: true
+    const roPair = getMapPair(svcMap, "read_only");
+    if (!roPair || (isScalar(roPair.value) && (roPair.value as Scalar).value !== true)) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR017",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `Service '${svcName}' has a writable root filesystem (read_only: true not set).`,
+        }),
+      );
+    }
+
+    // DKR018: missing logging max-size rotation
+    const logPair = getMapPair(svcMap, "logging");
+    let hasLogMaxSize = false;
+    if (logPair && isMap(logPair.value)) {
+      const opts = getMapPair(logPair.value, "options");
+      if (opts && isMap(opts.value) && getMapPair(opts.value, "max-size")) {
+        hasLogMaxSize = true;
+      }
+    }
+    if (!hasLogMaxSize) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR018",
+          filePath,
+          lineIndex,
+          startOffset: svcStart,
+          endOffset: svcEnd,
+          message: `Service '${svcName}' does not configure log rotation (logging.options.max-size).`,
+        }),
+      );
+    }
+  }
+
+  return findings;
+}

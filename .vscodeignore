@@ -1,0 +1,13 @@
+.git/**
+.gitignore
+src/**
+tests/**
+site/**
+deploy/**
+tsconfig.json
+*.vsix
+dist/core.cjs
+dist/*.map
+node_modules/**
+.wrangler/**
+.DS_Store

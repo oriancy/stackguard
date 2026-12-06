@@ -1,0 +1,141 @@
+{
+  "name": "stackguard",
+  "displayName": "StackGuard — MCP, n8n & Docker Security Auditor",
+  "description": "100% local, zero-telemetry security & reliability linter for MCP configs (mcp.json), n8n workflows, and Docker Compose. 56 rules, 1-click Quick Fixes, SARIF 2.1.0 & SOC 2 / ISO 27001 / DORA reports.",
+  "version": "0.1.0",
+  "publisher": "oriancy",
+  "license": "MIT",
+  "homepage": "https://stackguard.oriancy.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oriancy/stackguard"
+  },
+  "bugs": {
+    "url": "https://stackguard.oriancy.com/support.html"
+  },
+  "icon": "media/icon.png",
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "n8n",
+    "docker-compose",
+    "security",
+    "sarif",
+    "soc2",
+    "iso27001",
+    "dora",
+    "cursor",
+    "windsurf",
+    "ai-agents",
+    "devsecops"
+  ],
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=20.0.0"
+  },
+  "main": "./dist/extension.js",
+  "bin": {
+    "stackguard-cli": "./dist/cli.js"
+  },
+  "activationEvents": [
+    "workspaceContains:**/mcp.json",
+    "workspaceContains:**/.cursor/mcp.json",
+    "workspaceContains:**/.vscode/mcp.json",
+    "workspaceContains:**/claude_desktop_config.json",
+    "workspaceContains:**/*.n8n.json",
+    "workspaceContains:**/*workflow*.json",
+    "workspaceContains:**/docker-compose*.yml",
+    "workspaceContains:**/docker-compose*.yaml",
+    "workspaceContains:**/compose*.yml",
+    "workspaceContains:**/compose*.yaml",
+    "onCommand:stackguard.auditWorkspace",
+    "onCommand:stackguard.auditActiveFile",
+    "onCommand:stackguard.exportSarif",
+    "onCommand:stackguard.exportComplianceReport",
+    "onCommand:stackguard.activateLicense",
+    "onCommand:stackguard.licenseStatus",
+    "onCommand:stackguard.deactivateLicense"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "stackguard.auditActiveFile",
+        "title": "StackGuard: Audit Active File"
+      },
+      {
+        "command": "stackguard.auditWorkspace",
+        "title": "StackGuard: Audit Entire Workspace (Pro)"
+      },
+      {
+        "command": "stackguard.exportSarif",
+        "title": "StackGuard: Export SARIF 2.1.0 Report (Pro)"
+      },
+      {
+        "command": "stackguard.exportComplianceReport",
+        "title": "StackGuard: Export SOC 2 / ISO 27001 / DORA Markdown Report (Pro)"
+      },
+      {
+        "command": "stackguard.activateLicense",
+        "title": "StackGuard: Activate Pro License Key (Polar.sh)"
+      },
+      {
+        "command": "stackguard.licenseStatus",
+        "title": "StackGuard: Show License Status"
+      },
+      {
+        "command": "stackguard.deactivateLicense",
+        "title": "StackGuard: Remove Stored Pro License"
+      }
+    ],
+    "configuration": {
+      "title": "StackGuard",
+      "properties": {
+        "stackguard.enableOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically audit supported MCP, n8n, and Docker Compose files on open, edit, and save."
+        },
+        "stackguard.disabledRules": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "List of StackGuard rule IDs to suppress (e.g. ['DKR012', 'N8N015'])."
+        },
+        "stackguard.minimumSeverity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warning",
+            "error"
+          ],
+          "default": "info",
+          "description": "Minimum severity level displayed in VS Code Problems panel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:ext": "esbuild src/extension.ts --bundle --minify --main-fields=module,main --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node20",
+    "build:cli": "esbuild src/cli/index.ts --bundle --minify --main-fields=module,main --outfile=dist/cli.js --format=cjs --platform=node --target=node20 --banner:js=\"#!/usr/bin/env node\"",
+    "build:test": "esbuild src/index.ts --bundle --main-fields=module,main --outfile=dist/core.cjs --format=cjs --platform=node --target=node20",
+    "build": "npm run build:ext && npm run build:cli && npm run build:test",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "vscode:prepublish": "npm run typecheck && npm run build:ext && npm run build:cli",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "jsonc-parser": "^3.3.1",
+    "typescript": "^5.7.3",
+    "yaml": "^2.7.0"
+  }
+}

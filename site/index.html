@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StackGuard — 100% Local MCP, n8n &amp; Docker Security Auditor</title>
+    <meta
+      name="description"
+      content="Zero-telemetry VS Code, Cursor &amp; Windsurf security linter for mcp.json, n8n workflows, and Docker Compose. 56 static rules, 1-click Quick Fixes, SARIF 2.1.0 &amp; SOC 2 / ISO 27001 / DORA reports."
+    />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="#rules">56 Rules</a>
+          <a href="#quickfixes">Quick Fixes &amp; SARIF</a>
+          <a href="#pricing">Pricing</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="checkout-banner" class="checkout-banner" role="status">
+        <strong>Thank you for purchasing StackGuard Pro.</strong> Your Polar.sh license key (<code>STKG-...</code>) has been sent by email and is available in your Polar Customer Portal. Run <code>StackGuard: Activate Pro License Key</code> in VS Code, Cursor, or Windsurf.
+      </div>
+
+      <span class="kicker">VS Code · Cursor · Windsurf · Headless CI CLI</span>
+      <h1>Audit <code>mcp.json</code>, n8n workflows &amp; Docker Compose before secrets or RCE hit production.</h1>
+      <p class="lead">
+        StackGuard is a <strong>100% local, zero-telemetry static analyzer</strong> built for engineering teams shipping AI agents and automation stacks. It catches supply-chain <code>npx -y</code> risks, unauthenticated webhooks, exposed database ports, and hardcoded tokens in real time—with zero code egress.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+          Buy Pro Solo — $29 one-time
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+          Buy Pro Team (10 seats) — $49 one-time
+        </a>
+        <a class="btn btn-secondary" href="#rules">Inspect all 56 rules</a>
+      </div>
+
+      <div class="facts-bar">
+        <div class="fact-cell">
+          <div class="fact-num">56 rules</div>
+          <div class="fact-label">18 MCP · 20 n8n · 18 Docker</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">0 bytes</div>
+          <div class="fact-label">Code egress &amp; zero telemetry</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">SARIF 2.1.0</div>
+          <div class="fact-label">GitHub Code Scanning ready</div>
+        </div>
+        <div class="fact-cell">
+          <div class="fact-num">14 days</div>
+          <div class="fact-label">Offline license grace period</div>
+        </div>
+      </div>
+
+      <h2 id="rules">What StackGuard catches locally (56 rules)</h2>
+      <p class="lead">
+        Standard linters ignore AI agent configs and workflow exports. StackGuard parses JSONC and YAML ASTs directly in your editor with exact line/column squiggles and CWE / SOC 2 / ISO 27001 / DORA control mappings.
+      </p>
+
+      <div class="grid-3">
+        <section class="card">
+          <h3>MCP Configs (18 rules · <code>MCP001–MCP018</code>)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">
+            <code>mcp.json</code>, <code>.cursor/mcp.json</code>, <code>.vscode/mcp.json</code>, <code>claude_desktop_config.json</code>
+          </p>
+          <ul>
+            <li>Hardcoded API keys &amp; tokens in <code>env</code> / <code>headers</code></li>
+            <li>Unpinned <code>npx</code> / <code>uvx</code> / <code>docker</code> supply-chain RCE</li>
+            <li><code>curl | sh</code> pipes, inline <code>eval</code>, and <code>sudo</code> wrappers</li>
+            <li><code>--allow-all</code>, <code>--dangerously-skip-permissions</code>, wildcard <code>allowedTools</code></li>
+            <li><code>0.0.0.0</code> bindings, cleartext <code>http://</code>, <code>~/.ssh</code> / <code>~/.aws</code> / <code>/</code> mounts</li>
+            <li>Prompt-injection &amp; tool-poisoning instructions in config metadata</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>n8n Workflows (20 rules · <code>N8N001–N8N020</code>)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">
+            <code>*.n8n.json</code>, <code>*workflow*.json</code>
+          </p>
+          <ul>
+            <li>Webhooks with <code>authentication: "none"</code> or wildcard CORS <code>*</code></li>
+            <li><code>Execute Command</code> OS injection &amp; <code>Code</code> node <code>eval</code> / <code>child_process</code></li>
+            <li><code>allowUnauthorizedCerts: true</code> TLS bypass &amp; cleartext HTTP</li>
+            <li>Hardcoded Bearer / API keys &amp; <code>$env</code> secrets leaked in query strings</li>
+            <li>Missing <code>errorWorkflow</code>, <code>retryOnFail</code>, <code>timeout</code>, <code>executionTimeout</code></li>
+            <li>SQL injection, runaway LLM loops, <code>meta.instanceId</code> &amp; <code>pinData</code> leaks</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>Docker Compose (18 rules · <code>DKR001–DKR018</code>)</h3>
+          <p style="font-size:0.88rem;color:var(--ink-muted);margin:0;">
+            <code>docker-compose*.yml</code>, <code>compose*.yml</code>
+          </p>
+          <ul>
+            <li>Postgres, Redis, MongoDB, n8n &amp; admin ports exposed on <code>0.0.0.0</code></li>
+            <li><code>privileged: true</code>, <code>/var/run/docker.sock</code>, sensitive host bind mounts</li>
+            <li>Unpinned <code>:latest</code> tags, <code>network_mode: host</code>, <code>pid/ipc: host</code></li>
+            <li>Dangerous <code>cap_add</code> (<code>ALL</code>, <code>SYS_ADMIN</code>, <code>NET_ADMIN</code>)</li>
+            <li>Plaintext secrets in <code>environment</code> &amp; missing <code>N8N_ENCRYPTION_KEY</code></li>
+            <li>Missing <code>healthcheck</code>, <code>restart</code>, <code>mem_limit</code>, <code>user</code>, <code>no-new-privileges</code></li>
+          </ul>
+        </section>
+      </div>
+
+      <h2 id="quickfixes">1-Click Quick Fixes, SARIF 2.1.0 &amp; Compliance Evidence</h2>
+      <p class="lead">
+        Fix common exposure bugs directly from VS Code Quick Fix (<code>Cmd+.</code> / <code>Ctrl+.</code>), or export auditor-ready artifacts straight from your repo.
+      </p>
+
+      <pre class="code-block"><span class="tag-err">ERROR DKR001 [docker-compose.yml:6:9]</span> Service 'db' exposes sensitive port '5432:5432' on 0.0.0.0.
+  Quick Fix -&gt; <span class="tag-ok">Bind port to 127.0.0.1 ("127.0.0.1:5432:5432")</span>
+
+<span class="tag-err">ERROR MCP001 [.cursor/mcp.json:9:24]</span> MCP server 'ai' exposes OpenAI API key in 'OPENAI_API_KEY'.
+  Quick Fix -&gt; <span class="tag-ok">Replace secret with "${input:OPENAI_API_KEY}"</span>
+
+<span class="tag-err">ERROR N8N004 [workflows/sync.n8n.json:41:37]</span> Node 'HTTP Request' disables TLS validation (allowUnauthorizedCerts: true).
+  Quick Fix -&gt; <span class="tag-ok">Set allowUnauthorizedCerts to false</span></pre>
+
+      <div class="notice-box">
+        <strong>Zero-backend licensing via Polar.sh:</strong> When you activate a Pro key, StackGuard validates it directly against Polar's public Customer Portal endpoint (<code>POST https://api.polar.sh/v1/customer-portal/license-keys/validate</code>) and caches the activation in VS Code <code>SecretStorage</code> with a 14-day offline grace period. Your code never leaves your machine.
+      </div>
+
+      <h2 id="pricing">Simple One-Time Pricing (No Recurring Subscription)</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Free (MIT)</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">Free forever · No account required</div>
+            <ul>
+              <li>19 critical rules across MCP, n8n &amp; Docker Compose</li>
+              <li>Real-time Problems panel &amp; Status Bar score</li>
+              <li>1-click Quick Fixes on free rules</li>
+              <li>100% offline &amp; zero telemetry</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="/support.html#install">Install Free (.vsix / Marketplace)</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>Pro — Solo License</h3>
+            <div class="price-tag">$29</div>
+            <div class="price-sub">One-time payment · Up to 3 machine activations</div>
+            <ul>
+              <li>All <strong>56 rules</strong> (MCP + n8n + Docker hardening)</li>
+              <li>Full 1-click Quick Fix suite</li>
+              <li>Full multi-repo workspace audit &amp; <code>stackguard-cli</code></li>
+              <li><strong>SARIF 2.1.0</strong> export (GitHub Code Scanning)</li>
+              <li><strong>SOC 2 / ISO 27001 / DORA</strong> Markdown report + SHA-256 seal</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+            Buy Solo License ($29)
+          </a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Pro — Team License</h3>
+            <div class="price-tag">$49</div>
+            <div class="price-sub">One-time payment · Up to 10 machine activations</div>
+            <ul>
+              <li>Everything in Pro Solo</li>
+              <li>10 activations for dev workstations &amp; CI runners</li>
+              <li>Self-service seat management via Polar Customer Portal</li>
+              <li>VAT / Sales Tax invoice automatically issued by Polar (MoR)</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+            Buy Team License ($49)
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      if (new URLSearchParams(window.location.search).get("checkout") === "success") {
+        var b = document.getElementById("checkout-banner");
+        if (b) b.style.display = "block";
+      }
+    </script>
+  </body>
+</html>

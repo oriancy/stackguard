@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — StackGuard</title>
+    <meta name="description" content="StackGuard zero-telemetry privacy policy. 100% local static analysis with zero code egress." />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">Last updated: December 6, 2026</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        StackGuard is engineered with a strict <strong>zero-telemetry, zero-code-egress</strong> architecture. Your files stay on your machine.
+      </p>
+
+      <h2>1. Data We Never Collect</h2>
+      <div class="card">
+        <ul>
+          <li>StackGuard <strong>never reads, uploads, logs, or transmits</strong> your source code, <code>mcp.json</code>, <code>*.n8n.json</code> workflows, <code>docker-compose.yml</code> files, or audit findings to any external server.</li>
+          <li>StackGuard includes <strong>zero analytics SDKs</strong>, zero crash trackers, zero advertising pixels, and zero cookies on this website.</li>
+          <li>Free-tier usage makes <strong>zero outbound network requests</strong>.</li>
+        </ul>
+      </div>
+
+      <h2>2. Pro License Activation &amp; Validation (Polar.sh)</h2>
+      <p>
+        If you optionally activate a StackGuard Pro license key, the extension or CLI sends a direct HTTPS POST request to Polar.sh's public Customer Portal API (<code>https://api.polar.sh/v1/customer-portal/license-keys/activate</code> and <code>/validate</code>) containing only:
+      </p>
+      <ul>
+        <li>Your Polar.sh license key (<code>STKG-...</code>)</li>
+        <li>The public StackGuard Polar organization identifier</li>
+        <li>A non-sensitive machine activation label (hostname + OS platform) during initial activation</li>
+      </ul>
+      <p>
+        The activated key and validation timestamp are stored locally in your IDE's encrypted <code>SecretStorage</code> (macOS Keychain / Windows Credential Manager / Linux Secret Service) with a 14-day offline grace window. No Oriancy intermediary backend sits between your editor and Polar.sh.
+      </p>
+
+      <h2>3. Payment Processing (Merchant of Record)</h2>
+      <p>
+        All Pro license purchases, invoices, VAT/sales taxes, and payment details are handled exclusively by <strong>Polar Software Inc. (Polar.sh)</strong> as Merchant of Record (powered by Stripe). Oriancy never receives or stores your payment card numbers.
+      </p>
+
+      <h2>4. Data Controller &amp; Contact</h2>
+      <p>
+        <strong>Sébastien Borne — EI (d/b/a Oriancy)</strong><br />
+        SIREN: 889 882 015<br />
+        Saint-Symphorien-d'Ozon, 69360, France<br />
+        Email: <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a Oriancy) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

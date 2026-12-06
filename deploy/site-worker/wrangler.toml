@@ -1,0 +1,14 @@
+# Static site stackguard.oriancy.com (Cloudflare Workers Static Assets, free plan).
+# Deploy: npx wrangler deploy -c deploy/site-worker/wrangler.toml
+name = "stackguard-site"
+main = "index.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "stackguard.oriancy.com", custom_domain = true }]
+
+[assets]
+binding = "ASSETS"
+directory = "../../site"
+html_handling = "none"
+not_found_handling = "none"
