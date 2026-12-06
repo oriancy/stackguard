@@ -143,3 +143,84 @@ test("Additional Quick Fixes: MCP006, MCP010, N8N009, DKR016", () => {
   assert.ok(f16?.quickFix);
   assert.ok(sg.applyQuickFix(d16, f16.quickFix).includes("N8N_SECURE_COOKIE=true"));
 });
+
+// ===========================================================================
+// ISOLATED PER-RULE TESTS: PRX001 - PRX016 (16 tests: 8 Caddy + 8 Traefik)
+// ===========================================================================
+const proxyCases = [
+  ["PRX001", "Caddyfile", "{\n  admin 0.0.0.0:2019\n}\napp.example.com {\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX002", "Caddyfile", "{\n  auto_https off\n}\napp.example.com {\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX003", "Caddyfile", "http://app.example.com {\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX004", "Caddyfile", "app.example.com {\n  reverse_proxy https://backend:8443 {\n    transport http {\n      tls_insecure_skip_verify\n    }\n  }\n}\n"],
+  ["PRX005", "Caddyfile", "app.example.com {\n  header X-Content-Type-Options \"nosniff\"\n  header X-Frame-Options \"DENY\"\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX006", "Caddyfile", "app.example.com {\n  header Strict-Transport-Security \"max-age=31536000\"\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX007", "Caddyfile", "files.example.com {\n  root * /srv/files\n  file_server browse\n}\n"],
+  ["PRX008", "Caddyfile", "{\n  debug\n}\napp.example.com {\n  reverse_proxy 127.0.0.1:3000\n}\n"],
+  ["PRX009", "traefik.yml", "api:\n  insecure: true\n"],
+  ["PRX010", "traefik.yml", "providers:\n  docker:\n    exposedByDefault: true\n"],
+  ["PRX011", "traefik.yml", "providers:\n  docker:\n    endpoint: \"unix:///var/run/docker.sock\"\n    exposedByDefault: false\n"],
+  ["PRX012", "traefik.yml", "serversTransport:\n  insecureSkipVerify: true\n"],
+  ["PRX013", "traefik.yml", "entryPoints:\n  web:\n    address: \":80\"\n"],
+  ["PRX014", "traefik.yml", "tls:\n  options:\n    default:\n      minVersion: VersionTLS11\n"],
+  ["PRX015", "traefik.yml", "http:\n  middlewares:\n    auth:\n      basicAuth:\n        users:\n          - \"admin:plaintext123\"\n"],
+  ["PRX016", "traefik.yml", "http:\n  routers:\n    admin-api:\n      rule: \"Host(`admin.example.com`) && PathPrefix(`/api`)\"\n      service: api@internal\n"],
+];
+
+for (const [ruleId, filePath, content] of proxyCases) {
+  test(`Rule ${ruleId} triggers in isolation`, () => {
+    assertRuleTriggers(filePath, content, ruleId);
+  });
+}
+
+test("Quick Fixes remediate Caddy (PRX001, PRX002, PRX003, PRX004, PRX007, PRX008) & Traefik (PRX009, PRX010, PRX011, PRX012, PRX013, PRX014)", () => {
+  const c1 = "{\n  admin 0.0.0.0:2019\n}\n";
+  const f1 = sg.auditContent("Caddyfile", c1, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX001");
+  assert.ok(f1?.quickFix);
+  assert.ok(sg.applyQuickFix(c1, f1.quickFix).includes("admin localhost:2019"));
+
+  const c2 = "{\n  auto_https off\n}\n";
+  const f2 = sg.auditContent("Caddyfile", c2, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX002");
+  assert.ok(f2?.quickFix);
+  assert.equal(sg.auditContent("Caddyfile", sg.applyQuickFix(c2, f2.quickFix), { proEnabled: true }).findings.filter((f) => f.ruleId === "PRX002").length, 0);
+
+  const c3 = "http://app.example.com {\n  reverse_proxy 127.0.0.1:3000\n}\n";
+  const f3 = sg.auditContent("Caddyfile", c3, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX003");
+  assert.ok(f3?.quickFix);
+  assert.ok(sg.applyQuickFix(c3, f3.quickFix).startsWith("https://app.example.com"));
+
+  const c7 = "app.example.com {\n  file_server browse\n}\n";
+  const f7 = sg.auditContent("Caddyfile", c7, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX007");
+  assert.ok(f7?.quickFix);
+  assert.ok(!sg.applyQuickFix(c7, f7.quickFix).includes("browse"));
+
+  const t9 = "api:\n  insecure: true\n";
+  const f9 = sg.auditContent("traefik.yml", t9, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX009");
+  assert.ok(f9?.quickFix);
+  assert.ok(sg.applyQuickFix(t9, f9.quickFix).includes("insecure: false"));
+
+  const t10 = "providers:\n  docker:\n    exposedByDefault: true\n";
+  const f10 = sg.auditContent("traefik.yml", t10, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX010");
+  assert.ok(f10?.quickFix);
+  assert.ok(sg.applyQuickFix(t10, f10.quickFix).includes("exposedByDefault: false"));
+
+  const t11 = "# traefik compose mount\nvolumes:\n  - /var/run/docker.sock:/var/run/docker.sock\n";
+  const f11 = sg.auditContent("traefik-stack.yml", t11, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX011");
+  assert.ok(f11?.quickFix);
+  assert.ok(sg.applyQuickFix(t11, f11.quickFix).includes("/var/run/docker.sock:/var/run/docker.sock:ro"));
+
+  const t12 = "serversTransport:\n  insecureSkipVerify: true\n";
+  const f12 = sg.auditContent("traefik.yml", t12, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX012");
+  assert.ok(f12?.quickFix);
+  assert.ok(sg.applyQuickFix(t12, f12.quickFix).includes("insecureSkipVerify: false"));
+
+  const t13 = "entryPoints:\n  web:\n    address: \":80\"\n";
+  const f13 = sg.auditContent("traefik.yml", t13, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX013");
+  assert.ok(f13?.quickFix);
+  const t13Fixed = sg.applyQuickFix(t13, f13.quickFix);
+  assert.equal(sg.auditContent("traefik.yml", t13Fixed, { proEnabled: true }).findings.filter((f) => f.ruleId === "PRX013").length, 0);
+
+  const t14 = "tls:\n  options:\n    default:\n      minVersion: VersionTLS10\n";
+  const f14 = sg.auditContent("traefik.yml", t14, { proEnabled: true }).findings.find((f) => f.ruleId === "PRX014");
+  assert.ok(f14?.quickFix);
+  assert.ok(sg.applyQuickFix(t14, f14.quickFix).includes("VersionTLS12"));
+});

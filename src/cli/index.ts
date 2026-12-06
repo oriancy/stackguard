@@ -52,7 +52,7 @@ function parseArgs(argv: string[]): CliArgs {
 }
 
 function printHelp(): void {
-  console.log(`StackGuard CLI v0.1.0 — 100% Local MCP, n8n & Docker Compose Security Auditor
+  console.log(`StackGuard CLI v0.2.0 — 100% Local MCP, n8n, Docker & Caddy/Traefik Security Auditor
 
 Usage:
   stackguard-cli [path] [options]
@@ -62,7 +62,7 @@ Options:
   --out <file>                         Write output to file instead of stdout
   --fail-on <error|warning|none>       Exit code 1 threshold (default: error)
   --license <key>                      Polar.sh Pro license key (or env STACKGUARD_LICENSE_KEY)
-  --free                               Run 19 free critical rules strictly offline
+  --free                               Run 25 free critical rules strictly offline
   --list-rules                         List all ${RULE_CATALOG.length} built-in rules
   -h, --help                           Show this help
 `);

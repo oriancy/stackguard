@@ -1,8 +1,8 @@
 {
   "name": "stackguard",
-  "displayName": "StackGuard — MCP, n8n & Docker Security Auditor",
-  "description": "100% local, zero-telemetry security & reliability linter for MCP configs (mcp.json), n8n workflows, and Docker Compose. 56 rules, 1-click Quick Fixes, SARIF 2.1.0 & SOC 2 / ISO 27001 / DORA reports.",
-  "version": "0.1.0",
+  "displayName": "StackGuard — MCP, n8n, Docker & Caddy/Traefik Security Auditor",
+  "description": "100% local, zero-telemetry security & reliability linter for MCP configs (mcp.json), n8n workflows, Docker Compose, Caddyfile & Traefik. 72 rules, 1-click Quick Fixes, SARIF 2.1.0 & SOC 2 / ISO 27001 / DORA reports.",
+  "version": "0.2.0",
   "publisher": "oriancy",
   "license": "MIT",
   "homepage": "https://stackguard.oriancy.com/",
@@ -23,6 +23,10 @@
     "model-context-protocol",
     "n8n",
     "docker-compose",
+    "caddy",
+    "caddyfile",
+    "traefik",
+    "reverse-proxy",
     "security",
     "sarif",
     "soc2",
@@ -52,6 +56,11 @@
     "workspaceContains:**/docker-compose*.yaml",
     "workspaceContains:**/compose*.yml",
     "workspaceContains:**/compose*.yaml",
+    "workspaceContains:**/Caddyfile*",
+    "workspaceContains:**/*.caddy",
+    "workspaceContains:**/traefik*.yml",
+    "workspaceContains:**/traefik*.yaml",
+    "workspaceContains:**/traefik*.toml",
     "onCommand:stackguard.auditWorkspace",
     "onCommand:stackguard.auditActiveFile",
     "onCommand:stackguard.exportSarif",
@@ -97,7 +106,7 @@
         "stackguard.enableOnSave": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically audit supported MCP, n8n, and Docker Compose files on open, edit, and save."
+          "description": "Automatically audit supported MCP, n8n, Docker Compose, Caddyfile, and Traefik files on open, edit, and save."
         },
         "stackguard.disabledRules": {
           "type": "array",
@@ -105,7 +114,7 @@
           "items": {
             "type": "string"
           },
-          "description": "List of StackGuard rule IDs to suppress (e.g. ['DKR012', 'N8N015'])."
+          "description": "List of StackGuard rule IDs to suppress (e.g. ['DKR012', 'N8N015', 'PRX005'])."
         },
         "stackguard.minimumSeverity": {
           "type": "string",

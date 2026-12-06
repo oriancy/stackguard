@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-06
+
+- Added **16 Reverse-Proxy Hardening Rules (`PRX001`–`PRX016`)** bringing StackGuard from **56 to 72 total rules**:
+  - **8 Caddyfile rules (`PRX001`–`PRX008`)**: exposed `admin` API outside `localhost`, `auto_https off`, cleartext `http://` without HTTPS redirect, `tls_insecure_skip_verify`, missing `Strict-Transport-Security`, missing `X-Content-Type-Options`/`X-Frame-Options`, `file_server browse`, `debug` / `level DEBUG` / `log_credentials`.
+  - **8 Traefik YAML/TOML/flag rules (`PRX009`–`PRX016`)**: `api.insecure: true` / `--api.insecure=true`, `providers.docker.exposedByDefault: true`, writable `/var/run/docker.sock` without `:ro`, `insecureSkipVerify: true`, HTTP `:80` entrypoint missing HTTPS redirect, TLS `< VersionTLS12`, plaintext/weak `basicAuth.users`, missing `rateLimit` middleware on sensitive routes.
+- Added 1-click VS Code Quick Fixes for Caddyfile and Traefik rules, full `stackguard-cli` / SARIF 2.1.0 / SOC 2 / ISO 27001 / DORA support, and browser scanner support.
+
 ## 0.1.0 — 2026-12-06
 
 - Initial release of **StackGuard** (VS Code, Cursor, Windsurf & Open VSX).

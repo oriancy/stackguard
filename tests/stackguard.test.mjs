@@ -13,17 +13,19 @@ const sg = require("../dist/core.cjs");
 // ===========================================================================
 // 1. CATALOG INTEGRITY (>= 50 real, unique, documented rules)
 // ===========================================================================
-test("Rule catalog has 56 unique, documented rules across MCP (18), n8n (20), Docker (18)", () => {
-  assert.equal(sg.RULE_CATALOG.length, 56);
+test("Rule catalog has 72 unique, documented rules across MCP (18), n8n (20), Docker (18), Proxy (16)", () => {
+  assert.equal(sg.RULE_CATALOG.length, 72);
   const ids = new Set(sg.RULE_CATALOG.map((r) => r.id));
-  assert.equal(ids.size, 56, "Every rule ID must be unique");
+  assert.equal(ids.size, 72, "Every rule ID must be unique");
 
   const mcp = sg.getRulesByCategory("mcp");
   const n8n = sg.getRulesByCategory("n8n");
   const docker = sg.getRulesByCategory("docker");
+  const proxy = sg.getRulesByCategory("proxy");
   assert.equal(mcp.length, 18);
   assert.equal(n8n.length, 20);
   assert.equal(docker.length, 18);
+  assert.equal(proxy.length, 16);
 
   for (const r of sg.RULE_CATALOG) {
     assert.ok(r.title.length > 5, `${r.id} title`);
@@ -463,9 +465,9 @@ test("Quick Fixes remediate n8n allowUnauthorizedCerts (N8N004), webhook auth (N
 // ===========================================================================
 // 7. FREE VS PRO TIER GATING
 // ===========================================================================
-test("Free tier enforces 19 free rules and tracks suppressedProCount", () => {
+test("Free tier enforces 25 free rules and tracks suppressedProCount", () => {
   const freeCount = sg.RULE_CATALOG.filter((r) => r.tier === "free").length;
-  assert.equal(freeCount, 19, "Expected 19 critical free rules across MCP/n8n/Docker");
+  assert.equal(freeCount, 25, "Expected 25 critical free rules across MCP/n8n/Docker/Proxy");
 
   const compose = `services:
   app:
@@ -617,12 +619,20 @@ test("Workspace auditor & headless CLI scan temp repo cleanly", () => {
     const results = sg.auditWorkspaceDirectory(tmpDir, { proEnabled: true });
     assert.equal(results.length, 2);
 
+    // Add Caddyfile and traefik.yml to verify workspace discovery
+    fs.writeFileSync(path.join(tmpDir, "Caddyfile"), "{\n  admin 0.0.0.0:2019\n}\n");
+    fs.writeFileSync(path.join(tmpDir, "traefik.yml"), "api:\n  insecure: true\n");
+    const withProxy = sg.auditWorkspaceDirectory(tmpDir, { proEnabled: true });
+    assert.equal(withProxy.length, 4);
+
     // Run CLI --list-rules and --free --fail-on none
     const cliPath = path.resolve("dist/cli.js");
     const rulesOut = execFileSync(process.execPath, [cliPath, "--list-rules"], { encoding: "utf8" });
     assert.ok(rulesOut.includes("MCP001"));
     assert.ok(rulesOut.includes("N8N020"));
     assert.ok(rulesOut.includes("DKR018"));
+    assert.ok(rulesOut.includes("PRX001"));
+    assert.ok(rulesOut.includes("PRX016"));
 
     const scanOut = execFileSync(
       process.execPath,
@@ -630,8 +640,231 @@ test("Workspace auditor & headless CLI scan temp repo cleanly", () => {
       { encoding: "utf8" },
     );
     const parsed = JSON.parse(scanOut);
-    assert.equal(parsed.results.length, 2);
+    assert.equal(parsed.results.length, 4);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+// ===========================================================================
+// 11. REVERSE-PROXY RULES: CADDY (PRX001-PRX008) & TRAEFIK (PRX009-PRX016)
+// ===========================================================================
+test("Caddyfile rules detect PRX001..PRX008 on vulnerable config", () => {
+  const vulnerableCaddy = `{
+  admin 0.0.0.0:2019
+  auto_https off
+  debug
+}
+
+http://app.example.com {
+  log {
+    level DEBUG
+  }
+  reverse_proxy https://backend.internal:8443 {
+    transport http {
+      tls_insecure_skip_verify
+    }
+  }
+  file_server browse
+}
+`;
+  const res = sg.auditContent("/repo/Caddyfile", vulnerableCaddy, { proEnabled: true });
+  assert.equal(res.targetType, "proxy");
+  const triggered = new Set(res.findings.map((f) => f.ruleId));
+  for (let i = 1; i <= 8; i++) {
+    const id = `PRX${String(i).padStart(3, "0")}`;
+    assert.ok(triggered.has(id), `Expected ${id} on vulnerable Caddyfile`);
+  }
+});
+
+test("Traefik YAML and TOML rules detect PRX009..PRX016 on vulnerable configs", () => {
+  const vulnerableYaml = `api:
+  insecure: true
+entryPoints:
+  web:
+    address: ":80"
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: true
+serversTransport:
+  insecureSkipVerify: true
+tls:
+  options:
+    default:
+      minVersion: VersionTLS10
+http:
+  middlewares:
+    auth:
+      basicAuth:
+        users:
+          - "admin:weakpass"
+  routers:
+    admin-api:
+      rule: "Host(\`admin.example.com\`) && PathPrefix(\`/api\`)"
+      service: api@internal
+`;
+  const resYaml = sg.auditContent("/repo/traefik.yml", vulnerableYaml, { proEnabled: true });
+  assert.equal(resYaml.targetType, "proxy");
+  const triggeredYaml = new Set(resYaml.findings.map((f) => f.ruleId));
+  for (let i = 9; i <= 16; i++) {
+    const id = `PRX${String(i).padStart(3, "0")}`;
+    assert.ok(triggeredYaml.has(id), `Expected ${id} on vulnerable traefik.yml`);
+  }
+
+  const vulnerableToml = `[api]
+  insecure = true
+
+[entryPoints.web]
+  address = ":80"
+
+[providers.docker]
+  endpoint = "unix:///var/run/docker.sock"
+  exposedByDefault = true
+
+[serversTransport]
+  insecureSkipVerify = true
+
+[tls.options.default]
+  minVersion = "VersionTLS11"
+
+[http.middlewares.auth.basicAuth]
+  users = ["admin:plaintext123"]
+
+[http.routers.admin]
+  rule = "Host(\`admin.example.com\`)"
+  service = "api@internal"
+`;
+  const resToml = sg.auditContent("/repo/traefik.toml", vulnerableToml, { proEnabled: true });
+  assert.equal(resToml.targetType, "proxy");
+  const triggeredToml = new Set(resToml.findings.map((f) => f.ruleId));
+  for (let i = 9; i <= 16; i++) {
+    const id = `PRX${String(i).padStart(3, "0")}`;
+    assert.ok(triggeredToml.has(id), `Expected ${id} on vulnerable traefik.toml`);
+  }
+});
+
+test("Zero false positives on hardened Caddyfile, traefik.yml, and traefik.toml", () => {
+  const cleanCaddy = `{
+  admin localhost:2019
+  email security@example.com
+}
+
+(security_headers) {
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+  }
+}
+
+http://app.example.com {
+  redir https://{host}{uri} permanent
+}
+
+app.example.com {
+  import security_headers
+  reverse_proxy 127.0.0.1:3000
+}
+`;
+  const rCaddy = sg.auditContent("/repo/Caddyfile", cleanCaddy, { proEnabled: true });
+  assert.equal(rCaddy.findings.length, 0, `Expected 0 Caddy findings, got: ${rCaddy.findings.map((f) => f.ruleId).join(", ")}`);
+  assert.equal(rCaddy.score, 100);
+
+  const cleanTraefikYaml = `api:
+  insecure: false
+  dashboard: true
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+          permanent: true
+  websecure:
+    address: ":443"
+providers:
+  docker:
+    endpoint: "tcp://docker-socket-proxy:2375"
+    exposedByDefault: false
+serversTransport:
+  insecureSkipVerify: false
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12
+http:
+  middlewares:
+    api-ratelimit:
+      rateLimit:
+        average: 100
+        burst: 50
+    admin-auth:
+      basicAuth:
+        users:
+          - "admin:$2y$12$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH123456789"
+  routers:
+    admin-api:
+      rule: "Host(\`admin.example.com\`) && PathPrefix(\`/api\`)"
+      middlewares:
+        - api-ratelimit
+        - admin-auth
+      service: api@internal
+`;
+  const rYaml = sg.auditContent("/repo/traefik.yml", cleanTraefikYaml, { proEnabled: true });
+  assert.equal(rYaml.findings.length, 0, `Expected 0 Traefik YAML findings, got: ${rYaml.findings.map((f) => f.ruleId).join(", ")}`);
+  assert.equal(rYaml.score, 100);
+
+  const cleanTraefikToml = `[api]
+  insecure = false
+
+[entryPoints.web]
+  address = ":80"
+
+[entryPoints.web.http.redirections.entryPoint]
+  to = "websecure"
+  scheme = "https"
+
+[providers.docker]
+  endpoint = "tcp://docker-socket-proxy:2375"
+  exposedByDefault = false
+
+[serversTransport]
+  insecureSkipVerify = false
+
+[tls.options.default]
+  minVersion = "VersionTLS13"
+
+[http.middlewares.api-limit.rateLimit]
+  average = 100
+
+[http.middlewares.admin-auth.basicAuth]
+  users = ["admin:$2y$12$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH123456789"]
+
+[http.routers.admin]
+  rule = "Host(\`admin.example.com\`)"
+  middlewares = ["api-limit", "admin-auth"]
+  service = "api@internal"
+`;
+  const rToml = sg.auditContent("/repo/traefik.toml", cleanTraefikToml, { proEnabled: true });
+  assert.equal(rToml.findings.length, 0, `Expected 0 Traefik TOML findings, got: ${rToml.findings.map((f) => f.ruleId).join(", ")}`);
+  assert.equal(rToml.score, 100);
+});
+
+test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid SHA-256 seal", () => {
+  const res = sg.auditContent("/workspace/traefik.yml", "api:\n  insecure: true\n", { proEnabled: true });
+  const sarif = sg.buildSarifReport([res], { baseDir: "/workspace" });
+  assert.equal(sarif.runs[0].tool.driver.version, "0.2.0");
+  assert.ok(sarif.runs[0].results.some((r) => r.ruleId === "PRX009"));
+
+  const report = sg.buildComplianceMarkdownReport([res], {
+    workspaceName: "Edge-Proxy",
+    baseDir: "/workspace",
+    generatedAt: "2026-12-06T18:00:00.000Z",
+  });
+  assert.ok(report.markdown.includes("PRX009"));
+  assert.ok(report.markdown.includes("StackGuard v0.2.0"));
+  assert.match(report.sha256, /^[0-9a-f]{64}$/);
 });

@@ -6,6 +6,7 @@ import { getRulesByCategory } from "../rules/catalog";
 import { auditMcp } from "../rules/mcpRules";
 import { auditN8n } from "../rules/n8nRules";
 import { auditDockerCompose } from "../rules/dockerRules";
+import { auditProxyConfig } from "../rules/proxyRules";
 
 const IGNORED_DIRS = new Set([
   "node_modules",
@@ -49,6 +50,8 @@ export function auditContent(
     rawFindings = auditN8n(filePath, content);
   } else if (targetType === "docker") {
     rawFindings = auditDockerCompose(filePath, content);
+  } else if (targetType === "proxy") {
+    rawFindings = auditProxyConfig(filePath, content);
   }
 
   const proEnabled = options.proEnabled ?? false;

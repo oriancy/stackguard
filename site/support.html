@@ -37,22 +37,22 @@
 
       <h2 id="install">1. Installation (VS Code, Cursor, Windsurf)</h2>
       <p>
-        Download the signed local <code>.vsix</code> package directly (136 KB, zero telemetry) or install from VS Code Marketplace / Open VSX once published:
+        Download the signed local <code>.vsix</code> package directly (156 KB, zero telemetry) or install from VS Code Marketplace / Open VSX once published:
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
-          Download stackguard-0.1.0.vsix (136 KB)
+        <a class="btn btn-primary" href="/downloads/stackguard-0.2.0.vsix" download="stackguard-0.2.0.vsix">
+          Download stackguard-0.2.0.vsix (156 KB)
         </a>
         <a class="btn btn-secondary" href="/#scanner">Open Free Browser Scanner</a>
       </div>
       <pre class="code-block"># Verify checksum (optional)
-shasum -a 256 stackguard-0.1.0.vsix
-# Expected: a2a6e711bbd1331cd0971a4186c98048a232eede1dafa1b8822411cefbe35853
+shasum -a 256 stackguard-0.2.0.vsix
+# Expected: c5c2da2dae1d34a86e5b94f40f1906623f49a89f6179b91dfde029de2ea21bfd
 
-code --install-extension stackguard-0.1.0.vsix
+code --install-extension stackguard-0.2.0.vsix
 # Or for Cursor / Windsurf:
-cursor --install-extension stackguard-0.1.0.vsix
-windsurf --install-extension stackguard-0.1.0.vsix</pre>
+cursor --install-extension stackguard-0.2.0.vsix
+windsurf --install-extension stackguard-0.2.0.vsix</pre>
 
       <h2>2. Activating a Pro License Key</h2>
       <ol>
@@ -69,7 +69,7 @@ STACKGUARD_LICENSE_KEY="STKG-..." stackguard-cli . --format sarif --out stackgua
 # Export SOC 2 / ISO 27001 / DORA Markdown report with SHA-256 seal
 STACKGUARD_LICENSE_KEY="STKG-..." stackguard-cli . --format markdown --out audit-report.md
 
-# Free offline check (19 critical rules)
+# Free offline check (25 critical rules)
 stackguard-cli . --free --fail-on error</pre>
 
       <h2>4. Contact &amp; Refunds</h2>

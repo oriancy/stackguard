@@ -29,14 +29,14 @@ function extractRuleRowIds(html) {
   return [...html.matchAll(/<tr data-rule-id="([A-Z0-9]+)">/g)].map((m) => m[1]);
 }
 
-function assertDedicatedScannerPage({ file, canonical, category, expectedCount, extraLinks = [] }) {
+function assertDedicatedScannerPage({ file, canonical, category, expectedCount, defaultSample = category, extraLinks = [] }) {
   const api = loadScannerApi();
   const html = fs.readFileSync(path.join(SITE_DIR, file), "utf8");
 
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${file} canonical mismatch`);
-  assert.ok(html.includes(`data-default-sample="${category}"`), `${file} must preset default sample ${category}`);
+  assert.ok(html.includes(`data-default-sample="${defaultSample}"`), `${file} must preset default sample ${defaultSample}`);
   assert.ok(html.includes(`data-default-mode="${category}"`), `${file} must preset default mode ${category}`);
-  assert.ok(html.includes('href="/downloads/stackguard-0.1.0.vsix"'), `${file} must link to .vsix`);
+  assert.ok(html.includes('href="/downloads/stackguard-0.2.0.vsix"'), `${file} must link to .vsix 0.2.0`);
   assert.ok(html.includes(POLAR_SOLO), `${file} must include Polar Solo $29 link`);
   assert.ok(html.includes(POLAR_TEAM), `${file} must include Polar Team $49 link`);
   assert.ok(html.includes('<script defer src="/scanner-bundle.js"></script>'), `${file} must load scanner-bundle.js`);
@@ -108,23 +108,35 @@ test("Docker dedicated SEO page renders exact 18 real Docker rules, valid JSON-L
   });
 });
 
-test("Union of 3 dedicated scanner pages matches all 56 real RULE_CATALOG rules with 0 invented rules", () => {
+test("Caddy & Traefik dedicated SEO page renders exact 16 real PRX rules, valid JSON-LD, and CTAs", () => {
+  assertDedicatedScannerPage({
+    file: "caddy-traefik-hardening.html",
+    canonical: "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
+    category: "proxy",
+    defaultSample: "caddy",
+    expectedCount: 16,
+    extraLinks: ["https://oriancy.com/", 'data-sample="caddy"', 'data-sample="traefik"'],
+  });
+});
+
+test("Union of 4 dedicated scanner pages matches all 72 real RULE_CATALOG rules with 0 invented rules", () => {
   const api = loadScannerApi();
   const files = [
     "mcp-security-scanner.html",
     "n8n-workflow-security-audit.html",
     "docker-compose-security-checker.html",
+    "caddy-traefik-hardening.html",
   ];
   const allRendered = files.flatMap((f) =>
     extractRuleRowIds(fs.readFileSync(path.join(SITE_DIR, f), "utf8")),
   );
   const catalogIds = Array.from(api.RULE_CATALOG, (r) => r.id);
-  assert.equal(allRendered.length, 56);
-  assert.equal(new Set(allRendered).size, 56);
+  assert.equal(allRendered.length, 72);
+  assert.equal(new Set(allRendered).size, 72);
   assert.deepEqual([...allRendered].sort(), [...catalogIds].sort());
 });
 
-test("Internal links on index.html and sitemap.xml cover all 3 dedicated scanners and oriancy.com", () => {
+test("Internal links on index.html and sitemap.xml cover all 4 dedicated scanners and oriancy.com", () => {
   const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
   const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
 
@@ -132,6 +144,7 @@ test("Internal links on index.html and sitemap.xml cover all 3 dedicated scanner
     "/mcp-security-scanner.html",
     "/n8n-workflow-security-audit.html",
     "/docker-compose-security-checker.html",
+    "/caddy-traefik-hardening.html",
   ]) {
     assert.ok(indexHtml.includes(`href="${slug}"`), `index.html must link to ${slug}`);
     assert.ok(
@@ -164,7 +177,7 @@ test("All site HTML pages contain 0 personal street address and 0 leaked secrets
   }
 });
 
-test("site/llms.txt documents all 56 exact rules (18 MCP, 20 n8n, 18 Docker), 3 scanners, .vsix, Polar Pro, and 0 secrets/street", () => {
+test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 Proxy), 4 scanners, .vsix, Polar Pro, and 0 secrets/street", () => {
   const api = loadScannerApi();
   const llmsPath = path.join(SITE_DIR, "llms.txt");
   assert.equal(fs.existsSync(llmsPath), true, "Missing site/llms.txt");
@@ -177,7 +190,8 @@ test("site/llms.txt documents all 56 exact rules (18 MCP, 20 n8n, 18 Docker), 3 
     "https://stackguard.oriancy.com/mcp-security-scanner.html",
     "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
     "https://stackguard.oriancy.com/docker-compose-security-checker.html",
-    "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+    "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
+    "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
     POLAR_SOLO,
     POLAR_TEAM,
     "$29",
@@ -191,16 +205,17 @@ test("site/llms.txt documents all 56 exact rules (18 MCP, 20 n8n, 18 Docker), 3 
     assert.ok(llms.includes(rule.title), `site/llms.txt missing exact title for ${rule.id}`);
   }
 
-  const bulletIds = [...llms.matchAll(/^- `((?:MCP|N8N|DKR)\d{3})`/gm)].map((m) => m[1]);
-  assert.equal(bulletIds.length, 56, "site/llms.txt must list exactly 56 rule bullets");
-  assert.equal(new Set(bulletIds).size, 56, "site/llms.txt rule bullets must be unique");
+  const bulletIds = [...llms.matchAll(/^- `((?:MCP|N8N|DKR|PRX)\d{3})`/gm)].map((m) => m[1]);
+  assert.equal(bulletIds.length, 72, "site/llms.txt must list exactly 72 rule bullets");
+  assert.equal(new Set(bulletIds).size, 72, "site/llms.txt rule bullets must be unique");
   assert.deepEqual([...bulletIds].sort(), Array.from(api.RULE_CATALOG, (r) => r.id).sort());
   const counts = {
     mcp: bulletIds.filter((id) => id.startsWith("MCP")).length,
     n8n: bulletIds.filter((id) => id.startsWith("N8N")).length,
     docker: bulletIds.filter((id) => id.startsWith("DKR")).length,
+    proxy: bulletIds.filter((id) => id.startsWith("PRX")).length,
   };
-  assert.deepEqual(counts, { mcp: 18, n8n: 20, docker: 18 });
+  assert.deepEqual(counts, { mcp: 18, n8n: 20, docker: 18, proxy: 16 });
 
   assert.doesNotMatch(llms, /\b\d{1,4}\s+(?:rue|avenue|boulevard|all[ée]e|impasse|chemin)\b/i);
   assert.doesNotMatch(llms, /\b(?:sk-(?:proj|live|ant)-[A-Za-z0-9_-]{16,}|polar_oat_[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/);

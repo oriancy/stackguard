@@ -1,4 +1,4 @@
-export type RuleCategory = "mcp" | "n8n" | "docker";
+export type RuleCategory = "mcp" | "n8n" | "docker" | "proxy";
 
 export type Severity = "error" | "warning" | "info";
 

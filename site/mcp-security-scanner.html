@@ -29,8 +29,8 @@
             "applicationCategory": "SecurityApplication",
             "operatingSystem": "Web, Windows, macOS, Linux",
             "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
-            "softwareVersion": "0.1.0",
-            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+            "softwareVersion": "0.2.0",
+            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
             "description": "Free 100% client-side browser security scanner for mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json with 18 static AST checks and 0 bytes uploaded.",
             "publisher": {
               "@type": "Organization",
@@ -96,7 +96,7 @@
                 "name": "How do I enforce these 18 MCP rules in VS Code, Cursor, or CI?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Install the free stackguard-0.1.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 56 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports."
+                  "text": "Install the free stackguard-0.2.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 72 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports."
                 }
               }
             ]
@@ -113,10 +113,11 @@
           <span>StackGuard</span>
         </a>
         <nav class="top-nav" aria-label="Primary">
-          <a href="/">All 56 Rules</a>
+          <a href="/">All 72 Rules</a>
           <a href="/mcp-security-scanner.html" aria-current="page">MCP</a>
           <a href="/n8n-workflow-security-audit.html">n8n</a>
           <a href="/docker-compose-security-checker.html">Docker</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
           <a href="/support.html">Support</a>
         </nav>
       </div>
@@ -135,8 +136,8 @@
 
       <div class="cta-row">
         <a class="btn btn-primary" href="#scanner">Run Free Local Scan</a>
-        <a class="btn btn-secondary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
-          Download Free .vsix (136 KB)
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.2.0.vsix" download="stackguard-0.2.0.vsix">
+          Download Free .vsix (156 KB)
         </a>
         <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
           Pro Solo — $29 one-time
@@ -202,10 +203,11 @@
           <label class="scanner-mode-wrap" for="scanner-mode">
             <span>Format:</span>
             <select id="scanner-mode" class="scanner-select">
-              <option value="auto">Auto-detect (MCP / n8n / Docker)</option>
+              <option value="auto">Auto-detect (MCP / n8n / Docker / Proxy)</option>
               <option value="mcp" selected>MCP (mcp.json)</option>
               <option value="n8n">n8n Workflow (*.n8n.json)</option>
               <option value="docker">Docker Compose (.yml)</option>
+              <option value="proxy">Reverse Proxy (Caddyfile / Traefik)</option>
             </select>
           </label>
           <div class="scanner-actions">
@@ -219,11 +221,11 @@
 
         <div class="upsell-strip">
           <div class="upsell-copy">
-            <strong>Enforce all 56 rules in VS Code, Cursor, Windsurf &amp; CI</strong>
+            <strong>Enforce all 72 rules in VS Code, Cursor, Windsurf &amp; CI</strong>
             Download the free <code>.vsix</code> locally—or unlock Pro once (no subscription) for full workspace audits, <code>stackguard-cli</code>, SARIF 2.1.0, and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.
           </div>
           <div class="upsell-actions">
-            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.2.0.vsix" download="stackguard-0.2.0.vsix">
               Download Free .vsix
             </a>
             <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
@@ -583,7 +585,8 @@
         <div class="cross-links-row">
           <a href="/n8n-workflow-security-audit.html">n8n Workflow Security Auditor (20 rules)</a>
           <a href="/docker-compose-security-checker.html">Docker Compose Security Checker (18 rules)</a>
-          <a href="/">Full 56-Rule Multi-Stack Scanner</a>
+          <a href="/caddy-traefik-hardening.html">Caddyfile &amp; Traefik Hardening Linter (16 rules)</a>
+          <a href="/">Full 72-Rule Multi-Stack Scanner</a>
           <a href="https://oriancy.com/">Built by Oriancy</a>
         </div>
       </div>
@@ -604,7 +607,7 @@
         </div>
         <div class="faq-item">
           <h3>How do I enforce these 18 MCP rules in VS Code, Cursor, or CI?</h3>
-          <p>Install the free stackguard-0.1.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 56 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.</p>
+          <p>Install the free stackguard-0.2.0.vsix extension for real-time IDE diagnostics and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) to run all 72 rules in IDE and CI with SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports.</p>
         </div>
       </div>
     </main>
@@ -620,6 +623,7 @@
           <a href="/mcp-security-scanner.html">MCP Scanner</a>
           <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
           <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
           <a href="/privacy.html">Privacy Policy</a>
           <a href="/support.html">Support &amp; Docs</a>
         </div>

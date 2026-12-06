@@ -153,13 +153,22 @@ export function detectTargetType(filePath: string, content?: string): RuleCatego
   }
 
   if (
+    /^caddyfile(?:[.-][^/]+)?$/i.test(base) ||
+    base.endsWith(".caddy") ||
+    base.endsWith(".caddyfile") ||
+    /^traefik(?:[.-][^/]+)?\.(?:ya?ml|toml)$/i.test(base)
+  ) {
+    return "proxy";
+  }
+
+  if (
     base.endsWith(".n8n.json") ||
     (base.endsWith(".json") && /workflow/i.test(base))
   ) {
     return "n8n";
   }
 
-  // Content-based fallback for arbitrary JSON/YAML fixtures
+  // Content-based fallback for arbitrary JSON/YAML/TOML/Caddyfile fixtures
   if (content && base.endsWith(".json")) {
     if (/"mcpServers"\s*:/.test(content) || (/"servers"\s*:/.test(content) && /"command"\s*:/.test(content))) {
       return "mcp";
@@ -172,6 +181,30 @@ export function detectTargetType(filePath: string, content?: string): RuleCatego
   if (content && (base.endsWith(".yml") || base.endsWith(".yaml"))) {
     if (/^services\s*:/m.test(content) && /\b(?:image|build|ports|volumes)\s*:/m.test(content)) {
       return "docker";
+    }
+    if (
+      /^\s*(?:entryPoints|providers|serversTransport)\s*:/m.test(content) ||
+      (/^\s*(?:api|http|tls)\s*:/m.test(content) &&
+        /\b(?:exposedByDefault|insecureSkipVerify|redirections|minVersion|basicAuth|rateLimit|routers|middlewares|insecure)\b/.test(content))
+    ) {
+      return "proxy";
+    }
+  }
+
+  if (content && base.endsWith(".toml")) {
+    if (
+      /^\s*\[(?:api|entryPoints|providers|serversTransport|tls|http)(?:\.[^\]]+)?\]/m.test(content)
+    ) {
+      return "proxy";
+    }
+  }
+
+  if (content) {
+    if (
+      /\b(?:reverse_proxy|file_server|auto_https|tls_insecure_skip_verify|log_credentials)\b/.test(content) ||
+      (/^\s*admin\s+\S+/m.test(content) && /\{/.test(content))
+    ) {
+      return "proxy";
     }
   }
 

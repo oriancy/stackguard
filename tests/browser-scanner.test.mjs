@@ -31,12 +31,12 @@ function loadBrowserBundleInIsolatedSandbox() {
   };
 }
 
-test("Browser scanner bundle loads cleanly with 56 rules and 0 Node/network deps", () => {
+test("Browser scanner bundle loads cleanly with 72 rules and 0 Node/network deps", () => {
   assert.ok(fs.existsSync(BUNDLE_PATH), "site/scanner-bundle.js must exist");
   const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
   assert.ok(api, "window.StackGuardScanner must be defined");
-  assert.equal(api.TOTAL_RULES, 56);
-  assert.equal(api.RULE_CATALOG.length, 56);
+  assert.equal(api.TOTAL_RULES, 72);
+  assert.equal(api.RULE_CATALOG.length, 72);
   assert.equal(getNetworkCalls(), 0);
 });
 
@@ -92,15 +92,51 @@ test("Browser scanner detects vulnerable docker-compose.yml with grouped severit
   }
 });
 
-test("Browser scanner reports 0 false positives on clean hardened config", () => {
+test("Browser scanner detects vulnerable Caddyfile (PRX001..PRX008) with 0 network calls", () => {
   const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
-  const report = api.scanConfig(api.SAMPLE_PAYLOADS.cleanMcp.content, "auto");
-  assert.equal(report.targetType, "mcp");
-  assert.equal(report.counts.total, 0);
-  assert.equal(report.score, 100);
-  assert.equal(report.riskScore, 0);
-  assert.equal(report.riskLabel, "CLEAN");
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.caddy.content, "auto");
+  assert.equal(report.targetType, "proxy");
+  assert.equal(report.virtualFile, "Caddyfile");
   assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+  assert.ok(report.counts.CRITICAL >= 3, `expected >= 3 CRITICAL, got ${report.counts.CRITICAL}`);
+  const ids = new Set(report.findings.map((f) => f.ruleId));
+  for (let i = 1; i <= 8; i++) {
+    const id = `PRX${String(i).padStart(3, "0")}`;
+    assert.ok(ids.has(id), `Expected ${id} in vulnerable Caddyfile sample findings`);
+  }
+});
+
+test("Browser scanner detects vulnerable traefik.yml (PRX009..PRX016) with 0 network calls", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.traefik.content, "auto");
+  assert.equal(report.targetType, "proxy");
+  assert.equal(report.virtualFile, "traefik.yml");
+  assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+  assert.ok(report.counts.CRITICAL >= 5, `expected >= 5 CRITICAL, got ${report.counts.CRITICAL}`);
+  const ids = new Set(report.findings.map((f) => f.ruleId));
+  for (let i = 9; i <= 16; i++) {
+    const id = `PRX${String(i).padStart(3, "0")}`;
+    assert.ok(ids.has(id), `Expected ${id} in vulnerable traefik.yml sample findings`);
+  }
+});
+
+test("Browser scanner reports 0 false positives on clean hardened configs (MCP, Caddyfile, traefik.yml)", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  for (const [key, expectedType] of [
+    ["cleanMcp", "mcp"],
+    ["cleanCaddy", "proxy"],
+    ["cleanTraefik", "proxy"],
+  ]) {
+    const report = api.scanConfig(api.SAMPLE_PAYLOADS[key].content, "auto");
+    assert.equal(report.targetType, expectedType, `${key} targetType`);
+    assert.equal(report.counts.total, 0, `${key} should have 0 findings, got: ${report.findings.map((f) => f.ruleId).join(", ")}`);
+    assert.equal(report.score, 100);
+    assert.equal(report.riskScore, 0);
+    assert.equal(report.riskLabel, "CLEAN");
+    assert.equal(report.bytesSentOverNetwork, 0);
+  }
   assert.equal(getNetworkCalls(), 0);
 });
 

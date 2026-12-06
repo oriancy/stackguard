@@ -1,25 +1,26 @@
 # StackGuard
 
-> 100% local, zero-telemetry static security analyzer for Model Context Protocol (MCP) configs, n8n workflows, and Docker Compose files. 56 deterministic AST rules (18 MCP, 20 n8n, 18 Docker), 0 bytes uploaded in browser scanners, 1-click IDE Quick Fixes, SARIF 2.1.0 output, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.
+> 100% local, zero-telemetry static security analyzer for Model Context Protocol (MCP) configs, n8n workflows, Docker Compose files, and Caddy/Traefik reverse proxies. 72 deterministic AST rules (18 MCP, 20 n8n, 18 Docker, 16 Caddy/Traefik), 0 bytes uploaded in browser scanners, 1-click IDE Quick Fixes, SARIF 2.1.0 output, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.
 
 Publisher: Sébastien Borne — Entrepreneur Individuel (d/b/a Oriancy), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France.
 Contact: support@oriancy.com
 
-## Free Zero-Upload Browser Scanners (All 56 Rules)
+## Free Zero-Upload Browser Scanners (All 72 Rules)
 
-- [StackGuard All-in-One Browser Scanner](https://stackguard.oriancy.com/): Runs all 56 TypeScript AST rules locally in-browser (`scanner-bundle.js`) with auto-detection for `mcp.json`, `*.n8n.json`, and `docker-compose.yml`; 0 bytes leave the device.
+- [StackGuard All-in-One Browser Scanner](https://stackguard.oriancy.com/): Runs all 72 TypeScript AST rules locally in-browser (`scanner-bundle.js`) with auto-detection for `mcp.json`, `*.n8n.json`, `docker-compose.yml`, `Caddyfile`, `traefik.yml`, and `traefik.toml`; 0 bytes leave the device.
 - [MCP Security Scanner (18 Rules)](https://stackguard.oriancy.com/mcp-security-scanner.html): Dedicated zero-upload browser auditor for `mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, and `claude_desktop_config.json` (`MCP001`–`MCP018`).
 - [n8n Workflow Security Auditor (20 Rules)](https://stackguard.oriancy.com/n8n-workflow-security-audit.html): Dedicated zero-upload browser auditor for `*.n8n.json` and `*workflow*.json` exports (`N8N001`–`N8N020`).
 - [Docker Compose Security Checker (18 Rules)](https://stackguard.oriancy.com/docker-compose-security-checker.html): Dedicated zero-upload browser linter for `docker-compose*.yml` and `compose*.yml` (`DKR001`–`DKR018`).
+- [Caddyfile & Traefik Hardening Linter (16 Rules)](https://stackguard.oriancy.com/caddy-traefik-hardening.html): Dedicated zero-upload browser linter for `Caddyfile`, `traefik*.yml`, and `traefik*.toml` (`PRX001`–`PRX016`).
 
 ## IDE Extension (.vsix), CI CLI & Licensing
 
-- [Download StackGuard v0.1.0 (.vsix)](https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix): Direct install package for VS Code, Cursor, and Windsurf (`136 KB`, MIT license). Free tier includes 19 critical IDE rules and 1-click Quick Fixes with zero telemetry; all 56 rules run free in the browser scanner.
-- [StackGuard Pro — Solo License ($29 one-time)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe): One-time payment (no subscription) via Polar.sh for up to 3 machine activations; unlocks all 56 rules in IDE and `stackguard-cli`, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA Markdown reports.
+- [Download StackGuard v0.2.0 (.vsix)](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix): Direct install package for VS Code, Cursor, and Windsurf (`156 KB`, MIT license). Free tier includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry; all 72 rules run free in the browser scanner.
+- [StackGuard Pro — Solo License ($29 one-time)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe): One-time payment (no subscription) via Polar.sh for up to 3 machine activations; unlocks all 72 rules in IDE and `stackguard-cli`, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA Markdown reports.
 - [StackGuard Pro — Team License ($49 one-time)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF): One-time payment (no subscription) via Polar.sh for up to 10 machine activations across developer workstations and CI runners, with self-service seat management and Polar.sh MoR VAT/Sales Tax invoicing.
 - Offline license validation: Pro keys (`STKG-...`) validate once against Polar.sh's public Customer Portal API (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) and cache locally in IDE `SecretStorage` with a 14-day offline grace period. Scanned files and source code are never transmitted.
 
-## Complete 56-Rule Local Catalog
+## Complete 72-Rule Local Catalog
 
 ### MCP Config Rules (18 rules: MCP001–MCP018)
 
@@ -85,6 +86,25 @@ Contact: support@oriancy.com
 - `DKR016` (warning · pro · CWE-614): Insecure TLS or cookie override in Docker environment
 - `DKR017` (info · pro · CWE-732): Writable root filesystem (read_only not enabled)
 - `DKR018` (info · pro · CWE-770): Missing container log rotation (logging.options.max-size)
+
+### Reverse-Proxy Rules: Caddy & Traefik (16 rules: PRX001–PRX016)
+
+- `PRX001` (error · free · CWE-668): Caddy admin API exposed outside localhost
+- `PRX002` (error · free · CWE-319): Automatic HTTPS disabled in Caddyfile (auto_https off)
+- `PRX003` (error · pro · CWE-319): Cleartext HTTP Caddy site block without HTTPS redirect
+- `PRX004` (error · free · CWE-295): Upstream TLS verification disabled in Caddy (tls_insecure_skip_verify)
+- `PRX005` (warning · pro · CWE-523): Missing Strict-Transport-Security (HSTS) header in Caddy
+- `PRX006` (warning · pro · CWE-693): Missing X-Content-Type-Options or X-Frame-Options headers in Caddy
+- `PRX007` (error · pro · CWE-548): Directory browsing enabled on Caddy file_server (file_server browse)
+- `PRX008` (warning · pro · CWE-532): Debug mode or sensitive credential logging enabled in Caddy
+- `PRX009` (error · free · CWE-306): Traefik API/dashboard exposed insecurely (api.insecure: true)
+- `PRX010` (error · free · CWE-668): Traefik Docker provider auto-exposes containers (exposedByDefault: true)
+- `PRX011` (error · free · CWE-269): Traefik Docker socket mounted writable or exposed without proxy
+- `PRX012` (error · pro · CWE-295): Upstream TLS verification disabled in Traefik (insecureSkipVerify: true)
+- `PRX013` (warning · pro · CWE-319): Traefik HTTP entrypoint (:80) missing HTTPS redirection
+- `PRX014` (error · pro · CWE-327): Weak TLS minimum version (< VersionTLS12) in Traefik
+- `PRX015` (error · pro · CWE-256): Plaintext or weak password hash in Traefik basicAuth middleware
+- `PRX016` (warning · pro · CWE-770): Missing rate-limit middleware on Traefik sensitive routes
 
 ## Documentation, Privacy & Vendor Hub
 

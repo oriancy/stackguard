@@ -33,7 +33,7 @@ export function buildSarifReport(
   results: AuditResult[],
   options: SarifExportOptions = {},
 ): Record<string, unknown> {
-  const toolVersion = options.toolVersion ?? "0.1.0";
+  const toolVersion = options.toolVersion ?? "0.2.0";
   const allFindings = results.flatMap((r) => r.findings);
   const triggeredRuleIds = new Set(allFindings.map((f) => f.ruleId));
 
@@ -112,7 +112,7 @@ export function buildSarifReport(
         tool: {
           driver: {
             name: "StackGuard",
-            fullName: "StackGuard — Local MCP, n8n & Docker Security Auditor",
+            fullName: "StackGuard — Local MCP, n8n, Docker & Caddy/Traefik Security Auditor",
             version: toolVersion,
             informationUri: "https://stackguard.oriancy.com/",
             rules,

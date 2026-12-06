@@ -28,7 +28,7 @@ export function buildComplianceMarkdownReport(
   options: ComplianceReportOptions = {},
 ): ComplianceReportOutput {
   const generatedAt = options.generatedAt ?? new Date().toISOString();
-  const toolVersion = options.toolVersion ?? "0.1.0";
+  const toolVersion = options.toolVersion ?? "0.2.0";
   const workspaceName = options.workspaceName ?? "Workspace";
 
   const findings = results.flatMap((r) => r.findings);
@@ -74,7 +74,7 @@ export function buildComplianceMarkdownReport(
   lines.push("## 2. Control Framework Coverage (SOC 2 · ISO 27001 · DORA)");
   lines.push("");
   if (findings.length === 0) {
-    lines.push("No control violations were detected across audited MCP, n8n, and Docker Compose artifacts.");
+    lines.push("No control violations were detected across audited MCP, n8n, Docker Compose, and Caddy/Traefik artifacts.");
   } else {
     lines.push("| Framework | Triggered Controls | Findings |");
     lines.push("|---|---|---:|");

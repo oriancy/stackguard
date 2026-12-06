@@ -16,7 +16,7 @@ import {
 } from "./licensing/polarLicense";
 import { getRule } from "./rules/catalog";
 
-const EXTENSION_VERSION = "0.1.0";
+const EXTENSION_VERSION = "0.2.0";
 
 function toVsCodeSeverity(sev: Severity): vscode.DiagnosticSeverity {
   if (sev === "error") return vscode.DiagnosticSeverity.Error;
@@ -40,7 +40,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
   const licenseManager = new PolarLicenseManager(secretAdapter);
 
   let proActive = false;
-  let lastLicenseReason = "Free tier (19 critical rules active).";
+  let lastLicenseReason = "Free tier (25 critical rules active).";
 
   const refreshLicenseState = async (forceOnline = false): Promise<boolean> => {
     const check = await licenseManager.verify(forceOnline);
@@ -164,11 +164,17 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     return allResults;
   };
 
-  // Register Quick Fix provider for JSON, JSONC, and YAML
+  // Register Quick Fix provider for JSON, JSONC, YAML, TOML, and Caddyfile documents
   const selector: vscode.DocumentSelector = [
     { language: "json" },
     { language: "jsonc" },
     { language: "yaml" },
+    { language: "toml" },
+    { language: "caddyfile" },
+    { pattern: "**/Caddyfile*" },
+    { pattern: "**/*.caddy" },
+    { pattern: "**/*.caddyfile" },
+    { pattern: "**/traefik*.{yml,yaml,toml}" },
   ];
   context.subscriptions.push(
     vscode.languages.registerCodeActionsProvider(
@@ -212,7 +218,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       const res = auditDocument(editor.document);
       if (!res) {
         vscode.window.showInformationMessage(
-          "StackGuard: Active file is not a recognized MCP, n8n, or Docker Compose file.",
+          "StackGuard: Active file is not a recognized MCP, n8n, Docker Compose, Caddyfile, or Traefik file.",
         );
         return;
       }
@@ -299,7 +305,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         updateStatusBar(
           vscode.window.activeTextEditor ? auditDocument(vscode.window.activeTextEditor.document) : undefined,
         );
-        vscode.window.showInformationMessage("StackGuard Pro activated! All 56 rules, SARIF & Compliance exports unlocked.");
+        vscode.window.showInformationMessage("StackGuard Pro activated! All 72 rules, SARIF & Compliance exports unlocked.");
       } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         vscode.window.showErrorMessage(`StackGuard License Activation failed: ${msg}`);
@@ -314,7 +320,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
       if (proActive) {
         vscode.window.showInformationMessage(`StackGuard Pro: ${lastLicenseReason}`);
       } else {
-        await promptProUpgrade("StackGuard Pro (56 rules + SARIF + SOC 2/ISO 27001/DORA)");
+        await promptProUpgrade("StackGuard Pro (72 rules + SARIF + SOC 2/ISO 27001/DORA)");
       }
     }),
 

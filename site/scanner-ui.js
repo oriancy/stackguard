@@ -61,7 +61,7 @@
       var emptyMsg = el(
         "div",
         "scanner-empty",
-        "Paste an mcp.json, n8n workflow JSON, or docker-compose.yml above—or click one of the 3 sample buttons—to audit it locally in your browser."
+        "Paste an mcp.json, n8n workflow JSON, docker-compose.yml, Caddyfile, or traefik.yml above—or click a sample button—to audit it locally in your browser."
       );
       resultsEl.appendChild(emptyMsg);
       return;
@@ -71,7 +71,7 @@
       var unknownBox = el(
         "div",
         "scanner-empty",
-        "Could not auto-detect file format. Select MCP, n8n, or Docker Compose from the format selector, or paste a valid mcp.json, n8n workflow JSON, or docker-compose.yml."
+        "Could not auto-detect file format. Select MCP, n8n, Docker Compose, or Reverse Proxy (Caddyfile / Traefik) from the format selector, or paste a valid config."
       );
       resultsEl.appendChild(unknownBox);
       return;

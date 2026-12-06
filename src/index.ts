@@ -5,6 +5,7 @@ export * from "./rules/catalog";
 export * from "./rules/mcpRules";
 export * from "./rules/n8nRules";
 export * from "./rules/dockerRules";
+export * from "./rules/proxyRules";
 export * from "./fixes/quickFixEngine";
 export * from "./exporters/sarifExporter";
 export * from "./exporters/complianceReport";

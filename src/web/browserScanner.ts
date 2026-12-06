@@ -4,6 +4,7 @@ import { getRule, getRulesByCategory, RULE_CATALOG } from "../rules/catalog";
 import { auditDockerCompose } from "../rules/dockerRules";
 import { auditMcp } from "../rules/mcpRules";
 import { auditN8n } from "../rules/n8nRules";
+import { auditProxyConfig, detectProxyFlavor } from "../rules/proxyRules";
 
 export type RiskLevel = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
 export type InputMode = "auto" | RuleCategory;
@@ -47,9 +48,17 @@ const CRITICAL_RULE_IDS = new Set<string>([
   "DKR003",
   "DKR009",
   "DKR012",
+  "PRX001",
+  "PRX002",
+  "PRX004",
+  "PRX009",
+  "PRX010",
+  "PRX011",
+  "PRX012",
+  "PRX015",
 ]);
 
-export const ENGINE_VERSION = "0.1.0";
+export const ENGINE_VERSION = "0.2.0";
 export const TOTAL_RULES = RULE_CATALOG.length;
 
 export function mapRiskLevel(finding: Pick<Finding, "ruleId" | "severity">): RiskLevel {
@@ -66,14 +75,29 @@ export function detectInputTarget(
   if (mode === "mcp") return { targetType: "mcp", virtualFile: ".cursor/mcp.json" };
   if (mode === "n8n") return { targetType: "n8n", virtualFile: "workflow.n8n.json" };
   if (mode === "docker") return { targetType: "docker", virtualFile: "docker-compose.yml" };
+  if (mode === "proxy") {
+    const flavor = detectProxyFlavor("", content);
+    const virtualFile =
+      flavor === "caddy" ? "Caddyfile" : flavor === "traefik-toml" ? "traefik.toml" : "traefik.yml";
+    return { targetType: "proxy", virtualFile };
+  }
 
   const trimmed = content.trim();
   if (!trimmed) {
     return { targetType: "unknown", virtualFile: "untitled" };
   }
 
-  // JSON-like content -> check MCP vs n8n
-  if (trimmed.startsWith("{") || trimmed.startsWith("[") || trimmed.startsWith("//") || trimmed.startsWith("/*")) {
+  // JSON-like content -> check MCP vs n8n (skip Caddyfile global options starting with '{' + Caddy directives)
+  const looksLikeCaddyGlobal =
+    trimmed.startsWith("{") &&
+    !/^\{\s*"/.test(trimmed) &&
+    /\b(?:admin|auto_https|debug|email|reverse_proxy|file_server|tls_insecure_skip_verify|log_credentials)\b/.test(trimmed);
+
+  if (!looksLikeCaddyGlobal && (trimmed.startsWith("{") || trimmed.startsWith("[") || trimmed.startsWith("//") || trimmed.startsWith("/*"))) {
+    // Check Traefik TOML before JSON array
+    if (/^\s*\[(?:api|entryPoints|providers|serversTransport|tls|http)(?:\.[^\]]+)?\]/im.test(trimmed)) {
+      return { targetType: "proxy", virtualFile: "traefik.toml" };
+    }
     const jsonType = detectTargetType("config.json", trimmed);
     if (jsonType === "mcp") return { targetType: "mcp", virtualFile: ".cursor/mcp.json" };
     if (jsonType === "n8n") return { targetType: "n8n", virtualFile: "workflow.n8n.json" };
@@ -83,6 +107,31 @@ export function detectInputTarget(
     if (/"nodes"\s*:\s*\[/i.test(trimmed) || /n8n-nodes-base/i.test(trimmed)) {
       return { targetType: "n8n", virtualFile: "workflow.n8n.json" };
     }
+  }
+
+  // Traefik TOML sections
+  if (/^\s*\[(?:api|entryPoints|providers|serversTransport|tls|http)(?:\.[^\]]+)?\]/im.test(trimmed)) {
+    return { targetType: "proxy", virtualFile: "traefik.toml" };
+  }
+
+  // Traefik YAML / CLI flags
+  if (
+    /^\s*(?:entryPoints|providers|serversTransport)\s*:/im.test(trimmed) ||
+    (/^\s*(?:api|http|tls)\s*:/im.test(trimmed) &&
+      /\b(?:exposedByDefault|insecureSkipVerify|redirections|minVersion|basicAuth|rateLimit|routers|middlewares|insecure)\b/i.test(trimmed)) ||
+    /--(?:api\.insecure|providers\.docker\.|serversTransport\.|entrypoints\.)/i.test(trimmed)
+  ) {
+    return { targetType: "proxy", virtualFile: "traefik.yml" };
+  }
+
+  // Caddyfile directives
+  if (
+    looksLikeCaddyGlobal ||
+    /\b(?:reverse_proxy|file_server|auto_https|tls_insecure_skip_verify|log_credentials)\b/.test(trimmed) ||
+    (/^\s*admin\s+\S+/m.test(trimmed) && /\{/.test(trimmed)) ||
+    (/^\s*(?:https?:\/\/[^\s{]+|:80\b)[^{]*\{/m.test(trimmed) && /\b(?:header|redir|respond|root|encode)\b/.test(trimmed))
+  ) {
+    return { targetType: "proxy", virtualFile: "Caddyfile" };
   }
 
   // YAML-like content -> Docker Compose
@@ -140,6 +189,8 @@ export function scanConfig(content: string, mode: InputMode = "auto"): BrowserSc
     rawFindings = auditN8n(virtualFile, content);
   } else if (targetType === "docker") {
     rawFindings = auditDockerCompose(virtualFile, content);
+  } else if (targetType === "proxy") {
+    rawFindings = auditProxyConfig(virtualFile, content);
   }
 
   rawFindings.sort((a, b) => a.line - b.line || a.column - b.column || a.ruleId.localeCompare(b.ruleId));
@@ -191,12 +242,15 @@ export function scanConfig(content: string, mode: InputMode = "auto"): BrowserSc
   };
 }
 
-export const SAMPLE_PAYLOADS: Record<"mcp" | "n8n" | "docker" | "cleanMcp", {
-  label: string;
-  mode: RuleCategory;
-  fileName: string;
-  content: string;
-}> = {
+export const SAMPLE_PAYLOADS: Record<
+  "mcp" | "n8n" | "docker" | "cleanMcp" | "caddy" | "traefik" | "cleanCaddy" | "cleanTraefik",
+  {
+    label: string;
+    mode: RuleCategory;
+    fileName: string;
+    content: string;
+  }
+> = {
   mcp: {
     label: "Vulnerable mcp.json",
     mode: "mcp",
@@ -341,6 +395,153 @@ export const SAMPLE_PAYLOADS: Record<"mcp" | "n8n" | "docker" | "cleanMcp", {
       null,
       2,
     ),
+  },
+  caddy: {
+    label: "Vulnerable Caddyfile",
+    mode: "proxy",
+    fileName: "Caddyfile",
+    content: [
+      "{",
+      "  admin 0.0.0.0:2019",
+      "  auto_https off",
+      "  debug",
+      "}",
+      "",
+      "http://app.example.com {",
+      "  log {",
+      "    level DEBUG",
+      "  }",
+      "  reverse_proxy https://backend.internal:8443 {",
+      "    transport http {",
+      "      tls_insecure_skip_verify",
+      "    }",
+      "  }",
+      "  file_server browse",
+      "}",
+    ].join("\n"),
+  },
+  traefik: {
+    label: "Vulnerable traefik.yml",
+    mode: "proxy",
+    fileName: "traefik.yml",
+    content: [
+      "api:",
+      "  insecure: true",
+      "  dashboard: true",
+      "",
+      "entryPoints:",
+      "  web:",
+      '    address: ":80"',
+      "  websecure:",
+      '    address: ":443"',
+      "",
+      "providers:",
+      "  docker:",
+      '    endpoint: "unix:///var/run/docker.sock"',
+      "    exposedByDefault: true",
+      "",
+      "serversTransport:",
+      "  insecureSkipVerify: true",
+      "",
+      "tls:",
+      "  options:",
+      "    default:",
+      "      minVersion: VersionTLS10",
+      "",
+      "http:",
+      "  middlewares:",
+      "    admin-auth:",
+      "      basicAuth:",
+      "        users:",
+      '          - "admin:demo_plaintext_pass_123"',
+      "  routers:",
+      "    admin-api:",
+      '      rule: "Host(`admin.example.com`) && PathPrefix(`/api`)"',
+      "      entryPoints:",
+      "        - websecure",
+      "      middlewares:",
+      "        - admin-auth",
+      "      service: api@internal",
+    ].join("\n"),
+  },
+  cleanCaddy: {
+    label: "Hardened Caddyfile",
+    mode: "proxy",
+    fileName: "Caddyfile",
+    content: [
+      "{",
+      "  admin localhost:2019",
+      "  email security@example.com",
+      "}",
+      "",
+      "(security_headers) {",
+      "  header {",
+      '    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"',
+      '    X-Content-Type-Options "nosniff"',
+      '    X-Frame-Options "DENY"',
+      "  }",
+      "}",
+      "",
+      "app.example.com {",
+      "  import security_headers",
+      "  reverse_proxy 127.0.0.1:3000",
+      "}",
+    ].join("\n"),
+  },
+  cleanTraefik: {
+    label: "Hardened traefik.yml",
+    mode: "proxy",
+    fileName: "traefik.yml",
+    content: [
+      "api:",
+      "  insecure: false",
+      "  dashboard: true",
+      "",
+      "entryPoints:",
+      "  web:",
+      '    address: ":80"',
+      "    http:",
+      "      redirections:",
+      "        entryPoint:",
+      "          to: websecure",
+      "          scheme: https",
+      "          permanent: true",
+      "  websecure:",
+      '    address: ":443"',
+      "",
+      "providers:",
+      "  docker:",
+      '    endpoint: "tcp://docker-socket-proxy:2375"',
+      "    exposedByDefault: false",
+      "",
+      "serversTransport:",
+      "  insecureSkipVerify: false",
+      "",
+      "tls:",
+      "  options:",
+      "    default:",
+      "      minVersion: VersionTLS12",
+      "",
+      "http:",
+      "  middlewares:",
+      "    api-ratelimit:",
+      "      rateLimit:",
+      "        average: 100",
+      "        burst: 50",
+      "    admin-auth:",
+      "      basicAuth:",
+      "        users:",
+      '          - "admin:$2y$12$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGH123456789"',
+      "  routers:",
+      "    admin-api:",
+      '      rule: "Host(`admin.example.com`) && PathPrefix(`/api`)"',
+      "      entryPoints:",
+      "        - websecure",
+      "      middlewares:",
+      "        - api-ratelimit",
+      "        - admin-auth",
+      "      service: api@internal",
+    ].join("\n"),
   },
 };
 
