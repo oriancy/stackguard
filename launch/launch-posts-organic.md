@@ -1,6 +1,6 @@
 # StackGuard v0.2.0 — Organic Launch Pack (Zero-Upload Scanner + 72 Local Rules)
 
-All posts below follow a direct, verifiable engineering tone: lead with the free **0-upload browser scanner** (`https://stackguard.oriancy.com/#scanner`) and its 4th dedicated scanner (`/caddy-traefik-hardening.html`), state exact rule counts (`72` static AST rules: `18` MCP, `20` n8n, `18` Docker Compose, `16` Caddy/Traefik), invite readers to verify `0 bytes` egress in DevTools Network tab, and disclose the optional one-time Pro license honestly.
+All posts below follow a direct, verifiable engineering tone: lead with the free **0-upload browser scanner** (`https://stackguard.oriancy.com/#scanner`), its public open-core repository (`https://github.com/sebastienborne42/stackguard`), and its 4th dedicated scanner (`/caddy-traefik-hardening.html`), state exact rule counts (`72` static AST rules: `18` MCP, `20` n8n, `18` Docker Compose, `16` Caddy/Traefik), invite readers to verify `0 bytes` egress in DevTools Network tab, and disclose the optional one-time Pro license honestly.
 
 ---
 
@@ -19,6 +19,7 @@ I built StackGuard after noticing how many AI agent and self-hosted automation r
 You can test the full 72-rule TypeScript AST engine directly in your browser without uploading anything:
 https://stackguard.oriancy.com/#scanner
 (Dedicated reverse-proxy scanner for Caddyfile & Traefik: https://stackguard.oriancy.com/caddy-traefik-hardening.html)
+Public GitHub repo (MIT Core & CLI): https://github.com/sebastienborne42/stackguard
 
 Every rule is bundled into `scanner-bundle.js` (~206 KB minified) and runs locally in `< 10 ms`. If you open DevTools -> Network before pasting a config or clicking one of the built-in sample payloads (MCP, n8n, Docker Compose, Caddyfile, Traefik), you will see zero outbound requests.
 
