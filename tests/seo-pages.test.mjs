@@ -163,3 +163,45 @@ test("All site HTML pages contain 0 personal street address and 0 leaked secrets
     }
   }
 });
+
+test("site/llms.txt documents all 56 exact rules (18 MCP, 20 n8n, 18 Docker), 3 scanners, .vsix, Polar Pro, and 0 secrets/street", () => {
+  const api = loadScannerApi();
+  const llmsPath = path.join(SITE_DIR, "llms.txt");
+  assert.equal(fs.existsSync(llmsPath), true, "Missing site/llms.txt");
+  const llms = fs.readFileSync(llmsPath, "utf8");
+
+  assert.ok(llms.startsWith("# StackGuard\n"), "llms.txt must start with '# StackGuard'");
+  assert.ok(llms.includes("\n> "), "llms.txt must contain llmstxt.org blockquote summary");
+  for (const required of [
+    "https://stackguard.oriancy.com/",
+    "https://stackguard.oriancy.com/mcp-security-scanner.html",
+    "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
+    "https://stackguard.oriancy.com/docker-compose-security-checker.html",
+    "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+    POLAR_SOLO,
+    POLAR_TEAM,
+    "$29",
+    "$49",
+  ]) {
+    assert.ok(llms.includes(required), `site/llms.txt missing required entry: ${required}`);
+  }
+
+  for (const rule of api.RULE_CATALOG) {
+    assert.ok(llms.includes(`\`${rule.id}\``), `site/llms.txt missing rule ID ${rule.id}`);
+    assert.ok(llms.includes(rule.title), `site/llms.txt missing exact title for ${rule.id}`);
+  }
+
+  const bulletIds = [...llms.matchAll(/^- `((?:MCP|N8N|DKR)\d{3})`/gm)].map((m) => m[1]);
+  assert.equal(bulletIds.length, 56, "site/llms.txt must list exactly 56 rule bullets");
+  assert.equal(new Set(bulletIds).size, 56, "site/llms.txt rule bullets must be unique");
+  assert.deepEqual([...bulletIds].sort(), Array.from(api.RULE_CATALOG, (r) => r.id).sort());
+  const counts = {
+    mcp: bulletIds.filter((id) => id.startsWith("MCP")).length,
+    n8n: bulletIds.filter((id) => id.startsWith("N8N")).length,
+    docker: bulletIds.filter((id) => id.startsWith("DKR")).length,
+  };
+  assert.deepEqual(counts, { mcp: 18, n8n: 20, docker: 18 });
+
+  assert.doesNotMatch(llms, /\b\d{1,4}\s+(?:rue|avenue|boulevard|all[ée]e|impasse|chemin)\b/i);
+  assert.doesNotMatch(llms, /\b(?:sk-(?:proj|live|ant)-[A-Za-z0-9_-]{16,}|polar_oat_[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/);
+});
