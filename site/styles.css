@@ -1049,3 +1049,131 @@ table.rules-table td.col-sev {
     align-items: stretch;
   }
 }
+
+/* Oriancy Local Security Quartet cross-sell (matte editorial) */
+.quartet-band {
+  margin-top: 38px;
+  padding: 20px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.quartet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 10px;
+}
+
+.quartet-kicker {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+.quartet-head h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.quartet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.quartet-item {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.quartet-item:hover {
+  border-color: var(--navy);
+  color: var(--ink);
+}
+
+.quartet-item strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.quartet-item span {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.quartet-bundle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.quartet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quartet-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.quartet-cta:hover {
+  border-color: var(--navy);
+  color: var(--ink);
+}
+
+.quartet-cta-primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+.quartet-cta-primary:hover {
+  background: var(--navy-hover);
+  border-color: var(--navy-hover);
+  color: #ffffff;
+}
+
+.quartet-cta-green {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.quartet-cta-green:hover {
+  background: #17573d;
+  border-color: #17573d;
+  color: #ffffff;
+}
