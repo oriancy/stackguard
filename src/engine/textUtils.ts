@@ -1,5 +1,10 @@
-import * as path from "node:path";
 import { RuleCategory, Severity } from "./types";
+
+function posixBasename(normalizedPath: string): string {
+  const trimmed = normalizedPath.replace(/\/+$/, "");
+  const idx = trimmed.lastIndexOf("/");
+  return idx === -1 ? trimmed : trimmed.slice(idx + 1);
+}
 
 export class LineIndex {
   private readonly lineStarts: number[];
@@ -128,7 +133,7 @@ export function detectHardcodedSecret(value: string, keyName?: string): string |
 
 export function detectTargetType(filePath: string, content?: string): RuleCategory | "unknown" {
   const normalized = filePath.replace(/\\/g, "/");
-  const base = path.basename(normalized).toLowerCase();
+  const base = posixBasename(normalized).toLowerCase();
 
   if (
     base === "mcp.json" ||

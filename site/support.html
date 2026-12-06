@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Support &amp; Documentation — StackGuard</title>
     <meta name="description" content="Install StackGuard, activate your Polar.sh Pro license, run stackguard-cli in CI, and contact support." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/support.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/support.html" />
+    <meta property="og:title" content="Support &amp; Documentation — StackGuard" />
+    <meta property="og:description" content="Install StackGuard (.vsix), activate your Polar.sh Pro license, and run stackguard-cli in CI." />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
@@ -32,11 +37,22 @@
 
       <h2 id="install">1. Installation (VS Code, Cursor, Windsurf)</h2>
       <p>
-        Install <strong>StackGuard</strong> from the VS Code Marketplace or Open VSX Registry, or install the local <code>.vsix</code> package directly:
+        Download the signed local <code>.vsix</code> package directly (136 KB, zero telemetry) or install from VS Code Marketplace / Open VSX once published:
       </p>
-      <pre class="code-block">code --install-extension stackguard-0.1.0.vsix
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+          Download stackguard-0.1.0.vsix (136 KB)
+        </a>
+        <a class="btn btn-secondary" href="/#scanner">Open Free Browser Scanner</a>
+      </div>
+      <pre class="code-block"># Verify checksum (optional)
+shasum -a 256 stackguard-0.1.0.vsix
+# Expected: a2a6e711bbd1331cd0971a4186c98048a232eede1dafa1b8822411cefbe35853
+
+code --install-extension stackguard-0.1.0.vsix
 # Or for Cursor / Windsurf:
-cursor --install-extension stackguard-0.1.0.vsix</pre>
+cursor --install-extension stackguard-0.1.0.vsix
+windsurf --install-extension stackguard-0.1.0.vsix</pre>
 
       <h2>2. Activating a Pro License Key</h2>
       <ol>

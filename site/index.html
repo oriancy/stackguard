@@ -3,13 +3,116 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>StackGuard — 100% Local MCP, n8n &amp; Docker Security Auditor</title>
+    <title>StackGuard — 100% Local MCP, n8n &amp; Docker Compose Security Scanner</title>
     <meta
       name="description"
-      content="Zero-telemetry VS Code, Cursor &amp; Windsurf security linter for mcp.json, n8n workflows, and Docker Compose. 56 static rules, 1-click Quick Fixes, SARIF 2.1.0 &amp; SOC 2 / ISO 27001 / DORA reports."
+      content="Free browser &amp; IDE security scanner for mcp.json, n8n workflows, and Docker Compose. 56 local static rules, 0 bytes uploaded, 1-click Quick Fixes, SARIF 2.1.0 &amp; SOC 2 / ISO 27001 / DORA reports."
     />
+    <link rel="canonical" href="https://stackguard.oriancy.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/" />
+    <meta property="og:title" content="StackGuard — 100% Local MCP, n8n &amp; Docker Compose Security Scanner" />
+    <meta
+      property="og:description"
+      content="Audit mcp.json, n8n workflows &amp; Docker Compose locally in your browser or VS Code / Cursor / Windsurf. 56 static rules, 0 bytes uploaded, SARIF 2.1.0 &amp; SOC 2 / ISO / DORA reports."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="StackGuard — 100% Local MCP, n8n &amp; Docker Security Scanner" />
+    <meta
+      name="twitter:description"
+      content="Audit mcp.json, n8n workflows &amp; Docker Compose with 56 local static rules. 0 bytes uploaded. Free browser scanner + VS Code/Cursor/Windsurf extension."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/icon.png" />
     <link rel="icon" type="image/png" href="/icon.png" />
     <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "StackGuard",
+            "applicationCategory": "DeveloperApplication",
+            "applicationSubCategory": "Security Linter",
+            "operatingSystem": "Windows, macOS, Linux, Web",
+            "softwareVersion": "0.1.0",
+            "url": "https://stackguard.oriancy.com/",
+            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix",
+            "description": "100% local, zero-telemetry security auditor for MCP configs (mcp.json), n8n workflows, and Docker Compose with 56 static rules, 1-click Quick Fixes, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://stackguard.oriancy.com/"
+            },
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "StackGuard Free (MIT)",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://stackguard.oriancy.com/downloads/stackguard-0.1.0.vsix"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Solo License (3 seats)",
+                "price": "29",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+              },
+              {
+                "@type": "Offer",
+                "name": "StackGuard Pro — Team License (10 seats)",
+                "price": "49",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock",
+                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the online StackGuard scanner send my config files to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The exact same 56-rule TypeScript AST engine is bundled into scanner-bundle.js and runs 100% inside your browser. Zero bytes of your mcp.json, n8n workflow, or docker-compose.yml ever leave your device."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which editors and CI pipelines does StackGuard support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "StackGuard runs in VS Code, Cursor, and Windsurf via the .vsix extension, and in GitHub Actions, GitLab CI, or local terminals via stackguard-cli with native SARIF 2.1.0 output."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Free includes 19 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 56 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Pro licensing work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Once activated against Polar.sh's public Customer Portal API, the license is cached locally in your IDE SecretStorage with a 14-day offline grace period. Your source code is never transmitted."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -19,8 +122,8 @@
           <span>StackGuard</span>
         </a>
         <nav class="top-nav" aria-label="Primary">
+          <a href="#scanner">Live Scanner</a>
           <a href="#rules">56 Rules</a>
-          <a href="#quickfixes">Quick Fixes &amp; SARIF</a>
           <a href="#pricing">Pricing</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/support.html">Support</a>
@@ -33,20 +136,23 @@
         <strong>Thank you for purchasing StackGuard Pro.</strong> Your Polar.sh license key (<code>STKG-...</code>) has been sent by email and is available in your Polar Customer Portal. Run <code>StackGuard: Activate Pro License Key</code> in VS Code, Cursor, or Windsurf.
       </div>
 
-      <span class="kicker">VS Code · Cursor · Windsurf · Headless CI CLI</span>
+      <span class="kicker">Browser Scanner · VS Code · Cursor · Windsurf · CI CLI</span>
       <h1>Audit <code>mcp.json</code>, n8n workflows &amp; Docker Compose before secrets or RCE hit production.</h1>
       <p class="lead">
-        StackGuard is a <strong>100% local, zero-telemetry static analyzer</strong> built for engineering teams shipping AI agents and automation stacks. It catches supply-chain <code>npx -y</code> risks, unauthenticated webhooks, exposed database ports, and hardcoded tokens in real time—with zero code egress.
+        StackGuard is a <strong>100% local, zero-telemetry static analyzer</strong> built for engineering teams shipping AI agents and automation stacks. Test all 56 AST rules directly in your browser below—with <strong>0 bytes uploaded</strong>—or install the IDE extension and CI CLI.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
-          Buy Pro Solo — $29 one-time
+        <a class="btn btn-primary" href="#scanner">Try Instant Browser Scanner (0-upload)</a>
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+          Download Free .vsix (136 KB)
+        </a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+          Pro Solo — $29 one-time
         </a>
         <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
-          Buy Pro Team (10 seats) — $49 one-time
+          Pro Team (10 seats) — $49
         </a>
-        <a class="btn btn-secondary" href="#rules">Inspect all 56 rules</a>
       </div>
 
       <div class="facts-bar">
@@ -56,7 +162,7 @@
         </div>
         <div class="fact-cell">
           <div class="fact-num">0 bytes</div>
-          <div class="fact-label">Code egress &amp; zero telemetry</div>
+          <div class="fact-label">Uploaded — runs in your browser</div>
         </div>
         <div class="fact-cell">
           <div class="fact-num">SARIF 2.1.0</div>
@@ -68,9 +174,82 @@
         </div>
       </div>
 
+      <section id="scanner" class="scanner-shell" aria-label="Interactive Client-Side Security Scanner">
+        <div class="scanner-top">
+          <h2>Instant Client-Side Security Scanner (All 56 Rules)</h2>
+          <span class="privacy-pill">100% in-browser · 0 bytes sent · &lt; 10 ms</span>
+        </div>
+        <p class="scanner-sub">
+          Paste any <code>mcp.json</code>, <code>*.n8n.json</code> workflow, or <code>docker-compose.yml</code> below—or load one of the 3 vulnerable samples to inspect line-accurate findings and remediations. Verify in DevTools Network tab: zero outbound requests during scan.
+        </p>
+
+        <div class="sample-row" role="group" aria-label="Sample configurations">
+          <button type="button" class="sample-btn" data-sample="mcp" aria-pressed="false">
+            Load vulnerable mcp.json
+          </button>
+          <button type="button" class="sample-btn" data-sample="n8n" aria-pressed="false">
+            Load vulnerable n8n workflow
+          </button>
+          <button type="button" class="sample-btn" data-sample="docker" aria-pressed="false">
+            Load vulnerable docker-compose.yml
+          </button>
+          <button type="button" class="sample-btn" data-sample="cleanMcp" aria-pressed="false">
+            Load clean mcp.json
+          </button>
+        </div>
+
+        <label for="scanner-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Configuration payload to audit locally
+        </label>
+        <textarea
+          id="scanner-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste mcp.json, n8n workflow JSON, or docker-compose.yml here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="scanner-mode">
+            <span>Format:</span>
+            <select id="scanner-mode" class="scanner-select">
+              <option value="auto">Auto-detect (MCP / n8n / Docker)</option>
+              <option value="mcp">MCP (mcp.json)</option>
+              <option value="n8n">n8n Workflow (*.n8n.json)</option>
+              <option value="docker">Docker Compose (.yml)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="scanner-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="scanner-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="scanner-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="scanner-results" aria-live="polite"></div>
+
+        <div class="upsell-strip">
+          <div class="upsell-copy">
+            <strong>Need real-time IDE Quick Fixes, multi-repo CI CLI, SARIF 2.1.0 &amp; SOC 2 / ISO / DORA reports?</strong>
+            Install the free <code>.vsix</code> locally right now in VS Code, Cursor, or Windsurf—or unlock Pro once (no subscription) to export auditor-ready SARIF &amp; Markdown compliance seals across your repositories.
+          </div>
+          <div class="upsell-actions">
+            <a class="btn btn-secondary btn-sm" href="/downloads/stackguard-0.1.0.vsix" download="stackguard-0.1.0.vsix">
+              Download Free .vsix
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+              Unlock Pro Solo ($29)
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">
+              Unlock Pro Team ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
       <h2 id="rules">What StackGuard catches locally (56 rules)</h2>
       <p class="lead">
-        Standard linters ignore AI agent configs and workflow exports. StackGuard parses JSONC and YAML ASTs directly in your editor with exact line/column squiggles and CWE / SOC 2 / ISO 27001 / DORA control mappings.
+        Standard linters ignore AI agent configs and workflow exports. StackGuard parses JSONC and YAML ASTs directly in your editor or browser with exact line/column ranges and CWE / SOC 2 / ISO 27001 / DORA control mappings.
       </p>
 
       <div class="grid-3">
@@ -128,7 +307,7 @@
       <pre class="code-block"><span class="tag-err">ERROR DKR001 [docker-compose.yml:6:9]</span> Service 'db' exposes sensitive port '5432:5432' on 0.0.0.0.
   Quick Fix -&gt; <span class="tag-ok">Bind port to 127.0.0.1 ("127.0.0.1:5432:5432")</span>
 
-<span class="tag-err">ERROR MCP001 [.cursor/mcp.json:9:24]</span> MCP server 'ai' exposes OpenAI API key in 'OPENAI_API_KEY'.
+<span class="tag-err">ERROR MCP001 [.cursor/mcp.json:9:24]</span> MCP server 'ai' exposes API key in 'OPENAI_API_KEY'.
   Quick Fix -&gt; <span class="tag-ok">Replace secret with "${input:OPENAI_API_KEY}"</span>
 
 <span class="tag-err">ERROR N8N004 [workflows/sync.n8n.json:41:37]</span> Node 'HTTP Request' disables TLS validation (allowUnauthorizedCerts: true).
@@ -146,13 +325,13 @@
             <div class="price-tag">$0</div>
             <div class="price-sub">Free forever · No account required</div>
             <ul>
-              <li>19 critical rules across MCP, n8n &amp; Docker Compose</li>
-              <li>Real-time Problems panel &amp; Status Bar score</li>
-              <li>1-click Quick Fixes on free rules</li>
+              <li>All 56 rules in the 0-upload browser scanner above</li>
+              <li>19 critical rules in VS Code / Cursor / Windsurf</li>
+              <li>Real-time Problems panel &amp; 1-click Quick Fixes</li>
               <li>100% offline &amp; zero telemetry</li>
             </ul>
           </div>
-          <a class="btn btn-secondary" href="/support.html#install">Install Free (.vsix / Marketplace)</a>
+          <a class="btn btn-secondary" href="/support.html#install">Install Free (.vsix Guide)</a>
         </div>
 
         <div class="price-card featured">
@@ -161,7 +340,7 @@
             <div class="price-tag">$29</div>
             <div class="price-sub">One-time payment · Up to 3 machine activations</div>
             <ul>
-              <li>All <strong>56 rules</strong> (MCP + n8n + Docker hardening)</li>
+              <li>All <strong>56 rules</strong> in IDE &amp; CLI (MCP + n8n + Docker hardening)</li>
               <li>Full 1-click Quick Fix suite</li>
               <li>Full multi-repo workspace audit &amp; <code>stackguard-cli</code></li>
               <li><strong>SARIF 2.1.0</strong> export (GitHub Code Scanning)</li>
@@ -190,6 +369,34 @@
           </a>
         </div>
       </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does the online StackGuard scanner send my config files to a server?</h3>
+          <p>
+            No. The exact same 56-rule TypeScript AST engine is bundled into <code>scanner-bundle.js</code> and runs 100% inside your browser. Zero bytes of your <code>mcp.json</code>, n8n workflow, or <code>docker-compose.yml</code> ever leave your device.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Which editors and CI pipelines does StackGuard support?</h3>
+          <p>
+            StackGuard runs in VS Code, Cursor, and Windsurf via the <code>.vsix</code> extension, and in GitHub Actions, GitLab CI, or local terminals via <code>stackguard-cli</code> with native SARIF 2.1.0 output.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?</h3>
+          <p>
+            Free includes 19 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 56 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Does Pro licensing work offline?</h3>
+          <p>
+            Yes. Once activated against Polar.sh's public Customer Portal API, the license is cached locally in your IDE <code>SecretStorage</code> with a 14-day offline grace period. Your source code is never transmitted.
+          </p>
+        </div>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -211,5 +418,7 @@
         if (b) b.style.display = "block";
       }
     </script>
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/scanner-ui.js"></script>
   </body>
 </html>

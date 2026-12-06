@@ -1,0 +1,132 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const BUNDLE_PATH = path.join(ROOT, "site", "scanner-bundle.js");
+
+function loadBrowserBundleInIsolatedSandbox() {
+  const code = fs.readFileSync(BUNDLE_PATH, "utf8");
+  let networkCallCount = 0;
+  const blockedNetwork = () => {
+    networkCallCount++;
+    throw new Error("Network call forbidden in client-side scanner bundle");
+  };
+  const sandbox = {
+    console,
+    performance: globalThis.performance,
+    fetch: blockedNetwork,
+    XMLHttpRequest: blockedNetwork,
+    WebSocket: blockedNetwork,
+  };
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(code, sandbox, { filename: "scanner-bundle.js" });
+  return {
+    api: sandbox.StackGuardScanner,
+    getNetworkCalls: () => networkCallCount,
+  };
+}
+
+test("Browser scanner bundle loads cleanly with 56 rules and 0 Node/network deps", () => {
+  assert.ok(fs.existsSync(BUNDLE_PATH), "site/scanner-bundle.js must exist");
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  assert.ok(api, "window.StackGuardScanner must be defined");
+  assert.equal(api.TOTAL_RULES, 56);
+  assert.equal(api.RULE_CATALOG.length, 56);
+  assert.equal(getNetworkCalls(), 0);
+});
+
+test("Browser scanner detects vulnerable mcp.json with grouped severities and 0 network calls", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.mcp.content, "auto");
+  assert.equal(report.targetType, "mcp");
+  assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+  assert.ok(report.counts.CRITICAL >= 2, `expected >= 2 CRITICAL, got ${report.counts.CRITICAL}`);
+  assert.ok(report.counts.HIGH >= 2, `expected >= 2 HIGH, got ${report.counts.HIGH}`);
+  assert.ok(report.counts.total >= 8, `expected >= 8 findings, got ${report.counts.total}`);
+  assert.ok(report.riskScore >= 80, `expected high riskScore, got ${report.riskScore}`);
+
+  const ids = new Set(report.findings.map((f) => f.ruleId));
+  for (const expected of ["MCP001", "MCP002", "MCP005", "MCP006", "MCP007", "MCP010", "MCP016"]) {
+    assert.ok(ids.has(expected), `Expected ${expected} in MCP sample findings`);
+  }
+  for (const f of report.findings) {
+    assert.ok(f.line >= 1, `${f.ruleId} must report 1-based line`);
+    assert.ok(f.remediation.length > 10, `${f.ruleId} must include remediation`);
+  }
+});
+
+test("Browser scanner detects vulnerable n8n workflow with grouped severities and 0 network calls", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.n8n.content, "auto");
+  assert.equal(report.targetType, "n8n");
+  assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+  assert.ok(report.counts.CRITICAL >= 3, `expected >= 3 CRITICAL, got ${report.counts.CRITICAL}`);
+  assert.ok(report.counts.total >= 10, `expected >= 10 findings, got ${report.counts.total}`);
+
+  const ids = new Set(report.findings.map((f) => f.ruleId));
+  for (const expected of ["N8N001", "N8N002", "N8N004", "N8N005", "N8N010"]) {
+    assert.ok(ids.has(expected), `Expected ${expected} in n8n sample findings`);
+  }
+});
+
+test("Browser scanner detects vulnerable docker-compose.yml with grouped severities and 0 network calls", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.docker.content, "auto");
+  assert.equal(report.targetType, "docker");
+  assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+  assert.ok(report.counts.CRITICAL >= 3, `expected >= 3 CRITICAL, got ${report.counts.CRITICAL}`);
+  assert.ok(report.counts.HIGH >= 3, `expected >= 3 HIGH, got ${report.counts.HIGH}`);
+  assert.ok(report.counts.total >= 15, `expected >= 15 findings, got ${report.counts.total}`);
+
+  const ids = new Set(report.findings.map((f) => f.ruleId));
+  for (const expected of ["DKR001", "DKR002", "DKR003", "DKR006", "DKR009", "DKR012", "DKR015"]) {
+    assert.ok(ids.has(expected), `Expected ${expected} in Docker sample findings`);
+  }
+});
+
+test("Browser scanner reports 0 false positives on clean hardened config", () => {
+  const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
+  const report = api.scanConfig(api.SAMPLE_PAYLOADS.cleanMcp.content, "auto");
+  assert.equal(report.targetType, "mcp");
+  assert.equal(report.counts.total, 0);
+  assert.equal(report.score, 100);
+  assert.equal(report.riskScore, 0);
+  assert.equal(report.riskLabel, "CLEAN");
+  assert.equal(report.bytesSentOverNetwork, 0);
+  assert.equal(getNetworkCalls(), 0);
+});
+
+test("Site SEO metadata, JSON-LD, robots.txt, sitemap.xml & Show HN title length are valid", () => {
+  const html = fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8");
+  const robots = fs.readFileSync(path.join(ROOT, "site", "robots.txt"), "utf8");
+  const sitemap = fs.readFileSync(path.join(ROOT, "site", "sitemap.xml"), "utf8");
+  const launchMd = fs.readFileSync(path.join(ROOT, "launch", "launch-posts-organic.md"), "utf8");
+
+  assert.match(html, /<link rel="canonical" href="https:\/\/stackguard\.oriancy\.com\/" \/>/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /name="twitter:card"/);
+  assert.match(html, /"@type":\s*"SoftwareApplication"/);
+  assert.match(html, /"@type":\s*"FAQPage"/);
+  assert.ok(html.includes("https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"));
+  assert.ok(html.includes("https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"));
+
+  assert.match(robots, /Sitemap:\s*https:\/\/stackguard\.oriancy\.com\/sitemap\.xml/);
+  assert.match(sitemap, /https:\/\/stackguard\.oriancy\.com\//);
+  assert.match(sitemap, /https:\/\/stackguard\.oriancy\.com\/privacy\.html/);
+  assert.match(sitemap, /https:\/\/stackguard\.oriancy\.com\/support\.html/);
+
+  const hnMatch = launchMd.match(/`(Show HN:[^`]+)`/);
+  assert.ok(hnMatch, "Show HN title must be present in launch-posts-organic.md");
+  assert.ok(
+    hnMatch[1].length <= 80,
+    `Show HN title must be <= 80 chars, got ${hnMatch[1].length}: ${hnMatch[1]}`,
+  );
+});
