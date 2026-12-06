@@ -1,6 +1,6 @@
-# StackGuard v0.1.0 — Marketplace Publish Checklist (2-Minute Runbook)
+# StackGuard v0.2.0 — Marketplace Publish Checklist (2-Minute Runbook)
 
-Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and **Open VSX Access Token** are created. The packaged artifact `stackguard-0.1.0.vsix` is already built and verified.
+Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and **Open VSX Access Token** are created. The packaged artifact `stackguard-0.2.0.vsix` (72 rules: 18 MCP + 20 n8n + 18 Docker Compose + 16 Caddy/Traefik) is already built and verified alongside the 4th live browser scanner (`/caddy-traefik-hardening.html`).
 
 ---
 
@@ -10,20 +10,21 @@ Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and
 cd /Users/hermes/StackGuard
 npm run typecheck
 npm test
-shasum -a 256 stackguard-0.1.0.vsix
+shasum -a 256 stackguard-0.2.0.vsix site/downloads/stackguard-0.2.0.vsix
 ```
 
 Expected:
 - `npm run typecheck`: 0 errors
-- `npm test`: 100% PASS (`>= 75` assertions)
-- `stackguard-0.1.0.vsix` present (~136 KB) and matching `site/downloads/stackguard-0.1.0.vsix`
+- `npm test`: `108/108 PASS` (100% PASS, 72 rules: 18 MCP + 20 n8n + 18 Docker + 16 Caddy/Traefik)
+- `stackguard-0.2.0.vsix` present (~156 KB) with identical SHA-256 to `site/downloads/stackguard-0.2.0.vsix`
 - `publisher` in `package.json`: `"oriancy"`
-- Version in `package.json`: `"0.1.0"`
+- Version in `package.json`: `"0.2.0"`
+- 4th live scanner deployed & verified: `https://stackguard.oriancy.com/caddy-traefik-hardening.html`
 
 If `src/` changed since the last `.vsix` build, rebuild and sync the download copy:
 ```bash
 npm run package
-cp stackguard-0.1.0.vsix site/downloads/stackguard-0.1.0.vsix
+cp stackguard-0.2.0.vsix site/downloads/stackguard-0.2.0.vsix
 ```
 
 ---
@@ -40,7 +41,7 @@ cp stackguard-0.1.0.vsix site/downloads/stackguard-0.1.0.vsix
 ### Publish Command
 ```bash
 cd /Users/hermes/StackGuard
-npx --yes @vscode/vsce publish --packagePath stackguard-0.1.0.vsix -p "$VSCE_PAT"
+npx --yes @vscode/vsce publish --packagePath stackguard-0.2.0.vsix -p "$VSCE_PAT"
 ```
 
 ### Verify Live
@@ -62,7 +63,7 @@ npx --yes @vscode/vsce publish --packagePath stackguard-0.1.0.vsix -p "$VSCE_PAT
 ### Publish Command
 ```bash
 cd /Users/hermes/StackGuard
-npx --yes ovsx publish stackguard-0.1.0.vsix -p "$OVSX_PAT"
+npx --yes ovsx publish stackguard-0.2.0.vsix -p "$OVSX_PAT"
 ```
 
 ### Verify Live
@@ -75,4 +76,4 @@ npx --yes ovsx publish stackguard-0.1.0.vsix -p "$OVSX_PAT"
 
 1. Unset tokens from the current shell (`unset VSCE_PAT OVSX_PAT`).
 2. Confirm `git status` is clean (`0` secret files, `0` `.env*`).
-3. Update `site/support.html` and `site/index.html` to add direct Marketplace & Open VSX badges/links alongside the direct `.vsix` download, then run `npx wrangler deploy -c deploy/site-worker/wrangler.toml`.
+3. Update `site/support.html`, `site/index.html`, and `site/caddy-traefik-hardening.html` to add direct Marketplace & Open VSX badges/links alongside the direct `stackguard-0.2.0.vsix` download, then run `npx wrangler deploy -c deploy/site-worker/wrangler.toml`.
