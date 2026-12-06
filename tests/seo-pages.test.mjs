@@ -220,3 +220,70 @@ test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 
   assert.doesNotMatch(llms, /\b\d{1,4}\s+(?:rue|avenue|boulevard|all[ée]e|impasse|chemin)\b/i);
   assert.doesNotMatch(llms, /\b(?:sk-(?:proj|live|ant)-[A-Za-z0-9_-]{16,}|polar_oat_[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/);
 });
+
+test("Wave 4 remediation guide pages have TechArticle + FAQPage JSON-LD, Polar/Quartet CTAs, embedded scanners, sitemap, llms.txt & index links", () => {
+  const QUARTET_SOLO = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
+  const QUARTET_TEAM = "https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1";
+  const guides = [
+    {
+      file: "fix-mcp-json-hardcoded-secrets.html",
+      defaultSample: "mcp",
+      defaultMode: "mcp",
+      rules: ["MCP001", "MCP002", "MCP003", "MCP004", "MCP005", "MCP006"],
+    },
+    {
+      file: "fix-n8n-unauthenticated-webhooks.html",
+      defaultSample: "n8n",
+      defaultMode: "n8n",
+      rules: ["N8N001", "N8N002", "N8N003", "N8N004", "N8N005", "N8N006"],
+    },
+    {
+      file: "fix-docker-compose-exposed-ports.html",
+      defaultSample: "docker",
+      defaultMode: "docker",
+      rules: ["DKR001", "DKR002", "DKR003", "DKR004", "DKR005", "DKR006"],
+    },
+    {
+      file: "fix-traefik-insecure-api-dashboard.html",
+      defaultSample: "traefik",
+      defaultMode: "proxy",
+      rules: ["PRX001", "PRX009", "PRX010", "PRX011", "PRX012", "PRX013", "PRX014", "PRX015", "PRX016"],
+    },
+  ];
+
+  const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+  const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+  const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
+
+  for (const g of guides) {
+    const html = fs.readFileSync(path.join(SITE_DIR, g.file), "utf8");
+    const canonical = `https://stackguard.oriancy.com/${g.file}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${g.file} canonical mismatch`);
+    assert.ok(html.includes(`data-default-sample="${g.defaultSample}"`), `${g.file} missing default sample`);
+    assert.ok(html.includes(`data-default-mode="${g.defaultMode}"`), `${g.file} missing default mode`);
+    assert.ok(html.includes('data-cta="free-scan"'), `${g.file} missing free-scan hero CTA`);
+    assert.ok(html.includes('data-cta="paid-pro"'), `${g.file} missing paid-pro hero CTA`);
+    assert.ok(html.includes(POLAR_SOLO), `${g.file} missing Polar Solo $29 link`);
+    assert.ok(html.includes(POLAR_TEAM), `${g.file} missing Polar Team $49 link`);
+    assert.ok(html.includes(QUARTET_SOLO), `${g.file} missing Quartet Solo $139 link`);
+    assert.ok(html.includes(QUARTET_TEAM), `${g.file} missing Quartet Team $249 link`);
+    assert.ok(html.includes('<script defer src="/scanner-bundle.js"></script>'), `${g.file} missing scanner-bundle.js`);
+    assert.ok(html.includes('<script defer src="/scanner-ui.js"></script>'), `${g.file} missing scanner-ui.js`);
+    assert.ok(html.includes("diff-head-bad") && html.includes("diff-head-good"), `${g.file} missing vulnerable vs fixed diff`);
+
+    for (const ruleId of g.rules) {
+      assert.ok(html.includes(ruleId), `${g.file} missing rule ${ruleId}`);
+    }
+
+    const ld = extractJsonLd(html, g.file);
+    assert.equal(ld["@context"], "https://schema.org");
+    assert.ok(Array.isArray(ld["@graph"]), `${g.file} JSON-LD must use @graph`);
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("TechArticle"), `${g.file} JSON-LD must include TechArticle`);
+    assert.ok(types.has("FAQPage"), `${g.file} JSON-LD must include FAQPage`);
+
+    assert.ok(indexHtml.includes(`href="/${g.file}"`), `index.html missing link to /${g.file}`);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `sitemap.xml missing ${canonical}`);
+    assert.ok(llms.includes(canonical), `llms.txt missing ${canonical}`);
+  }
+});

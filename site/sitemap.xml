@@ -31,6 +31,30 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://stackguard.oriancy.com/fix-mcp-json-hardcoded-secrets.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stackguard.oriancy.com/fix-n8n-unauthenticated-webhooks.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://stackguard.oriancy.com/support.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>

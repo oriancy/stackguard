@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How to Fix Traefik --api.insecure=true Dashboard &amp; Caddy Admin API Exposure — PRX009–PRX016 | StackGuard</title>
+    <meta
+      name="description"
+      content="Fix Traefik api.insecure: true public dashboard, exposedByDefault: true, writable docker.sock, insecureSkipVerify, weak TLS, and Caddy admin 0.0.0.0:2019 exposure (PRX001, PRX009–PRX016). Includes free 0-upload browser linter."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html" />
+    <meta property="og:title" content="How to Fix Traefik --api.insecure=true Dashboard &amp; Caddy Admin API (PRX009–PRX016)" />
+    <meta
+      property="og:description"
+      content="Lock down Traefik v3 dashboards, Docker provider auto-exposure, TLS 1.2+, and Caddyfile admin APIs. Verify traefik.yml / Caddyfile locally with 0 bytes uploaded."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/icon.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="How to Fix Traefik --api.insecure=true Dashboard &amp; Caddy Admin API (PRX009–PRX016)" />
+    <meta
+      name="twitter:description"
+      content="Remediation guide + 0-upload Traefik &amp; Caddyfile hardening linter covering PRX001 and PRX009–PRX016."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/icon.png" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "How to Fix Traefik api.insecure=true Dashboard and Caddy Admin API Exposure (PRX009–PRX016)",
+            "description": "Engineering remediation guide for Traefik v2/v3 and Caddyfile reverse-proxy hardening covering api.insecure: true (PRX009), exposedByDefault: true (PRX010), writable docker.sock (PRX011), insecureSkipVerify (PRX012), missing HTTPS redirect (PRX013), weak TLS minVersion (PRX014), weak basicAuth hashes (PRX015), missing rate-limit middleware (PRX016), and Caddy admin API exposure (PRX001).",
+            "url": "https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html",
+            "datePublished": "2026-12-06",
+            "dateModified": "2026-12-06",
+            "proficiencyLevel": "Intermediate",
+            "dependencies": "Traefik v2/v3, Caddy v2, Docker Compose",
+            "author": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Oriancy",
+              "url": "https://oriancy.com/",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://stackguard.oriancy.com/icon.png"
+              }
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why is Traefik --api.insecure=true (PRX009) dangerous in production?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Setting api.insecure: true publishes the Traefik API and dashboard without authentication on port 8080, exposing internal hostnames, middleware configs, backend IPs, and service topology to anyone who reaches the port. Set api.insecure: false and expose api@internal only over HTTPS behind strong basicAuth/OIDC or an internal VPN."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I stop Traefik from auto-exposing internal Docker containers (PRX010)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Set providers.docker.exposedByDefault: false in traefik.yml (or --providers.docker.exposedbydefault=false) so only containers explicitly labeled with traefik.enable=true are routed publicly."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I secure the Caddy admin API (PRX001) on port 2019?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never bind Caddy's admin endpoint to 0.0.0.0:2019 or :2019. Keep the default localhost:2019 or explicitly set admin off inside the Caddyfile global options block when runtime reloads are not required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the embedded Traefik & Caddyfile scanner upload my reverse proxy config?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. StackGuard evaluates all 16 PRX rules (PRX001–PRX016) 100% locally in your browser via scanner-bundle.js with 0 bytes transmitted."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/icon.png" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/">All 72 Rules</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
+          <a href="/fix-mcp-json-hardcoded-secrets.html">Fix MCP</a>
+          <a href="/fix-n8n-unauthenticated-webhooks.html">Fix n8n</a>
+          <a href="/fix-docker-compose-exposed-ports.html">Fix Docker</a>
+          <a href="/fix-traefik-insecure-api-dashboard.html" aria-current="page">Fix Traefik</a>
+          <a href="/support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">StackGuard</a>
+        <span aria-hidden="true">/</span>
+        <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik Linter</a>
+        <span aria-hidden="true">/</span>
+        <span>Fix Traefik Insecure API &amp; Caddy Admin (PRX009–PRX016)</span>
+      </nav>
+
+      <span class="kicker">Remediation Guide · PRX001 &amp; PRX009–PRX016 · 0-Upload Linter</span>
+      <h1>How to Fix Traefik <code>--api.insecure=true</code> Dashboard &amp; Caddy Admin API Exposure</h1>
+      <p class="lead">
+        Stop leaking internal service maps via Traefik <code>api.insecure: true</code>, <code>exposedByDefault: true</code>,
+        or Caddy <code>admin 0.0.0.0:2019</code>. Verify your <code>traefik.yml</code>, <code>traefik.toml</code>, or
+        <code>Caddyfile</code> locally below with <strong>0 bytes uploaded</strong>.
+      </p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary hero-cta" href="#scanner" data-cta="free-scan">Audit Traefik / Caddy (0 Upload)</a>
+        <a
+          class="btn btn-green hero-cta"
+          href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+          rel="noopener"
+          data-cta="paid-pro"
+        >
+          Pro Solo $29 &rarr;
+        </a>
+        <a
+          class="btn btn-secondary hero-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+          rel="noopener"
+        >
+          Pro Team (10 seats) — $49
+        </a>
+        <a class="btn btn-secondary hero-cta" href="/downloads/stackguard-0.2.0.vsix" download="stackguard-0.2.0.vsix">
+          Free .vsix (156 KB)
+        </a>
+      </div>
+      <p class="hero-polar-note">
+        100% client-side reverse-proxy AST linter · 0 bytes sent · One-time Polar.sh license (no subscription) unlocks all 72 rules + CI SARIF 2.1.0.
+      </p>
+
+      <h2>Vulnerable vs. Hardened <code>traefik.yml</code> &amp; <code>Caddyfile</code> (Before &amp; After)</h2>
+      <p class="lead">
+        Disable <code>api.insecure</code> (<code>PRX009</code>) and <code>exposedByDefault</code> (<code>PRX010</code>),
+        enforce HTTPS redirects (<code>PRX013</code>) and TLS 1.2+ (<code>PRX014</code>), attach bcrypt auth + rate limiting
+        (<code>PRX015–PRX016</code>), and lock down Caddy's <code>admin</code> listener (<code>PRX001</code>).
+      </p>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>VULNERABLE — traefik.yml</span>
+            <span>PRX009–PRX016 Findings</span>
+          </div>
+          <pre class="code-block">api:
+  insecure: true
+  dashboard: true
+entryPoints:
+  web:
+    address: ":80"
+providers:
+  docker:
+    exposedByDefault: true
+serversTransport:
+  insecureSkipVerify: true
+tls:
+  options:
+    default:
+      minVersion: VersionTLS10</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>HARDENED — traefik.yml</span>
+            <span>0 Findings · TLS 1.2+ &amp; Locked API</span>
+          </div>
+          <pre class="code-block">api:
+  insecure: false
+  dashboard: true
+entryPoints:
+  web:
+    address: ":80"
+    http:
+      redirections:
+        entryPoint:
+          to: websecure
+          scheme: https
+  websecure:
+    address: ":443"
+providers:
+  docker:
+    exposedByDefault: false
+    endpoint: "tcp://socket-proxy:2375"
+serversTransport:
+  insecureSkipVerify: false
+tls:
+  options:
+    default:
+      minVersion: VersionTLS12</pre>
+        </div>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-panel">
+          <div class="diff-head diff-head-bad">
+            <span>VULNERABLE — Caddyfile (PRX001, PRX002)</span>
+            <span>Admin API on 0.0.0.0</span>
+          </div>
+          <pre class="code-block">{
+  admin 0.0.0.0:2019
+  auto_https off
+}
+http://app.example.com {
+  reverse_proxy 10.0.0.5:8080 {
+    transport http { tls_insecure_skip_verify }
+  }
+}</pre>
+        </div>
+
+        <div class="diff-panel">
+          <div class="diff-head diff-head-good">
+            <span>HARDENED — Caddyfile</span>
+            <span>0 Findings · Auto-HTTPS &amp; Security Headers</span>
+          </div>
+          <pre class="code-block">{
+  admin off
+}
+app.example.com {
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+  }
+  reverse_proxy app:8080
+}</pre>
+        </div>
+      </div>
+
+      <section
+        id="scanner"
+        class="scanner-shell"
+        data-default-sample="traefik"
+        data-default-mode="proxy"
+        aria-label="Interactive Traefik & Caddyfile Security Linter (16 Rules)"
+      >
+        <div class="scanner-top">
+          <h2>Lint Your <code>traefik.yml</code> or <code>Caddyfile</code> Locally (All 16 PRX Rules)</h2>
+          <span class="privacy-pill">100% in-browser · 0 bytes sent · &lt; 10 ms</span>
+        </div>
+        <p class="scanner-sub">
+          Paste any <code>traefik.yml</code>, <code>traefik.toml</code>, or <code>Caddyfile</code> below—or load one of the
+          built-in samples—to verify all 16 reverse-proxy hardening rules with zero bytes uploaded.
+        </p>
+
+        <div class="sample-row" role="group" aria-label="Sample configurations">
+          <button type="button" class="sample-btn" data-sample="traefik" aria-pressed="false">
+            Load vulnerable traefik.yml
+          </button>
+          <button type="button" class="sample-btn" data-sample="cleanTraefik" aria-pressed="false">
+            Load hardened traefik.yml
+          </button>
+          <button type="button" class="sample-btn" data-sample="caddy" aria-pressed="false">
+            Load vulnerable Caddyfile
+          </button>
+          <button type="button" class="sample-btn" data-sample="cleanCaddy" aria-pressed="false">
+            Load hardened Caddyfile
+          </button>
+        </div>
+
+        <label for="scanner-input" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+          Traefik or Caddyfile configuration payload to audit locally
+        </label>
+        <textarea
+          id="scanner-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste your traefik.yml, traefik.toml, or Caddyfile here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="scanner-mode">
+            <span>Format:</span>
+            <select id="scanner-mode" class="scanner-select">
+              <option value="auto">Auto-detect (MCP / n8n / Docker / Proxy)</option>
+              <option value="mcp">MCP (mcp.json)</option>
+              <option value="n8n">n8n Workflow (*.n8n.json)</option>
+              <option value="docker">Docker Compose (.yml)</option>
+              <option value="proxy" selected>Reverse Proxy (Caddyfile / Traefik)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="scanner-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="scanner-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="scanner-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="scanner-results" aria-live="polite"></div>
+
+        <div class="upsell-strip">
+          <div class="upsell-copy">
+            <strong>Ship hardened Traefik &amp; Caddy configs across every environment</strong>
+            Unlock StackGuard Pro once via Polar.sh (zero subscription) for all 72 rules in VS Code / Cursor / Windsurf + <code>stackguard-cli</code> SARIF 2.1.0 &amp; SOC 2 / DORA seals.
+          </div>
+          <div class="upsell-actions">
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">
+              Pro Solo ($29)
+            </a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF" rel="noopener">
+              Pro Team ($49)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <h2>Exact Remediation Reference: Rules <code>PRX009–PRX016</code> &amp; <code>PRX001</code></h2>
+      <div class="table-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th scope="col">Rule ID</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Vulnerability &amp; CWE</th>
+              <th scope="col">Exact Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX009</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Traefik API/dashboard exposed insecurely (api.insecure: true)</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-306</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td><div class="rule-rem">Set <code>api.insecure: false</code> and route <code>api@internal</code> exclusively via HTTPS with strong authentication or Tailscale/WireGuard VPN.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX010</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Traefik Docker provider auto-exposes containers (exposedByDefault: true)</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">ISO A.8.20</span></div>
+              </td>
+              <td><div class="rule-rem">Set <code>providers.docker.exposedByDefault: false</code> and opt-in public services explicitly with <code>traefik.enable=true</code>.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX011</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Traefik Docker socket mounted writable or exposed without proxy</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-269</span><span class="comp-tag">SOC 2 CC6.3</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td><div class="rule-rem">Point Traefik to a read-only <code>docker-socket-proxy</code> (<code>CONTAINERS=1</code>, <code>POST=0</code>) instead of mounting writable <code>/var/run/docker.sock</code>.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX012</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Upstream TLS verification disabled in Traefik (insecureSkipVerify: true)</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-295</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span></div>
+              </td>
+              <td><div class="rule-rem">Set <code>serversTransport.insecureSkipVerify: false</code> and register your internal CA in <code>rootCAs</code>.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX013</code></td>
+              <td class="col-sev"><span class="sev-badge sev-medium">MEDIUM</span></td>
+              <td>
+                <div class="rule-title">Traefik HTTP entrypoint (:80) missing HTTPS redirection</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-319</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">DORA Art. 9(3)</span></div>
+              </td>
+              <td><div class="rule-rem">Add <code>http.redirections.entryPoint.to: websecure</code> and <code>scheme: https</code> on the <code>:80</code> entrypoint.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX014</code></td>
+              <td class="col-sev"><span class="sev-badge sev-high">HIGH</span></td>
+              <td>
+                <div class="rule-title">Weak TLS minimum version (&lt; VersionTLS12) in Traefik</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-327</span><span class="comp-tag">SOC 2 CC6.7</span><span class="comp-tag">ISO A.8.24</span></div>
+              </td>
+              <td><div class="rule-rem">Enforce <code>minVersion: VersionTLS12</code> or <code>VersionTLS13</code> in <code>tls.options.default</code>.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX015</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Plaintext or weak password hash in Traefik basicAuth middleware</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-256</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">ISO A.8.24</span></div>
+              </td>
+              <td><div class="rule-rem">Generate bcrypt hashes (<code>htpasswd -nbB admin ...</code>) and load via <code>usersFile</code> or secrets rather than plaintext/MD5 inline credentials.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX016</code></td>
+              <td class="col-sev"><span class="sev-badge sev-medium">MEDIUM</span></td>
+              <td>
+                <div class="rule-title">Missing rate-limit middleware on Traefik sensitive routes</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-770</span><span class="comp-tag">SOC 2 CC6.6</span><span class="comp-tag">DORA Art. 9(2)</span></div>
+              </td>
+              <td><div class="rule-rem">Attach a <code>rateLimit</code> middleware (e.g. <code>average: 50</code>, <code>burst: 100</code>) to auth, webhook, and admin routers.</div></td>
+            </tr>
+            <tr>
+              <td class="col-id"><code class="rule-id">PRX001</code></td>
+              <td class="col-sev"><span class="sev-badge sev-critical">CRITICAL</span></td>
+              <td>
+                <div class="rule-title">Caddy admin API exposed outside localhost</div>
+                <div class="rule-meta-line"><span class="comp-tag">CWE-668</span><span class="comp-tag">SOC 2 CC6.1</span><span class="comp-tag">DORA Art. 9(4)</span></div>
+              </td>
+              <td><div class="rule-rem">Keep Caddy <code>admin</code> on <code>localhost:2019</code> or set <code>admin off</code> in the global block—never <code>0.0.0.0:2019</code>.</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is Traefik <code>--api.insecure=true</code> (<code>PRX009</code>) dangerous in production?</h3>
+          <p>It exposes Traefik's REST API and dashboard without auth on port 8080, revealing every internal service route, IP, and middleware rule to anyone who scans the host.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I stop Traefik from auto-exposing internal Docker containers (<code>PRX010</code>)?</h3>
+          <p>Set <code>providers.docker.exposedByDefault: false</code> in <code>traefik.yml</code> so databases, Redis, and internal admin UIs remain unreachable unless explicitly opted in with <code>traefik.enable=true</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I secure the Caddy admin API (<code>PRX001</code>) on port 2019?</h3>
+          <p>Keep it bound strictly to <code>localhost:2019</code> or disable it with <code>admin off</code> if you deploy declarative Caddyfiles via container restart.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does the embedded Traefik &amp; Caddyfile linter upload my reverse-proxy config?</h3>
+          <p>No. All 16 rules run locally inside your browser tab via <code>scanner-bundle.js</code> with 0 bytes uploaded.</p>
+        </div>
+      </div>
+
+      <div class="cross-links">
+        <strong>Related StackGuard Scanners &amp; Remediation Guides</strong>
+        <div class="cross-links-row">
+          <a href="/caddy-traefik-hardening.html">Full 16-Rule Caddy &amp; Traefik Linter</a>
+          <a href="/fix-mcp-json-hardcoded-secrets.html">Fix mcp.json Hardcoded Secrets</a>
+          <a href="/fix-n8n-unauthenticated-webhooks.html">Fix n8n Unauthenticated Webhooks</a>
+          <a href="/fix-docker-compose-exposed-ports.html">Fix Docker Compose Exposed Ports</a>
+        </div>
+      </div>
+
+      <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
+        <div class="quartet-head">
+          <h2>Oriancy Local Security Quartet</h2>
+          <span class="quartet-kicker">4 Zero-Upload Scanners · 1 One-Time Bundle</span>
+        </div>
+        <div class="quartet-grid">
+          <a class="quartet-item" href="https://complyproof.oriancy.com/" rel="noopener">
+            <strong>ComplyProof</strong>
+            <span>EU AI Act, AI-BOM &amp; DORA ICT third-party readiness scanner (0 upload).</span>
+          </a>
+          <a class="quartet-item" href="https://runnerproof.oriancy.com/" rel="noopener">
+            <strong>RunnerProof</strong>
+            <span>GitHub Actions SHA pinning, PR Target RCE &amp; supply-chain IOC scanner (32 rules).</span>
+          </a>
+          <a class="quartet-item" href="https://leastproof.oriancy.com/" rel="noopener">
+            <strong>LeastProof</strong>
+            <span>AWS IAM &amp; Terraform least-privilege, S3 &amp; SOC 2 CC6.1 auditor (36 rules).</span>
+          </a>
+        </div>
+        <div class="quartet-bundle">
+          <span><strong>DevSecOps Quartet Bundle</strong> — All 4 local CLIs &amp; auditor packs on one-time Polar licenses · <a href="https://oriancy.com/" rel="noopener">oriancy.com</a></span>
+          <div class="quartet-actions">
+            <a class="quartet-cta quartet-cta-primary" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Solo $139 · Save $47</a>
+            <a class="quartet-cta quartet-cta-green" href="https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1" rel="noopener">Team $249 · Save $147</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          Sébastien Borne — EI (d/b/a <a href="https://oriancy.com/">Oriancy</a>) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">All 72 Rules</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/scanner-ui.js"></script>
+  </body>
+</html>

@@ -13,6 +13,13 @@ Contact: support@oriancy.com
 - [Docker Compose Security Checker (18 Rules)](https://stackguard.oriancy.com/docker-compose-security-checker.html): Dedicated zero-upload browser linter for `docker-compose*.yml` and `compose*.yml` (`DKR001`–`DKR018`).
 - [Caddyfile & Traefik Hardening Linter (16 Rules)](https://stackguard.oriancy.com/caddy-traefik-hardening.html): Dedicated zero-upload browser linter for `Caddyfile`, `traefik*.yml`, and `traefik*.toml` (`PRX001`–`PRX016`).
 
+## Step-by-Step Remediation Guides (Embedded 0-Upload Scanners)
+
+- [Fix Hardcoded Secrets & RCE in mcp.json (MCP001–MCP006)](https://stackguard.oriancy.com/fix-mcp-json-hardcoded-secrets.html): Before/after remediation for Cursor, VS Code, and Claude Desktop token leaks, unpinned `npx`, shell pipes, `eval`, bypass flags, and `0.0.0.0` bindings.
+- [Fix Unauthenticated n8n Webhooks & Execute Command RCE (N8N001–N8N006)](https://stackguard.oriancy.com/fix-n8n-unauthenticated-webhooks.html): Before/after fixes for `authentication: "none"`, shell injection in Execute Command, Code node `eval`, TLS bypass, hardcoded Bearer tokens, and missing `errorWorkflow`.
+- [Fix Docker Compose Exposed Ports (0.0.0.0:5432) & docker.sock (DKR001–DKR006)](https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html): Loopback binding (`127.0.0.1:5432:5432`), removing `privileged: true` and `/var/run/docker.sock`, image pinning, and capability hardening.
+- [Fix Traefik --api.insecure=true Dashboard & Caddy Admin API (PRX009–PRX016)](https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html): Locking down `api.insecure: false`, `exposedByDefault: false`, TLS 1.2+, bcrypt `basicAuth`, `rateLimit`, and Caddy `admin off`.
+
 ## IDE Extension (.vsix), CI CLI & Licensing
 
 - [Download StackGuard v0.2.0 (.vsix)](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix): Direct install package for VS Code, Cursor, and Windsurf (`156 KB`, MIT license). Free tier includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry; all 72 rules run free in the browser scanner.
