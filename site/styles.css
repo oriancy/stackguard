@@ -1372,3 +1372,154 @@ table.rules-table td.col-sev {
   color: var(--ink-muted);
 }
 .store-line code { font-size: 0.85em; }
+
+/* Interactive Pro Output Preview (SARIF 2.1.0 / SOC 2 / GitHub Actions) — matte DA 1A */
+.pro-preview-shell {
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface-alt);
+  padding: 16px;
+}
+
+.pro-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.pro-preview-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.pro-preview-sub {
+  margin: 3px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.pro-preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pro-tab-btn {
+  appearance: none;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 11px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pro-tab-btn:hover {
+  background: #e5e0d4;
+}
+
+.pro-tab-btn.is-active {
+  background: var(--navy);
+  color: #f7f5f0;
+  border-color: var(--navy);
+}
+
+.pro-preview-code {
+  background: #1a1f26;
+  color: #ece9e1;
+  border: 1px solid #2b323d;
+  border-radius: 4px;
+  padding: 14px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  max-height: 300px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.pro-preview-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.pro-preview-foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Pricing badge, guarantee note & Pro Pack manifest — matte DA 1A */
+.price-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+  background: var(--navy);
+  color: #f7f5f0;
+}
+
+.price-badge-muted {
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+}
+
+.price-guarantee {
+  margin: 8px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.pack-manifest {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 18px 20px;
+}
+
+.pack-manifest h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.pack-manifest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 10px 18px;
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.pack-manifest-item strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  margin-bottom: 2px;
+}

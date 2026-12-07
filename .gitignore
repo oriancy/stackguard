@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-pro/
 *.vsix
 .wrangler/
 .DS_Store

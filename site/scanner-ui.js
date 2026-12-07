@@ -13,11 +13,15 @@
   var clearBtn = document.getElementById("scanner-clear");
   var summaryEl = document.getElementById("scanner-summary");
   var resultsEl = document.getElementById("scanner-results");
+  var proPreviewEl = document.getElementById("scanner-pro-preview");
   var sampleButtons = document.querySelectorAll("[data-sample]");
 
   if (!inputEl || !modeEl || !summaryEl || !resultsEl) {
     return;
   }
+
+  var activePreviewTab = "sarif";
+  var lastReport = null;
 
   var scannerSection = document.getElementById("scanner");
   var defaultSample =
@@ -26,6 +30,236 @@
     (scannerSection && scannerSection.getAttribute("data-default-mode")) || "auto";
 
   var SEVERITY_ORDER = ["CRITICAL", "HIGH", "MEDIUM", "LOW"];
+
+  function buildSarifPreview(report) {
+    var findings = (report.findings || []).slice(0, 6);
+    var results = [];
+    for (var i = 0; i < findings.length; i++) {
+      var f = findings[i];
+      var lvl = f.severity === "error" ? "error" : f.severity === "warning" ? "warning" : "note";
+      var tags = ["security", f.category || report.targetType];
+      if (f.compliance && f.compliance.cwe) tags.push(f.compliance.cwe);
+      if (f.compliance && f.compliance.soc2 && f.compliance.soc2[0]) tags.push("SOC2:" + f.compliance.soc2[0]);
+      if (f.compliance && f.compliance.dora && f.compliance.dora[0]) tags.push("DORA:" + f.compliance.dora[0]);
+      results.push({
+        ruleId: f.ruleId,
+        level: lvl,
+        message: { text: f.message },
+        locations: [
+          {
+            physicalLocation: {
+              artifactLocation: { uri: report.virtualFile },
+              region: {
+                startLine: Math.max(1, f.line || 1),
+                startColumn: Math.max(1, f.column || 1)
+              }
+            }
+          }
+        ],
+        properties: {
+          tags: tags,
+          remediation: f.remediation
+        }
+      });
+    }
+    var sarifObj = {
+      $schema: "https://json.schemastore.org/sarif-2.1.0.json",
+      version: "2.1.0",
+      runs: [
+        {
+          tool: {
+            driver: {
+              name: "StackGuard",
+              version: "0.2.1",
+              informationUri: "https://stackguard.oriancy.com/"
+            }
+          },
+          results: results
+        }
+      ]
+    };
+    var out = JSON.stringify(sarifObj, null, 2);
+    if ((report.findings || []).length > 6) {
+      out += "\n// ... +" + (report.findings.length - 6) + " additional finding(s) exported by stackguard-cli --format sarif";
+    }
+    return out;
+  }
+
+  function buildCompliancePreview(report) {
+    var findings = report.findings || [];
+    var errors = 0;
+    var warnings = 0;
+    var soc2Set = {};
+    var isoSet = {};
+    var doraSet = {};
+    for (var i = 0; i < findings.length; i++) {
+      var f = findings[i];
+      if (f.severity === "error") errors++;
+      else if (f.severity === "warning") warnings++;
+      if (f.compliance) {
+        var j;
+        if (f.compliance.soc2) for (j = 0; j < f.compliance.soc2.length; j++) soc2Set[f.compliance.soc2[j]] = true;
+        if (f.compliance.iso27001) for (j = 0; j < f.compliance.iso27001.length; j++) isoSet[f.compliance.iso27001[j]] = true;
+        if (f.compliance.dora) for (j = 0; j < f.compliance.dora.length; j++) doraSet[f.compliance.dora[j]] = true;
+      }
+    }
+    var lines = [
+      "# StackGuard Compliance & Security Audit Report",
+      "",
+      "- Target File: " + report.virtualFile + " (" + String(report.targetType).toUpperCase() + ")",
+      "- Engine: StackGuard Pro v0.2.1 (100% local AST · 0 bytes egress)",
+      "- Overall Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings,
+      "- SOC 2 Type II Controls: " + (Object.keys(soc2Set).sort().join(", ") || "PASS (0 violations)"),
+      "- ISO/IEC 27001:2022 Controls: " + (Object.keys(isoSet).sort().join(", ") || "PASS (0 violations)"),
+      "- EU DORA Controls: " + (Object.keys(doraSet).sort().join(", ") || "PASS (0 violations)"),
+      "",
+      "## Findings & Remediation (Top Preview)",
+      "| Rule | Severity | Line | Remediation |",
+      "|---|---|---:|---|"
+    ];
+    var cap = Math.min(findings.length, 5);
+    for (var k = 0; k < cap; k++) {
+      var item = findings[k];
+      lines.push(
+        "| `" + item.ruleId + "` | " + String(item.severity).toUpperCase() + " | " + item.line + " | " + item.remediation + " |"
+      );
+    }
+    if (findings.length === 0) {
+      lines.push("| PASS | INFO | - | 0 security violations detected across " + report.ruleCountEvaluated + " rules. |");
+    } else if (findings.length > cap) {
+      lines.push("| ... | ... | - | +" + (findings.length - cap) + " additional rows in full CLI Markdown + HTML report |");
+    }
+    lines.push("");
+    lines.push("---");
+    lines.push("Tamper-Evident Seal: SHA-256 computed locally by `stackguard-cli --format markdown` & `generate-audit-report.mjs`.");
+    return lines.join("\n");
+  }
+
+  function buildCiGatePreview() {
+    return [
+      "# Included in StackGuard Pro Pack v0.2.1: ci/github-actions-stackguard-sarif.yml",
+      "name: StackGuard Security Gate (SARIF 2.1.0)",
+      "on: [pull_request, push]",
+      "permissions:",
+      "  contents: read",
+      "  security-events: write",
+      "jobs:",
+      "  stackguard:",
+      "    runs-on: ubuntu-latest",
+      "    steps:",
+      "      - uses: actions/checkout@v4",
+      "      - uses: actions/setup-node@v4",
+      "        with: { node-version: '20' }",
+      "      - name: Export SARIF 2.1.0 & SOC 2/DORA Dossier",
+      "        env:",
+      "          STACKGUARD_LICENSE_KEY: ${{ secrets.STACKGUARD_LICENSE_KEY }}",
+      "        run: |",
+      "          node ./tools/stackguard-cli.js . --format sarif --out stackguard.sarif --fail-on none",
+      "          node ./tools/stackguard-cli.js . --format markdown --out stackguard-compliance.md --fail-on none",
+      "      - uses: github/codeql-action/upload-sarif@v3",
+      "        with: { sarif_file: stackguard.sarif }",
+      "      - name: Fail PR on Critical/Error Findings",
+      "        env:",
+      "          STACKGUARD_LICENSE_KEY: ${{ secrets.STACKGUARD_LICENSE_KEY }}",
+      "        run: node ./tools/stackguard-cli.js . --fail-on error"
+    ].join("\n");
+  }
+
+  function renderProPreview(report) {
+    if (!proPreviewEl) return;
+    clearChildren(proPreviewEl);
+    if (!report || report.targetType === "unknown") {
+      proPreviewEl.hidden = true;
+      return;
+    }
+    proPreviewEl.hidden = false;
+    lastReport = report;
+
+    var head = el("div", "pro-preview-head");
+    var titleWrap = el("div");
+    titleWrap.appendChild(el("h3", "", "Preview Pro Output — Generated Live from Your Scan"));
+    titleWrap.appendChild(
+      el(
+        "p",
+        "pro-preview-sub",
+        "Inspect the exact SARIF 2.1.0, SOC 2 / ISO 27001 / DORA dossier, and GitHub Actions PR gate unlocked by StackGuard Pro Pack v0.2.1."
+      )
+    );
+    head.appendChild(titleWrap);
+    proPreviewEl.appendChild(head);
+
+    var tabs = el("div", "pro-preview-tabs");
+    tabs.setAttribute("role", "tablist");
+    var tabDefs = [
+      { id: "sarif", label: "SARIF 2.1.0 (GitHub Code Scanning)" },
+      { id: "compliance", label: "SOC 2 / ISO 27001 / DORA Report" },
+      { id: "ci", label: "GitHub Actions PR Gate (.yml)" }
+    ];
+
+    var codeText =
+      activePreviewTab === "sarif"
+        ? buildSarifPreview(report)
+        : activePreviewTab === "compliance"
+          ? buildCompliancePreview(report)
+          : buildCiGatePreview();
+
+    for (var t = 0; t < tabDefs.length; t++) {
+      (function (def) {
+        var btn = el("button", "pro-tab-btn" + (activePreviewTab === def.id ? " is-active" : ""), def.label);
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", activePreviewTab === def.id ? "true" : "false");
+        btn.setAttribute("data-pro-tab", def.id);
+        btn.addEventListener("click", function () {
+          activePreviewTab = def.id;
+          renderProPreview(lastReport);
+        });
+        tabs.appendChild(btn);
+      })(tabDefs[t]);
+    }
+    proPreviewEl.appendChild(tabs);
+
+    var pre = el("pre", "pro-preview-code", codeText);
+    pre.setAttribute("data-testid", "pro-preview-code");
+    proPreviewEl.appendChild(pre);
+
+    var foot = el("div", "pro-preview-foot");
+    foot.appendChild(
+      el(
+        "span",
+        "",
+        "Pro Pack v0.2.1: Offline .vsix + CLI + SARIF + HTML/MD Audit Generator · Instant Polar MoR Invoice · 14-day Refund"
+      )
+    );
+    var actions = el("div", "pro-preview-foot-actions");
+    var copyBtn = el("button", "btn btn-secondary btn-sm", "Copy sample");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", function () {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(codeText).then(
+          function () {
+            copyBtn.textContent = "Copied";
+            window.setTimeout(function () {
+              copyBtn.textContent = "Copy sample";
+            }, 1500);
+          },
+          function () {
+            copyBtn.textContent = "Select & copy above";
+          }
+        );
+      } else {
+        copyBtn.textContent = "Select & copy above";
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    var teamLink = el("a", "btn btn-primary btn-sm", "Unlock Pro Team ($49 · Expense-Ready)");
+    teamLink.href = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+    actions.appendChild(teamLink);
+
+    foot.appendChild(actions);
+    proPreviewEl.appendChild(foot);
+  }
 
   function el(tag, className, text) {
     var node = document.createElement(tag);
@@ -58,6 +292,7 @@
     clearChildren(resultsEl);
 
     if (!rawInput.trim()) {
+      renderProPreview(null);
       var emptyMsg = el(
         "div",
         "scanner-empty",
@@ -68,6 +303,7 @@
     }
 
     if (report.targetType === "unknown") {
+      renderProPreview(null);
       var unknownBox = el(
         "div",
         "scanner-empty",
@@ -76,6 +312,8 @@
       resultsEl.appendChild(unknownBox);
       return;
     }
+
+    renderProPreview(report);
 
     // Summary metrics bar
     var riskClass = "risk-" + report.riskLabel.toLowerCase();

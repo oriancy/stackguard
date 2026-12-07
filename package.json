@@ -136,6 +136,7 @@
     "build:test": "esbuild src/index.ts --bundle --main-fields=module,main --outfile=dist/core.cjs --format=cjs --platform=node --target=node20",
     "build:web": "esbuild src/web/browserScanner.ts --bundle --minify --main-fields=browser,module,main --outfile=site/scanner-bundle.js --format=iife --global-name=StackGuardScanner --platform=browser --target=es2020",
     "build": "npm run build:ext && npm run build:cli && npm run build:test && npm run build:web",
+    "build:pro-pack": "node scripts/build-pro-pack.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
     "vscode:prepublish": "npm run typecheck && npm run build:ext && npm run build:cli",
     "package": "npx --yes @vscode/vsce package --no-dependencies"

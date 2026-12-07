@@ -166,3 +166,14 @@ test("Site SEO metadata, JSON-LD, robots.txt, sitemap.xml & Show HN title length
     `Show HN title must be <= 80 chars, got ${hnMatch[1].length}: ${hnMatch[1]}`,
   );
 });
+
+test("Site includes live Pro Output Preview (SARIF/SOC2/CI), $49 Team featured card, Pro Pack v0.2.1 manifest & 14-day MoR guarantee", () => {
+  const html = fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8");
+  const uiJs = fs.readFileSync(path.join(ROOT, "site", "scanner-ui.js"), "utf8");
+  assert.ok(html.includes('id="scanner-pro-preview"'), "Pro preview container present");
+  assert.ok(html.includes("Best for Teams · Expense-Ready"), "Team card featured badge present");
+  assert.ok(html.includes("stackguard-pro-pack-v0.2.1.zip"), "Pro Pack v0.2.1 manifest present");
+  assert.ok(html.includes("14-day no-questions-asked refund"), "14-day refund guarantee present");
+  assert.ok(html.includes("Merchant of Record"), "MoR invoicing present");
+  assert.ok(uiJs.includes("buildSarifPreview") && uiJs.includes("buildCompliancePreview"), "Live SARIF & compliance preview builders present");
+});
