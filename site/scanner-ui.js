@@ -562,6 +562,33 @@
     });
   }
 
+  // Dynamic local checklist enrichment for waitlist.js v2 (0 bytes uploaded)
+  window.OriancyUnlockProviders = window.OriancyUnlockProviders || {};
+  window.OriancyUnlockProviders.stackguard = function (ctx) {
+    var base = ctx.defaultPack.buildMarkdown();
+    if (!lastReport) {
+      return base + "\n\n---\nPrepared locally for: " + ctx.email + "\n";
+    }
+    var seen = {};
+    var rules = [];
+    var findings = lastReport.findings || [];
+    for (var idx = 0; idx < findings.length && rules.length < 10; idx++) {
+      var rid = findings[idx].ruleId;
+      if (!seen[rid]) {
+        seen[rid] = true;
+        rules.push(rid);
+      }
+    }
+    var summaryBlock = [
+      "## Your Local Browser Scan Snapshot (0 Bytes Uploaded)",
+      "- **Target**: " + lastReport.virtualFile + " (" + String(lastReport.targetType).toUpperCase() + ")",
+      "- **Risk Score**: " + lastReport.riskScore + "/100 (" + lastReport.riskLabel + ") · " + lastReport.counts.total + " finding(s)",
+      "- **Triggered Rules**: " + (rules.length > 0 ? rules.join(", ") : "None (PASS)"),
+      "",
+    ].join("\n");
+    return summaryBlock + base + "\n\n---\nPrepared locally for: " + ctx.email + "\n";
+  };
+
   // Load realistic vulnerable sample on initial render so visitors see real output immediately
   loadSample(defaultSample);
 })();

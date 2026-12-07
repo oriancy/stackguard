@@ -1760,3 +1760,98 @@ table.rules-table td.col-sev {
     width: 100%;
   }
 }
+
+/* Waitlist v2 — Instant Blob Lead-Magnet Unlock Card (matte, zero-popup, strict CSP) */
+.wl-unlock-card {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #ddd7ca);
+  background: var(--surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wl-unlock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink, #141920);
+}
+
+.wl-unlock-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--surface-alt, #f0ede5);
+  border: 1px solid var(--border, #ddd7ca);
+  color: var(--green, #1f6f50);
+}
+
+.wl-unlock-who {
+  font-weight: 600;
+  color: var(--ink, #141920);
+}
+
+.wl-unlock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wl-unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font: 600 0.84rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wl-unlock-download {
+  border: 1px solid var(--green, #1f6f50);
+  background: var(--green, #1f6f50);
+  color: #ffffff;
+}
+
+.wl-unlock-download:hover {
+  opacity: 0.92;
+}
+
+.wl-unlock-polar {
+  border: 1px solid var(--navy, #1e3a5f);
+  background: var(--surface-alt, #f0ede5);
+  color: var(--navy, #1e3a5f);
+}
+
+.wl-unlock-polar:hover {
+  background: var(--navy, #1e3a5f);
+  color: #ffffff;
+}
+
+.wl-unlock-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy, #1e3a5f);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wl-unlock-meta {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted, #4b5563);
+}
