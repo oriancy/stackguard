@@ -2,6 +2,157 @@
 (function () {
   "use strict";
 
+  var DISCOUNT_CODE_RE = /^[A-Za-z0-9_-]{2,64}$/;
+
+  function getActiveDiscountCode(search) {
+    try {
+      var rawSearch = typeof search === "string" ? search : (window.location && window.location.search) || "";
+      var params = new URLSearchParams(rawSearch);
+      var raw = (params.get("discount_code") || "").trim();
+      return DISCOUNT_CODE_RE.test(raw) ? raw : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function appendDiscountCode(href, code) {
+    if (!code || !href || !DISCOUNT_CODE_RE.test(code)) return href;
+    try {
+      var base = (window.location && window.location.origin) || "https://stackguard.oriancy.com";
+      var parsed = new URL(href, base);
+      if (parsed.hostname !== "buy.polar.sh" && parsed.hostname !== "polar.sh") {
+        return href;
+      }
+      if (!parsed.searchParams.has("discount_code")) {
+        parsed.searchParams.set("discount_code", code);
+      }
+      return parsed.toString();
+    } catch (_) {
+      return href;
+    }
+  }
+
+  function propagateDiscountCodeToPolarLinks(code) {
+    if (!code || typeof document === "undefined") return 0;
+    var updatedCount = 0;
+    var links = document.querySelectorAll('a[href*="polar.sh"]');
+    for (var i = 0; i < links.length; i++) {
+      var current = links[i].getAttribute("href");
+      var next = appendDiscountCode(current, code);
+      if (next && next !== current) {
+        links[i].setAttribute("href", next);
+        updatedCount++;
+      }
+    }
+    return updatedCount;
+  }
+
+  function initStackGuardDemo() {
+    if (typeof document === "undefined") return;
+    var shell = document.getElementById("demo");
+    if (!shell || shell.getAttribute("data-demo") !== "stackguard") return;
+
+    var toggleBtn = document.getElementById("sg-demo-toggle");
+    var replayBtn = document.getElementById("sg-demo-replay");
+    var clockEl = document.getElementById("sg-demo-clock");
+    var schedule = [
+      { step: 1, ms: 0, label: "0:00 / 0:20" },
+      { step: 2, ms: 2500, label: "0:03 / 0:20" },
+      { step: 3, ms: 5500, label: "0:06 / 0:20" },
+      { step: 4, ms: 8500, label: "0:09 / 0:20" },
+      { step: 5, ms: 11500, label: "0:12 / 0:20" },
+      { step: 6, ms: 15000, label: "0:15 / 0:20" },
+      { step: 7, ms: 17500, label: "0:18 / 0:20" }
+    ];
+    var totalMs = 20000;
+    var reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var currentIndex = schedule.length - 1;
+    var isPaused = reducedMotion;
+    var timerId = null;
+
+    function clearTimer() {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+        timerId = null;
+      }
+    }
+
+    function applyStep(idx) {
+      currentIndex = idx;
+      var item = schedule[idx];
+      shell.setAttribute("data-step", String(item.step));
+      if (clockEl) {
+        clockEl.textContent = idx === schedule.length - 1 && isPaused ? "0:20 / 0:20" : item.label;
+      }
+    }
+
+    function syncToggleUi() {
+      if (!toggleBtn) return;
+      toggleBtn.textContent = isPaused ? "Play" : "Pause";
+      toggleBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
+    }
+
+    function queueNext() {
+      clearTimer();
+      if (isPaused) return;
+      var nextIdx = (currentIndex + 1) % schedule.length;
+      var delay =
+        nextIdx === 0
+          ? totalMs - schedule[currentIndex].ms
+          : schedule[nextIdx].ms - schedule[currentIndex].ms;
+      timerId = window.setTimeout(function () {
+        applyStep(nextIdx);
+        queueNext();
+      }, Math.max(400, delay));
+    }
+
+    shell.classList.add("is-animated");
+    if (reducedMotion) {
+      applyStep(schedule.length - 1);
+      syncToggleUi();
+    } else {
+      applyStep(0);
+      syncToggleUi();
+      queueNext();
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        isPaused = !isPaused;
+        syncToggleUi();
+        if (isPaused) {
+          clearTimer();
+        } else {
+          if (currentIndex === schedule.length - 1) {
+            applyStep(0);
+          }
+          queueNext();
+        }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        isPaused = false;
+        syncToggleUi();
+        applyStep(0);
+        queueNext();
+      });
+    }
+  }
+
+  var activeDiscountCode = getActiveDiscountCode();
+  window.StackGuardConversion = {
+    getActiveDiscountCode: getActiveDiscountCode,
+    appendDiscountCode: appendDiscountCode,
+    propagateDiscountCodeToPolarLinks: propagateDiscountCodeToPolarLinks
+  };
+  propagateDiscountCodeToPolarLinks(activeDiscountCode);
+  initStackGuardDemo();
+
   var api = window.StackGuardScanner;
   if (!api || typeof api.scanConfig !== "function") {
     return;
@@ -262,13 +413,13 @@
 
     var actions = el("div", "pro-gate-actions");
     var soloLink = el("a", "btn btn-primary btn-sm", "Unlock Full SARIF & Compliance Pack — $29");
-    soloLink.href = POLAR_SOLO_URL;
+    soloLink.href = appendDiscountCode(POLAR_SOLO_URL, activeDiscountCode);
     soloLink.rel = "noopener";
     soloLink.setAttribute("data-cta", "scanner-unlock-pro-29");
     actions.appendChild(soloLink);
 
     var teamLink = el("a", "btn btn-secondary btn-sm", "Pro Team (10 seats) — $49");
-    teamLink.href = POLAR_TEAM_URL;
+    teamLink.href = appendDiscountCode(POLAR_TEAM_URL, activeDiscountCode);
     teamLink.rel = "noopener";
     teamLink.setAttribute("data-cta", "scanner-unlock-pro-49");
     actions.appendChild(teamLink);

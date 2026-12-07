@@ -184,7 +184,7 @@
         </a>
       </div>
       <p class="store-line">
-        <strong>132+ installs on Open VSX</strong> · Live 1-click install on VS Code Marketplace · Free MIT Core · Pro (<a href="#pricing">$29 Solo / $49 Team</a>) via Polar.sh — instant MoR VAT invoice &amp; <strong>14-day money-back guarantee</strong> (no subscription).
+        <strong>135+ Open VSX &amp; VS Marketplace installs</strong> · Live 1-click install · Free MIT Core · Pro (<a href="#pricing">$29 Solo / $49 Team</a>) via Polar.sh — instant MoR VAT invoice &amp; <strong>14-day money-back guarantee</strong> (no subscription).
       </p>
 
       <div class="facts-bar">
@@ -205,6 +205,74 @@
           <div class="fact-label">Offline license grace period</div>
         </div>
       </div>
+
+      <section id="demo" class="demo-shell" data-demo="stackguard" data-step="7" aria-label="20-second ungated StackGuard CLI demo">
+        <div class="demo-topbar">
+          <div class="demo-title-group">
+            <span class="demo-badge">20s Live Walkthrough</span>
+            <span class="demo-cmd-label">stackguard scan . — local AST audit (0 upload)</span>
+          </div>
+          <div class="demo-controls">
+            <span id="sg-demo-clock" class="demo-clock">0:20 / 0:20</span>
+            <button type="button" id="sg-demo-toggle" class="demo-ctrl-btn" aria-pressed="false">Pause</button>
+            <button type="button" id="sg-demo-replay" class="demo-ctrl-btn">Replay</button>
+          </div>
+        </div>
+        <div class="demo-progress-track" aria-hidden="true">
+          <div class="demo-progress-fill"></div>
+        </div>
+        <ol class="demo-lines" id="sg-demo-lines">
+          <li class="demo-line demo-line-cmd" data-show-step="1"><span class="demo-prompt">$</span> npx @oriancy/stackguard-cli scan .</li>
+          <li class="demo-line demo-line-muted" data-show-step="2">Scanning 4 local configs with 72 AST rules (0 network calls)...</li>
+          <li class="demo-line demo-line-err" data-show-step="3"><span class="demo-sev">ERROR</span> <span class="demo-rule">MCP001</span> .cursor/mcp.json:7 — Hardcoded secret or API key in MCP config (CWE-798)</li>
+          <li class="demo-line demo-line-err" data-show-step="4"><span class="demo-sev">ERROR</span> <span class="demo-rule">N8N001</span> workflows/intake.n8n.json:14 — Unauthenticated n8n Webhook trigger (CWE-306)</li>
+          <li class="demo-line demo-line-err" data-show-step="5"><span class="demo-sev">ERROR</span> <span class="demo-rule">DKR001</span> docker-compose.yml:19 — Database port 5432 exposed on 0.0.0.0 (CWE-284)</li>
+          <li class="demo-line demo-line-score" data-show-step="6">Completed in 0.38s · 3 errors · Security Score: 42/100 (HIGH RISK) · Exit code 1</li>
+          <li class="demo-line demo-line-ok" data-show-step="7">&rarr; IDE Quick Fixes ready · Pro CLI exports SARIF 2.1.0 + SOC 2 / ISO 27001 / DORA dossier</li>
+        </ol>
+        <div class="demo-footer">
+          <span class="demo-note">Deterministic AST output · 0 telemetry · Inspect every rule in MIT source</span>
+          <div class="demo-cta-row">
+            <a class="btn btn-primary btn-sm" href="#scanner" data-cta="demo-live-scanner">Open Live Scanner &darr;</a>
+            <a
+              class="btn btn-green btn-sm"
+              href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+              rel="noopener"
+              data-cta="demo-pro-29"
+            >
+              Pro Solo — $29 One-Time &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-block-b" aria-label="Verifiable trust and purchase guarantees">
+        <div class="trust-b-item">
+          <span class="trust-b-kicker">Maintainer</span>
+          <strong>Maintained by <a href="https://oriancy.com/" rel="noopener">Oriancy</a></strong>
+          <span>Zero-egress DevSecOps &amp; local-first tooling</span>
+        </div>
+        <div class="trust-b-item">
+          <span class="trust-b-kicker">License</span>
+          <strong><a href="https://github.com/sebastienborne42/stackguard" target="_blank" rel="noopener">MIT Open-Core</a></strong>
+          <span>Inspect AST engine &amp; rules directly on GitHub</span>
+        </div>
+        <div class="trust-b-item">
+          <span class="trust-b-kicker">Privacy Proof</span>
+          <strong>0 Network Calls</strong>
+          <span>Verify in source &amp; DevTools Network tab</span>
+        </div>
+        <div class="trust-b-item">
+          <span class="trust-b-kicker">Checkout &amp; Billing</span>
+          <strong>Polar.sh Merchant of Record</strong>
+          <span>14-day refund + instant VAT invoice</span>
+        </div>
+        <div class="trust-b-item">
+          <span class="trust-b-kicker">Adoption</span>
+          <strong>135+ Installs</strong>
+          <span>Open VSX &amp; VS Code Marketplace</span>
+        </div>
+      </section>
 
       <section id="scanner" class="scanner-shell" aria-label="Interactive Client-Side Security Scanner">
         <div class="scanner-top">
