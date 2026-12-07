@@ -571,6 +571,45 @@
         </div>
       </div>
 
+      <section id="waitlist-capture" class="capture-band" aria-label="Pro release notes and free security rules">
+        <div class="capture-copy">
+          <p class="capture-kicker">RELEASE NOTES &amp; FREE RULES · 0 SPAM</p>
+          <h2>Not ready for Pro today? Get new MCP, n8n &amp; Docker rules as they ship.</h2>
+          <p>Receive quiet changelog alerts when we publish new CVE checks, hardened Compose templates, and StackGuard Pro updates.</p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="stackguard"
+          data-source="stackguard-home"
+          data-success-msg="Confirmed. StackGuard release notes &amp; new free rules are queued."
+          data-already-msg="You are already subscribed to StackGuard release notes."
+          novalidate
+        >
+          <input type="hidden" name="product" value="stackguard">
+          <input type="hidden" name="source" value="stackguard-home">
+          <label class="sr-only" for="sg-waitlist-email">Work or personal email</label>
+          <input
+            id="sg-waitlist-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            required
+          >
+          <div class="hp-field" aria-hidden="true">
+            <label for="sg-website-hp">Website</label>
+            <input id="sg-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="capture-submit">Get Pro release notes &amp; free rules</button>
+          <p class="capture-meta">Zero spam. Unsubscribe anytime. Stored privately on Cloudflare KV — never sold or shared.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <section class="quartet-band" aria-label="Oriancy Local Security Quartet">
         <div class="quartet-head">
           <h2>Oriancy Local Security Quartet</h2>
@@ -631,5 +670,6 @@
     </script>
     <script defer src="/scanner-bundle.js"></script>
     <script defer src="/scanner-ui.js"></script>
+    <script defer src="/waitlist.js"></script>
   </body>
 </html>
