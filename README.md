@@ -8,7 +8,7 @@
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) · [Open VSX (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard) · [offline `.vsix`](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix)
+> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) · [Open VSX (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 

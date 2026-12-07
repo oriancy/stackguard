@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — 2026-12-07
+
+- Updated extension icon to the harmonized **Oriancy** visual identity (`media/icon.png`, 128×128).
+- Cleaned up Marketplace and Open VSX README store links (`stackguard.oriancy.com`, VS Code Marketplace, Open VSX).
+
 ## 0.2.0 — 2026-12-06
 
 - Added **16 Reverse-Proxy Hardening Rules (`PRX001`–`PRX016`)** bringing StackGuard from **56 to 72 total rules**:
