@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StackGuard vs mcp-scan &amp; Trivy (2026): Honest MCP, n8n &amp; Docker Security Comparison</title>
+    <meta name="description" content="Factual 2026 comparison of StackGuard vs mcp-scan and Trivy for mcp.json, n8n workflows, Docker Compose &amp; Caddy/Traefik. Architecture, egress, pricing, and honest trade-offs." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html" />
+    <meta property="og:title" content="StackGuard vs mcp-scan &amp; Trivy (2026): Honest MCP, n8n &amp; Docker Security Comparison" />
+    <meta property="og:description" content="Factual 2026 comparison of StackGuard vs mcp-scan and Trivy for mcp.json, n8n workflows, Docker Compose &amp; Caddy/Traefik. Architecture, egress, pricing, and honest trade-offs." />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StackGuard vs mcp-scan &amp; Trivy (2026): Honest MCP, n8n &amp; Docker Security Comparison" />
+    <meta name="twitter:description" content="Factual 2026 comparison of StackGuard vs mcp-scan and Trivy for mcp.json, n8n workflows, Docker Compose &amp; Caddy/Traefik. Architecture, egress, pricing, and honest trade-offs." />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .hub-toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; padding:14px; border:1px solid var(--border,#e5e7eb); border-radius:10px; background:var(--surface,#fff); }
+      .hub-toolbar input, .hub-toolbar select { padding:8px 12px; border:1px solid var(--border,#d1d5db); border-radius:8px; font:inherit; background:var(--bg,#f9fafb); color:var(--ink,#111827); }
+      .hub-toolbar input { flex:1 1 240px; }
+      .rule-grid { display:grid; gap:14px; margin:18px 0 32px; }
+      .rule-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:16px 18px; background:var(--surface,#fff); scroll-margin-top:84px; }
+      .rule-card-head { display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; margin-bottom:8px; }
+      .rule-id { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; font-size:0.9rem; padding:2px 8px; border-radius:6px; background:#141413; color:#f7f5f0; }
+      .rule-pill { font-size:0.75rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+      .rule-tag { font-size:0.78rem; padding:2px 8px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .rule-copy-btn { margin-left:auto; font-size:0.78rem; padding:4px 9px; border-radius:6px; border:1px solid var(--border,#d1d5db); background:var(--bg,#f9fafb); color:var(--ink,#111827); cursor:pointer; }
+      .answer-capsule { border-left:4px solid #141413; padding:12px 16px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:14px 0 20px; font-size:0.98rem; line-height:1.55; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.92rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "StackGuard vs mcp-scan & Trivy (2026): Honest Security Comparison",
+      "description": "Factual technical comparison of StackGuard, mcp-scan, and Trivy for MCP, n8n, Docker Compose, and reverse proxy security.",
+      "url": "https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "StackGuard vs mcp-scan & Trivy",
+          "item": "https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I run StackGuard and Trivy in the same GitHub Actions workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run Trivy on built Docker images for OS and library CVEs, and run StackGuard on mcp.json, n8n workflows, docker-compose.yml, and Caddy/Traefik configs to upload SARIF 2.1.0 alerts to GitHub Code Scanning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does StackGuard upload my mcp.json or n8n workflows to any server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Both the browser scanner and the local CLI/IDE extension execute 100% locally with 0 bytes of file egress."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/rules.html">72 Rules</a>
+          <a href="/stackguard-vs-mcp-scan-trivy.html" aria-current="page">vs mcp-scan &amp; Trivy</a>
+          <a href="/mcp-security-scanner.html">MCP</a>
+          <a href="/n8n-workflow-security-audit.html">n8n</a>
+          <a href="/docker-compose-security-checker.html">Docker</a>
+          <a href="/caddy-traefik-hardening.html">Proxy</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/sebastienborne42/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro $29</a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <span>StackGuard vs mcp-scan &amp; Trivy: Which Local Security Scanner Fits Your Stack?</span>
+      </nav>
+      <p class="kicker">Factual Tool Comparison · 2026 · Updated December 2026</p>
+      <h1>StackGuard vs mcp-scan &amp; Trivy: Which Local Security Scanner Fits Your Stack?</h1>
+      <p class="lead">An honest engineering breakdown of static config linting, runtime MCP inspection, and container CVE scanning — with exact capabilities and when to pair them.</p>
+      <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px;">
+        <a class="btn btn-primary" href="/#scanner">Test Locally in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Unlock Pro Solo ($29 One-Time)</a>
+        <a class="btn btn-secondary" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF" rel="noopener">Team Pack ($49)</a>
+      </div>
+
+      <h2>Executive Verdict: StackGuard vs mcp-scan vs Trivy (2026)</h2>
+      <div class="answer-capsule">
+        <strong>StackGuard</strong> is the only zero-upload static linter covering all four self-hosted AI stack layers in one engine: <code>mcp.json</code> (18 rules), n8n workflows (20 rules), Docker Compose (18 rules), and Caddy/Traefik (16 rules) inside your browser, VS Code/Cursor/Windsurf IDE, and CI. Use <strong>Trivy</strong> alongside StackGuard for container image OS/CVE vulnerability scanning, and <strong>mcp-scan</strong> when you need runtime live-server tool-description inspection.
+      </div>
+      <h2>Side-by-Side Technical Comparison</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>StackGuard (Oriancy)</th>
+              <th>mcp-scan (Invariant)</th>
+              <th>Trivy (Aqua Security)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Primary focus</strong></td><td>Config-level static AST linting for MCP, n8n, Docker Compose &amp; Caddy/Traefik</td><td>MCP server config &amp; live runtime tool-poisoning inspection</td><td>Container image CVEs, SBOMs, OS packages, general IaC misconfigs</td></tr>
+            <tr><td><strong><code>mcp.json</code> rules</strong></td><td>18 static rules (<code>MCP001–MCP018</code>) + 1-click IDE Quick Fixes</td><td>Strong MCP prompt-injection &amp; tool-shadowing checks</td><td>Not specialized for <code>mcp.json</code> or Cursor/Claude configs</td></tr>
+            <tr><td><strong>n8n workflow JSON audit</strong></td><td>20 dedicated rules (<code>N8N001–N8N020</code>: unauth webhooks, SSRF, SQLi, eval)</td><td>None</td><td>None</td></tr>
+            <tr><td><strong>Docker Compose + Caddy/Traefik</strong></td><td>34 combined rules (<code>DKR001–018</code>, <code>PRX001–016</code>)</td><td>None</td><td>Broad Dockerfile/Compose checks; no Caddyfile/Traefik v3 rules</td></tr>
+            <tr><td><strong>Zero-upload browser scanner</strong></td><td>Yes — all 72 rules in browser (&lt; 10 ms, 0 network calls)</td><td>No (CLI Python package)</td><td>No (CLI Go binary)</td></tr>
+            <tr><td><strong>VS Code / Cursor / Windsurf IDE</strong></td><td>Native extension with inline diagnostics &amp; Quick Fixes</td><td>No native IDE Quick Fix extension</td><td>IDE plugin focused on CVEs &amp; Terraform/Dockerfile</td></tr>
+            <tr><td><strong>Network egress / telemetry</strong></td><td>0 bytes uploaded (strict offline MIT core; optional Polar key check)</td><td>Optional cloud verification API for toxicity/prompt checks</td><td>Downloads vulnerability DB (~50–100 MB) for CVE matching</td></tr>
+            <tr><td><strong>Compliance mapping &amp; pricing</strong></td><td>MIT free core · Pro $29 Solo / $49 Team one-time (SARIF + SOC 2 / ISO 27001 / DORA)</td><td>Open source CLI (Apache-2.0) + hosted platform</td><td>Open source CLI (Apache-2.0) + Aqua Enterprise SaaS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>When to Choose Trivy or mcp-scan Instead (Honest Trade-Offs)</h2>
+      <ul>
+        <li><strong>Choose Trivy</strong> when you need CVE scanning of built container images, Alpine/Debian OS packages, or SBOM vulnerability matching against NVD/GHSA. StackGuard does not maintain a CVE vulnerability database — it audits your configuration files statically before deploy.</li>
+        <li><strong>Choose mcp-scan</strong> when you want to connect to live third-party MCP servers at runtime and inspect dynamic tool descriptions returned over stdio/SSE for prompt-injection payloads.</li>
+        <li><strong>Choose StackGuard</strong> when you ship self-hosted AI stacks (Cursor/Claude Desktop <code>mcp.json</code> + n8n + Docker Compose + Caddy/Traefik) and want instant, zero-egress config auditing in IDE, browser, and GitHub Actions with 1-click fixes and auditor-ready SOC 2/DORA evidence.</li>
+      </ul>
+      <h2>Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <h3 style="margin-top:0;">Can I run StackGuard and Trivy in the same GitHub Actions workflow?</h3>
+        <p style="margin-bottom:0;">Yes. They complement each other cleanly: run Trivy on built Docker images for OS/library CVEs, and run StackGuard (<code>uses: sebastienborne42/stackguard@v0.2.1</code>) on <code>mcp.json</code>, n8n workflows, <code>docker-compose.yml</code>, and Caddy/Traefik configs to upload unified SARIF 2.1.0 alerts to GitHub Code Scanning.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Does StackGuard upload my mcp.json or n8n workflows to any server?</h3>
+        <p style="margin-bottom:0;">Never. Both the browser scanner at <a href="/#scanner">stackguard.oriancy.com</a> and the local CLI/IDE extension execute 100% locally with 0 bytes of file egress. You can verify this in DevTools Network.</p>
+      </div>
+      <div class="pro-strip">
+        <div>
+          <strong>Need SARIF 2.1.0, CI gates, and tamper-evident SHA-256 auditor packs?</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted,#4b5563);font-size:0.9rem;">One-time Polar.sh license · 0 subscriptions · Instant VAT invoice · 14-day money-back guarantee · Or bundle all 4 Quartet tools for $139 Solo / $249 Team.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">StackGuard Pro $29</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y" rel="noopener">Quartet Solo $139</a>
+        </div>
+      </div>
+
+      <section id="waitlist-capture" class="capture-band" aria-label="Release notes and free rules">
+        <div class="capture-copy">
+          <p class="capture-kicker">RELEASE NOTES &amp; FREE RULES · 0 SPAM</p>
+          <h2>Get new StackGuard rules &amp; CVE checks as they ship</h2>
+          <p>Zero-spam changelog updates when new static rules, compliance mappings, and hardened templates are released.</p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="stackguard"
+          data-source="stackguard-stackguard-vs-mcp-scan-trivy"
+          data-success-msg="Confirmed. Release notes &amp; new free rules are queued."
+          data-already-msg="You are already subscribed to release notes."
+          novalidate
+        >
+          <input type="hidden" name="product" value="stackguard" />
+          <input type="hidden" name="source" value="stackguard-stackguard-vs-mcp-scan-trivy" />
+          <label class="sr-only" for="stackguard-stackguard-vs-mcp-scan-trivy-email">Work or personal email</label>
+          <input id="stackguard-stackguard-vs-mcp-scan-trivy-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required />
+          <div class="hp-field" aria-hidden="true">
+            <label for="stackguard-stackguard-vs-mcp-scan-trivy-hp">Website</label>
+            <input id="stackguard-stackguard-vs-mcp-scan-trivy-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="capture-submit">Get Pro release notes &amp; new rules</button>
+          <p class="capture-meta">Zero spam. Unsubscribe anytime. Stored privately on Cloudflare KV — never sold.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+            <a href="/rules.html">72 Rules Hub</a>
+            <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan &amp; Trivy</a>
+            <a href="/mcp-security-scanner.html">MCP Scanner</a>
+            <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+            <a href="/docker-compose-security-checker.html">Docker Linter</a>
+            <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+    
+    <script defer src="/waitlist.js"></script>
+  </body>
+</html>

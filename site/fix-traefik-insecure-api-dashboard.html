@@ -32,74 +32,92 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "How to Fix Traefik api.insecure=true Dashboard and Caddy Admin API Exposure (PRX009–PRX016)",
-            "description": "Engineering remediation guide for Traefik v2/v3 and Caddyfile reverse-proxy hardening covering api.insecure: true (PRX009), exposedByDefault: true (PRX010), writable docker.sock (PRX011), insecureSkipVerify (PRX012), missing HTTPS redirect (PRX013), weak TLS minVersion (PRX014), weak basicAuth hashes (PRX015), missing rate-limit middleware (PRX016), and Caddy admin API exposure (PRX001).",
-            "url": "https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "dependencies": "Traefik v2/v3, Caddy v2, Docker Compose",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://stackguard.oriancy.com/icon.png"
-              }
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Why is Traefik --api.insecure=true (PRX009) dangerous in production?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Setting api.insecure: true publishes the Traefik API and dashboard without authentication on port 8080, exposing internal hostnames, middleware configs, backend IPs, and service topology to anyone who reaches the port. Set api.insecure: false and expose api@internal only over HTTPS behind strong basicAuth/OIDC or an internal VPN."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I stop Traefik from auto-exposing internal Docker containers (PRX010)?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Set providers.docker.exposedByDefault: false in traefik.yml (or --providers.docker.exposedbydefault=false) so only containers explicitly labeled with traefik.enable=true are routed publicly."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I secure the Caddy admin API (PRX001) on port 2019?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Never bind Caddy's admin endpoint to 0.0.0.0:2019 or :2019. Keep the default localhost:2019 or explicitly set admin off inside the Caddyfile global options block when runtime reloads are not required."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does the embedded Traefik & Caddyfile scanner upload my reverse proxy config?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. StackGuard evaluates all 16 PRX rules (PRX001–PRX016) 100% locally in your browser via scanner-bundle.js with 0 bytes transmitted."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Fix Traefik api.insecure=true Dashboard and Caddy Admin API Exposure (PRX009–PRX016)",
+      "description": "Engineering remediation guide for Traefik v2/v3 and Caddyfile reverse-proxy hardening covering api.insecure: true (PRX009), exposedByDefault: true (PRX010), writable docker.sock (PRX011), insecureSkipVerify (PRX012), missing HTTPS redirect (PRX013), weak TLS minVersion (PRX014), weak basicAuth hashes (PRX015), missing rate-limit middleware (PRX016), and Caddy admin API exposure (PRX001).",
+      "url": "https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "dependencies": "Traefik v2/v3, Caddy v2, Docker Compose",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
-  </head>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is Traefik --api.insecure=true (PRX009) dangerous in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Setting api.insecure: true publishes the Traefik API and dashboard without authentication on port 8080, exposing internal hostnames, middleware configs, backend IPs, and service topology to anyone who reaches the port. Set api.insecure: false and expose api@internal only over HTTPS behind strong basicAuth/OIDC or an internal VPN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I stop Traefik from auto-exposing internal Docker containers (PRX010)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set providers.docker.exposedByDefault: false in traefik.yml (or --providers.docker.exposedbydefault=false) so only containers explicitly labeled with traefik.enable=true are routed publicly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I secure the Caddy admin API (PRX001) on port 2019?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never bind Caddy's admin endpoint to 0.0.0.0:2019 or :2019. Keep the default localhost:2019 or explicitly set admin off inside the Caddyfile global options block when runtime reloads are not required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the embedded Traefik & Caddyfile scanner upload my reverse proxy config?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard evaluates all 16 PRX rules (PRX001–PRX016) 100% locally in your browser via scanner-bundle.js with 0 bytes transmitted."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How to Fix Traefik --api.insecure=true Dashboard & Caddy Admin API Exposure — PRX009–PRX016",
+      "item": "https://stackguard.oriancy.com/fix-traefik-insecure-api-dashboard.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

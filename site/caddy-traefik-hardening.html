@@ -23,92 +23,114 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "StackGuard Caddyfile & Traefik Security Linter",
-            "url": "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, Windows, macOS, Linux",
-            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
-            "softwareVersion": "0.2.0",
-            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
-            "description": "Free 100% client-side browser security linter for Caddyfile, traefik.yml, and traefik.toml with 16 automated hardening checks (PRX001–PRX016) and zero file upload.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "Free Browser Scanner & MIT .vsix",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://stackguard.oriancy.com/caddy-traefik-hardening.html"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Solo License (3 seats)",
-                "price": "29",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Team License (10 seats)",
-                "price": "49",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does this Caddyfile and Traefik security linter upload my reverse-proxy config?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. StackGuard bundles its TypeScript parser into scanner-bundle.js and evaluates all 16 Caddy and Traefik rules (PRX001–PRX016) locally inside your browser. Zero bytes of your Caddyfile, traefik.yml, traefik.toml, or internal hostnames ever leave your device."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why are Caddy admin 0.0.0.0:2019 (PRX001) and Traefik api.insecure: true (PRX009) critical?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Caddy's admin API has no built-in authentication—exposing it outside localhost allows remote attackers to reload arbitrary routes and hijack TLS traffic. Similarly, Traefik's api.insecure: true publishes the dashboard and complete internal container topology on port 8080 without authentication."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What Traefik Docker provider and TLS risks does StackGuard detect?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "StackGuard flags providers.docker.exposedByDefault: true or omitted (PRX010), writable /var/run/docker.sock mounts without :ro or raw socket endpoints (PRX011), serversTransport.insecureSkipVerify: true (PRX012), port :80 entryPoints without HTTPS redirects (PRX013), TLS versions below VersionTLS12 (PRX014), plaintext or weak basicAuth hashes (PRX015), and missing rateLimit middlewares on sensitive routes (PRX016)."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I run all 72 rules in VS Code, Cursor, Windsurf, or CI pipelines?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Install the free stackguard-0.2.0.vsix extension for 25 critical IDE rules and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) for all 72 rules across MCP, n8n, Docker Compose, and Caddy/Traefik plus SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports."
-                }
-              }
-            ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "StackGuard Caddyfile & Traefik Security Linter",
+      "url": "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, Windows, macOS, Linux",
+      "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
+      "description": "Free 100% client-side browser security linter for Caddyfile, traefik.yml, and traefik.toml with 16 automated hardening checks (PRX001–PRX016) and zero file upload.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Browser Scanner & MIT .vsix",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://stackguard.oriancy.com/caddy-traefik-hardening.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Solo License (3 seats)",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Team License (10 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this Caddyfile and Traefik security linter upload my reverse-proxy config?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard bundles its TypeScript parser into scanner-bundle.js and evaluates all 16 Caddy and Traefik rules (PRX001–PRX016) locally inside your browser. Zero bytes of your Caddyfile, traefik.yml, traefik.toml, or internal hostnames ever leave your device."
           }
-        ]
-      }
-    </script>
-  </head>
+        },
+        {
+          "@type": "Question",
+          "name": "Why are Caddy admin 0.0.0.0:2019 (PRX001) and Traefik api.insecure: true (PRX009) critical?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Caddy's admin API has no built-in authentication—exposing it outside localhost allows remote attackers to reload arbitrary routes and hijack TLS traffic. Similarly, Traefik's api.insecure: true publishes the dashboard and complete internal container topology on port 8080 without authentication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Traefik Docker provider and TLS risks does StackGuard detect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard flags providers.docker.exposedByDefault: true or omitted (PRX010), writable /var/run/docker.sock mounts without :ro or raw socket endpoints (PRX011), serversTransport.insecureSkipVerify: true (PRX012), port :80 entryPoints without HTTPS redirects (PRX013), TLS versions below VersionTLS12 (PRX014), plaintext or weak basicAuth hashes (PRX015), and missing rateLimit middlewares on sensitive routes (PRX016)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run all 72 rules in VS Code, Cursor, Windsurf, or CI pipelines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the free stackguard-0.2.0.vsix extension for 25 critical IDE rules and 1-click Quick Fixes, or unlock StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh) for all 72 rules across MCP, n8n, Docker Compose, and Caddy/Traefik plus SARIF 2.1.0 and SHA-256 sealed SOC 2 / ISO 27001 / DORA reports."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Caddyfile & Traefik Security Linter — 16 Automated Hardening Checks, 0 Upload",
+      "item": "https://stackguard.oriancy.com/caddy-traefik-hardening.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

@@ -6,9 +6,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
+[![Rules: 72](https://img.shields.io/badge/Rules-72%20Static%20AST-0f172a.svg)](https://stackguard.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · **[Install on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (132+ installs · Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[Unlock Pro Pack ($29 Solo / $49 Team · Polar.sh)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
+> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · **[Browse All 72 Rules (`/rules.html`)](https://stackguard.oriancy.com/rules.html)** · **[StackGuard vs mcp-scan & Trivy](https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html)** · **[Install on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Unlock Pro Pack ($29 Solo / $49 Team · Polar.sh)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 

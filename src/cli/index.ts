@@ -137,6 +137,24 @@ Options:
 `);
 }
 
+function buildQuartetTip(baseDir: string): string {
+  try {
+    if (fs.existsSync(path.join(baseDir, ".github", "workflows"))) {
+      return "Tip: .github/workflows detected — audit CI/CD supply-chain & SHA pinning locally with RunnerProof (https://runnerproof.oriancy.com/)";
+    }
+    const entries = fs.readdirSync(baseDir);
+    if (entries.some((e) => e.endsWith(".tf") || /iam|policy/i.test(e))) {
+      return "Tip: Terraform/IAM files detected — audit AWS least-privilege locally with LeastProof (https://leastproof.oriancy.com/)";
+    }
+    if (entries.includes("package.json") || entries.includes("requirements.txt") || entries.includes("pyproject.toml")) {
+      return "Tip: Project manifests detected — generate a local EU AI Act / DORA AI-BOM with ComplyProof (https://complyproof.oriancy.com/)";
+    }
+  } catch {
+    // ignore filesystem inspection errors
+  }
+  return "Tip: Full Oriancy local DevSecOps Quartet (RunnerProof · LeastProof · ComplyProof) → https://oriancy.com/#quartet-bundles";
+}
+
 function formatText(results: AuditResult[], baseDir: string): string {
   const lines: string[] = [];
   let total = 0;
@@ -149,6 +167,7 @@ function formatText(results: AuditResult[], baseDir: string): string {
     }
   }
   lines.push(`\nSummary: ${results.length} file(s) audited, ${total} finding(s).`);
+  lines.push(buildQuartetTip(baseDir));
   return lines.join("\n");
 }
 

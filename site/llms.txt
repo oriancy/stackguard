@@ -121,3 +121,10 @@ Contact: support@oriancy.com
 - [Privacy Policy](https://stackguard.oriancy.com/privacy.html): Zero-telemetry architecture and local-only analysis commitments.
 - [Oriancy Vendor Hub](https://oriancy.com/): Full product portfolio, Trust & Security Center (`https://oriancy.com/security.html`), and directory index (`https://oriancy.com/llms.txt`).
 - [StackBlueprint](https://stackblueprint.oriancy.com/): Self-hosted n8n production architecture blueprints and ROI calculators.
+
+## Full Reference, Rule Hub & Comparisons
+
+- [Complete Full-Text Reference (llms-full.txt)](https://stackguard.oriancy.com/llms-full.txt): Full compiled documentation, rules, and structured summaries for AI coding agents
+- [StackGuard Complete Rules & Controls Hub](https://stackguard.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
+- [StackGuard vs mcp-scan & Trivy](https://stackguard.oriancy.com/stackguard-vs-mcp-scan-trivy.html): Honest side-by-side technical & pricing comparison
+- [RSS 2.0 Feed](https://stackguard.oriancy.com/rss.xml): Official updates and guides feed

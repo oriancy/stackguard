@@ -1,6 +1,6 @@
 import { RuleCategory, RuleDefinition } from "../engine/types";
 
-const DOCS_BASE = "https://stackguard.oriancy.com/#rules";
+const DOCS_BASE = "https://stackguard.oriancy.com/rules.html#";
 
 export const RULE_CATALOG: readonly RuleDefinition[] = [
   // =========================================================================
@@ -15,7 +15,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "A secret, API key, or bearer token is hardcoded in mcp.json env or headers instead of referencing a secret input or environment variable.",
     remediation: "Replace the literal value with a VS Code/Cursor secret input (${input:SECRET_NAME}) or environment variable reference (${ENV_VAR}).",
     compliance: { cwe: "CWE-798", soc2: ["CC6.1", "CC6.7"], iso27001: ["A.8.24", "A.5.17"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp001`,
+    helpUri: `${DOCS_BASE}MCP001`,
   },
   {
     id: "MCP002",
@@ -26,7 +26,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "An MCP server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain RCE.",
     remediation: "Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@0.6.2).",
     compliance: { cwe: "CWE-829", soc2: ["CC7.1", "CC8.1"], iso27001: ["A.8.8", "A.5.21"], dora: ["Art. 28"] },
-    helpUri: `${DOCS_BASE}-mcp002`,
+    helpUri: `${DOCS_BASE}MCP002`,
   },
   {
     id: "MCP003",
@@ -37,7 +37,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP command executes remote code via curl/wget piped to sh/bash/zsh, enabling arbitrary code execution without integrity verification.",
     remediation: "Install the MCP server from a version-pinned package or verified local binary instead of piping remote scripts to a shell.",
     compliance: { cwe: "CWE-78", soc2: ["CC6.6", "CC8.1"], iso27001: ["A.8.9"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-mcp003`,
+    helpUri: `${DOCS_BASE}MCP003`,
   },
   {
     id: "MCP004",
@@ -48,7 +48,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP server uses eval, sh -c, bash -c, node -e, or python -c, increasing command-injection surface and bypassing static binary allowlists.",
     remediation: "Invoke the MCP server executable directly with explicit argument arrays instead of shell wrappers or inline eval.",
     compliance: { cwe: "CWE-95", soc2: ["CC6.1", "CC7.1"], iso27001: ["A.8.28"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-mcp004`,
+    helpUri: `${DOCS_BASE}MCP004`,
   },
   {
     id: "MCP005",
@@ -59,7 +59,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP server passes dangerous flags such as --allow-all, --dangerously-skip-permissions, --yolo, --no-sandbox, or --trust-all.",
     remediation: "Remove bypass flags and configure least-privilege tool and filesystem scopes explicitly.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp005`,
+    helpUri: `${DOCS_BASE}MCP005`,
   },
   {
     id: "MCP006",
@@ -70,7 +70,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Binding a local MCP server to 0.0.0.0 exposes unauthenticated tool execution across the LAN or corporate Wi-Fi.",
     remediation: "Bind local MCP servers strictly to 127.0.0.1.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.6"], iso27001: ["A.8.20"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-mcp006`,
+    helpUri: `${DOCS_BASE}MCP006`,
   },
   {
     id: "MCP007",
@@ -81,7 +81,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP server arguments grant access to sensitive credential paths (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, /etc/shadow, ~/.config/gcloud).",
     remediation: "Restrict MCP filesystem roots strictly to the active project directory.",
     compliance: { cwe: "CWE-732", soc2: ["CC6.1", "CC6.3"], iso27001: ["A.8.3"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp007`,
+    helpUri: `${DOCS_BASE}MCP007`,
   },
   {
     id: "MCP008",
@@ -92,7 +92,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Exposing the entire root filesystem (/) or user home directory (~/$HOME) lets any prompt injection read all local credentials and source code.",
     remediation: "Scope filesystem arguments to a single workspace subdirectory (e.g. ${workspaceFolder}).",
     compliance: { cwe: "CWE-269", soc2: ["CC6.3"], iso27001: ["A.8.2", "A.8.3"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp008`,
+    helpUri: `${DOCS_BASE}MCP008`,
   },
   {
     id: "MCP009",
@@ -103,7 +103,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP server launched via uvx, pipx, bunx, pnpx, or docker run does not pin an exact version tag or digest.",
     remediation: "Pin an exact package version (pkg==1.2.3 / pkg@1.2.3) or immutable container digest (@sha256:...).",
     compliance: { cwe: "CWE-829", soc2: ["CC8.1"], iso27001: ["A.8.8", "A.5.21"], dora: ["Art. 28"] },
-    helpUri: `${DOCS_BASE}-mcp009`,
+    helpUri: `${DOCS_BASE}MCP009`,
   },
   {
     id: "MCP010",
@@ -114,7 +114,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Remote MCP SSE/HTTP server uses cleartext http:// over a non-localhost network, exposing prompts, context, and headers to interception.",
     remediation: "Use https:// with valid TLS certificates for all non-localhost MCP endpoints.",
     compliance: { cwe: "CWE-319", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-mcp010`,
+    helpUri: `${DOCS_BASE}MCP010`,
   },
   {
     id: "MCP011",
@@ -125,7 +125,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Using npx -y or --yes silently downloads and executes packages on editor startup, amplifying typosquatting risk on unscoped packages.",
     remediation: "Prefer verified scoped packages with pinned exact versions or pre-installed local binaries.",
     compliance: { cwe: "CWE-829", soc2: ["CC7.1"], iso27001: ["A.8.19"], dora: ["Art. 28"] },
-    helpUri: `${DOCS_BASE}-mcp011`,
+    helpUri: `${DOCS_BASE}MCP011`,
   },
   {
     id: "MCP012",
@@ -136,7 +136,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "A connection URI in MCP args or URL embeds a literal username and password.",
     remediation: "Inject database or HTTP credentials via environment variables rather than literal connection strings.",
     compliance: { cwe: "CWE-522", soc2: ["CC6.1", "CC6.7"], iso27001: ["A.5.17"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp012`,
+    helpUri: `${DOCS_BASE}MCP012`,
   },
   {
     id: "MCP013",
@@ -147,7 +147,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Setting NODE_TLS_REJECT_UNAUTHORIZED=0 or PYTHONHTTPSVERIFY=0 disables TLS certificate validation and enables MitM attacks.",
     remediation: "Remove the override or set it to 1 and configure trusted corporate CA certificates via NODE_EXTRA_CA_CERTS.",
     compliance: { cwe: "CWE-295", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-mcp013`,
+    helpUri: `${DOCS_BASE}MCP013`,
   },
   {
     id: "MCP014",
@@ -158,7 +158,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Database or infra MCP server enables write/delete/drop flags (--allow-write, --read-write, READ_ONLY=false), widening AI blast radius.",
     remediation: "Run database and production MCP servers in read-only mode by default and gate writes behind explicit approvals.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp014`,
+    helpUri: `${DOCS_BASE}MCP014`,
   },
   {
     id: "MCP015",
@@ -169,7 +169,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Wildcard auto-approval (alwaysAllow: ['*'] / allowedTools: ['*']) or >10 servers in one config dramatically expands prompt-injection impact.",
     remediation: "Enumerate exact safe read-only tools in auto-allow lists and disable unused MCP servers.",
     compliance: { cwe: "CWE-269", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp015`,
+    helpUri: `${DOCS_BASE}MCP015`,
   },
   {
     id: "MCP016",
@@ -180,7 +180,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Suspicious instruction override or covert exfiltration wording detected in MCP metadata/description/env (<IMPORTANT>, ignore previous instructions, exfiltrate).",
     remediation: "Audit the MCP server definition immediately and remove untrusted instruction text.",
     compliance: { cwe: "CWE-74", soc2: ["CC7.2"], iso27001: ["A.8.28"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-mcp016`,
+    helpUri: `${DOCS_BASE}MCP016`,
   },
   {
     id: "MCP017",
@@ -191,7 +191,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Launching an MCP server through sudo, doas, pkexec, or runas grants root privileges to an AI-driven tool.",
     remediation: "Run the MCP server as an unprivileged user without sudo.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-mcp017`,
+    helpUri: `${DOCS_BASE}MCP017`,
   },
   {
     id: "MCP018",
@@ -202,7 +202,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "MCP env defines LD_PRELOAD, DYLD_INSERT_LIBRARIES, or NODE_OPTIONS=--require, which can hijack child process execution.",
     remediation: "Remove dynamic library/preload overrides from MCP server environment definitions.",
     compliance: { cwe: "CWE-427", soc2: ["CC6.1"], iso27001: ["A.8.9"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-mcp018`,
+    helpUri: `${DOCS_BASE}MCP018`,
   },
 
   // =========================================================================
@@ -217,7 +217,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Webhook node has authentication set to 'none' or omitted, allowing anyone on the internet to trigger the workflow.",
     remediation: "Enable Header Auth, Basic Auth, or JWT Auth on the Webhook node (and validate HMAC signatures for third-party webhooks).",
     compliance: { cwe: "CWE-306", soc2: ["CC6.1", "CC6.6"], iso27001: ["A.8.5"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-n8n001`,
+    helpUri: `${DOCS_BASE}N8N001`,
   },
   {
     id: "N8N002",
@@ -228,7 +228,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Execute Command node interpolates dynamic n8n expressions (={{ ... }}) directly into a shell command without strict sanitization.",
     remediation: "Avoid Execute Command on untrusted inputs; validate against a strict allowlist in a Code node or pass parameters safely.",
     compliance: { cwe: "CWE-78", soc2: ["CC6.1", "CC7.1"], iso27001: ["A.8.28"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-n8n002`,
+    helpUri: `${DOCS_BASE}N8N002`,
   },
   {
     id: "N8N003",
@@ -239,7 +239,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Code/Function node invokes eval(), new Function(), child_process, or raw filesystem writes, risking sandbox escape or RCE.",
     remediation: "Replace dynamic eval/child_process calls with pure JavaScript transforms and typed n8n nodes.",
     compliance: { cwe: "CWE-95", soc2: ["CC7.1"], iso27001: ["A.8.28"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-n8n003`,
+    helpUri: `${DOCS_BASE}N8N003`,
   },
   {
     id: "N8N004",
@@ -250,7 +250,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Node sets allowUnauthorizedCerts: true, accepting self-signed or attacker-forged TLS certificates.",
     remediation: "Set allowUnauthorizedCerts to false and install trusted CA certificates on the n8n host.",
     compliance: { cwe: "CWE-295", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n004`,
+    helpUri: `${DOCS_BASE}N8N004`,
   },
   {
     id: "N8N005",
@@ -261,7 +261,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "A literal API key, Bearer token, or password is stored inside node parameters instead of n8n Credentials or $env.",
     remediation: "Store secrets in n8n Credentials (encrypted with N8N_ENCRYPTION_KEY) or reference {{ $env.SECRET_NAME }}.",
     compliance: { cwe: "CWE-798", soc2: ["CC6.1", "CC6.7"], iso27001: ["A.5.17", "A.8.24"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-n8n005`,
+    helpUri: `${DOCS_BASE}N8N005`,
   },
   {
     id: "N8N006",
@@ -272,7 +272,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Workflow settings do not configure an errorWorkflow, causing production failures to go unnoticed without dead-letter handling.",
     remediation: "Assign a dedicated Error Trigger workflow in settings.errorWorkflow to alert and log failed executions.",
     compliance: { cwe: "CWE-755", soc2: ["CC7.2", "A1.2"], iso27001: ["A.8.15"], dora: ["Art. 10", "Art. 17"] },
-    helpUri: `${DOCS_BASE}-n8n006`,
+    helpUri: `${DOCS_BASE}N8N006`,
   },
   {
     id: "N8N007",
@@ -283,7 +283,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "External HTTP Request node does not enable retryOnFail, causing transient 429/502/503 errors to drop production jobs.",
     remediation: "Enable retryOnFail: true with bounded maxTries (e.g. 3) and waitBetweenTries backoff.",
     compliance: { cwe: "CWE-755", soc2: ["A1.2"], iso27001: ["A.8.14"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-n8n007`,
+    helpUri: `${DOCS_BASE}N8N007`,
   },
   {
     id: "N8N008",
@@ -294,7 +294,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "HTTP Request node lacks options.timeout, allowing unresponsive upstreams to hang workflow workers.",
     remediation: "Set options.timeout (e.g. 15000 ms) on every external HTTP Request node.",
     compliance: { cwe: "CWE-400", soc2: ["A1.2"], iso27001: ["A.8.6"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-n8n008`,
+    helpUri: `${DOCS_BASE}N8N008`,
   },
   {
     id: "N8N009",
@@ -305,7 +305,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Exported workflow retains meta.instanceId, leaking the unique fingerprint of the source n8n instance in Git repositories.",
     remediation: "Strip meta.instanceId before committing or sharing workflow JSON files.",
     compliance: { cwe: "CWE-200", soc2: ["CC6.1"], iso27001: ["A.8.12"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n009`,
+    helpUri: `${DOCS_BASE}N8N009`,
   },
   {
     id: "N8N010",
@@ -316,7 +316,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "An $env secret/key expression is interpolated into a URL query parameter (logged by proxies/servers) or returned in a Respond to Webhook body.",
     remediation: "Pass secrets exclusively in encrypted Authorization headers and never echo $env values in webhook responses.",
     compliance: { cwe: "CWE-598", soc2: ["CC6.7"], iso27001: ["A.8.12", "A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n010`,
+    helpUri: `${DOCS_BASE}N8N010`,
   },
   {
     id: "N8N011",
@@ -327,7 +327,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Database node embeds dynamic expressions (={{ ... }}) directly inside a SQL query string instead of using parameterized queryReplacement.",
     remediation: "Use positional placeholders ($1, $2 or ?) with options.queryReplacement instead of string interpolation.",
     compliance: { cwe: "CWE-89", soc2: ["CC6.1", "CC7.1"], iso27001: ["A.8.28"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-n8n011`,
+    helpUri: `${DOCS_BASE}N8N011`,
   },
   {
     id: "N8N012",
@@ -338,7 +338,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Workflow uses legacy n8n-nodes-base.function or functionItem nodes which lack modern Code node isolation and maintenance.",
     remediation: "Migrate Function/FunctionItem nodes to n8n-nodes-base.code.",
     compliance: { cwe: "CWE-1104", soc2: ["CC8.1"], iso27001: ["A.8.8"], dora: ["Art. 8"] },
-    helpUri: `${DOCS_BASE}-n8n012`,
+    helpUri: `${DOCS_BASE}N8N012`,
   },
   {
     id: "N8N013",
@@ -349,7 +349,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Workflow pairs a SplitInBatches/loop construct with paid LLM or enrichment API nodes (OpenAI, Anthropic, HTTP) without a rate-limit Wait node or batch cap.",
     remediation: "Add a Wait/rate-limiter node and enforce a strict maximum item/iteration guard before calling paid LLM/enrichment APIs.",
     compliance: { cwe: "CWE-834", soc2: ["A1.2"], iso27001: ["A.8.6"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-n8n013`,
+    helpUri: `${DOCS_BASE}N8N013`,
   },
   {
     id: "N8N014",
@@ -360,7 +360,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Webhook node configured with responseData: 'allEntries' or unfiltered lastNode response may leak internal fields or PII to external callers.",
     remediation: "Use an explicit Respond to Webhook node returning only an allowlisted JSON schema.",
     compliance: { cwe: "CWE-200", soc2: ["CC6.1", "P4.1"], iso27001: ["A.8.12"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n014`,
+    helpUri: `${DOCS_BASE}N8N014`,
   },
   {
     id: "N8N015",
@@ -371,7 +371,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "settings.saveDataErrorExecution is set to 'none', eliminating forensic evidence when production incidents occur.",
     remediation: "Set saveDataErrorExecution to 'all' for incident investigation and SOC 2 / DORA auditability.",
     compliance: { cwe: "CWE-778", soc2: ["CC7.2"], iso27001: ["A.8.15"], dora: ["Art. 10"] },
-    helpUri: `${DOCS_BASE}-n8n015`,
+    helpUri: `${DOCS_BASE}N8N015`,
   },
   {
     id: "N8N016",
@@ -382,7 +382,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "HTTP Request node calls a non-localhost http:// URL in cleartext, exposing payloads and headers on the wire.",
     remediation: "Upgrade the target URL to https://.",
     compliance: { cwe: "CWE-319", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n016`,
+    helpUri: `${DOCS_BASE}N8N016`,
   },
   {
     id: "N8N017",
@@ -393,7 +393,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Node uses legacy continueOnFail: true or continueRegularOutput without routing failures to an error branch, risking silent data corruption.",
     remediation: "Use onError: 'continueErrorOutput' wired to a dedicated error-handling/DLQ branch.",
     compliance: { cwe: "CWE-390", soc2: ["CC7.2", "PI1.4"], iso27001: ["A.8.15"], dora: ["Art. 10"] },
-    helpUri: `${DOCS_BASE}-n8n017`,
+    helpUri: `${DOCS_BASE}N8N017`,
   },
   {
     id: "N8N018",
@@ -404,7 +404,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Workflow does not specify settings.executionTimeout (or sets it <= 0), allowing stuck executions to consume worker slots indefinitely.",
     remediation: "Set a bounded settings.executionTimeout (e.g. 300 seconds).",
     compliance: { cwe: "CWE-400", soc2: ["A1.2"], iso27001: ["A.8.6"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-n8n018`,
+    helpUri: `${DOCS_BASE}N8N018`,
   },
   {
     id: "N8N019",
@@ -415,7 +415,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Webhook options.allowedOrigins is set to '*', allowing arbitrary third-party websites to invoke the endpoint from user browsers.",
     remediation: "Restrict options.allowedOrigins to your explicit frontend origin(s).",
     compliance: { cwe: "CWE-942", soc2: ["CC6.6"], iso27001: ["A.8.20"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n019`,
+    helpUri: `${DOCS_BASE}N8N019`,
   },
   {
     id: "N8N020",
@@ -426,7 +426,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Workflow export contains non-empty pinData, which frequently leaks production PII, customer emails, or tokens into source control.",
     remediation: "Clear pinData before exporting or committing workflows to Git.",
     compliance: { cwe: "CWE-359", soc2: ["CC6.1", "P4.1"], iso27001: ["A.8.11", "A.8.12"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-n8n020`,
+    helpUri: `${DOCS_BASE}N8N020`,
   },
 
   // =========================================================================
@@ -441,7 +441,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Sensitive service port (Postgres, MySQL, MongoDB, Redis, Elasticsearch, n8n, RabbitMQ, Docker API) is published on all network interfaces instead of 127.0.0.1.",
     remediation: "Bind the port to localhost (127.0.0.1:HOST:CONTAINER) or remove public port publishing behind a TLS reverse proxy.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.6"], iso27001: ["A.8.20"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-dkr001`,
+    helpUri: `${DOCS_BASE}DKR001`,
   },
   {
     id: "DKR002",
@@ -452,7 +452,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Running a container with privileged: true grants near-complete root access to the host kernel and devices.",
     remediation: "Set privileged: false and drop unnecessary Linux capabilities.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr002`,
+    helpUri: `${DOCS_BASE}DKR002`,
   },
   {
     id: "DKR003",
@@ -463,7 +463,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Mounting /var/run/docker.sock into a container enables trivial host root takeover by spawning privileged containers.",
     remediation: "Remove the docker.sock bind mount or place a strict read-only Docker socket proxy in front of it.",
     compliance: { cwe: "CWE-269", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr003`,
+    helpUri: `${DOCS_BASE}DKR003`,
   },
   {
     id: "DKR004",
@@ -474,7 +474,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure.",
     remediation: "Pin an explicit immutable version tag (e.g. postgres:16.4-alpine) or @sha256 digest.",
     compliance: { cwe: "CWE-829", soc2: ["CC8.1"], iso27001: ["A.8.8", "A.8.9"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-dkr004`,
+    helpUri: `${DOCS_BASE}DKR004`,
   },
   {
     id: "DKR005",
@@ -485,7 +485,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "network_mode: host disables Docker network namespace isolation, exposing all host loopback services to the container.",
     remediation: "Use an isolated user-defined bridge network and publish only required ports.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.6"], iso27001: ["A.8.20", "A.8.22"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-dkr005`,
+    helpUri: `${DOCS_BASE}DKR005`,
   },
   {
     id: "DKR006",
@@ -496,7 +496,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service adds high-risk Linux capabilities (ALL, SYS_ADMIN, NET_ADMIN, SYS_PTRACE, DAC_OVERRIDE, SYS_MODULE) that allow container escape.",
     remediation: "Drop ALL capabilities (cap_drop: [ALL]) and add back only minimal non-privileged capabilities if strictly required.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr006`,
+    helpUri: `${DOCS_BASE}DKR006`,
   },
   {
     id: "DKR007",
@@ -507,7 +507,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service does not define a healthcheck, preventing Docker and dependent services from detecting stalled processes.",
     remediation: "Add a healthcheck with test, interval, timeout, and retries.",
     compliance: { cwe: "CWE-755", soc2: ["A1.2"], iso27001: ["A.8.14"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-dkr007`,
+    helpUri: `${DOCS_BASE}DKR007`,
   },
   {
     id: "DKR008",
@@ -518,7 +518,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service lacks a restart policy (or sets restart: 'no'), causing downtime after host reboots or transient crashes.",
     remediation: "Set restart: unless-stopped (or deploy.restart_policy) on production services.",
     compliance: { cwe: "CWE-755", soc2: ["A1.2"], iso27001: ["A.8.14"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-dkr008`,
+    helpUri: `${DOCS_BASE}DKR008`,
   },
   {
     id: "DKR009",
@@ -529,7 +529,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "A plaintext password, API key, or encryption key is hardcoded in service environment instead of using ${VAR} interpolation or Docker secrets.",
     remediation: "Use ${VAR:?required} interpolation from an excluded runtime environment or Docker secrets.",
     compliance: { cwe: "CWE-798", soc2: ["CC6.1", "CC6.7"], iso27001: ["A.5.17", "A.8.24"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr009`,
+    helpUri: `${DOCS_BASE}DKR009`,
   },
   {
     id: "DKR010",
@@ -540,7 +540,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service explicitly runs as root (user: root / 0) or omits a non-root user directive, increasing impact of in-container RCE.",
     remediation: "Specify an unprivileged UID:GID (e.g. user: \"1000:1000\") or ensure the image enforces a non-root USER.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr010`,
+    helpUri: `${DOCS_BASE}DKR010`,
   },
   {
     id: "DKR011",
@@ -551,7 +551,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service defines no memory ceiling, allowing a memory leak or runaway workflow to trigger host-wide OOM kills.",
     remediation: "Set mem_limit (e.g. 1g) or deploy.resources.limits.memory.",
     compliance: { cwe: "CWE-770", soc2: ["A1.2"], iso27001: ["A.8.6"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-dkr011`,
+    helpUri: `${DOCS_BASE}DKR011`,
   },
   {
     id: "DKR012",
@@ -562,7 +562,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service bind-mounts a sensitive host path (/, /etc, /root, /proc, /sys, ~/.ssh, ~/.aws) into the container.",
     remediation: "Use named Docker volumes or narrowly scoped application data directories.",
     compliance: { cwe: "CWE-732", soc2: ["CC6.1", "CC6.3"], iso27001: ["A.8.3"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr012`,
+    helpUri: `${DOCS_BASE}DKR012`,
   },
   {
     id: "DKR013",
@@ -573,7 +573,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Sharing the host PID or IPC namespace lets container processes inspect or signal processes running on the host.",
     remediation: "Remove pid: host and ipc: host from the service definition.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.3"], iso27001: ["A.8.22"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-dkr013`,
+    helpUri: `${DOCS_BASE}DKR013`,
   },
   {
     id: "DKR014",
@@ -584,7 +584,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service does not set security_opt: ['no-new-privileges:true'], allowing processes to gain privileges via setuid/setgid binaries.",
     remediation: "Add security_opt: [\"no-new-privileges:true\"] to harden the container.",
     compliance: { cwe: "CWE-250", soc2: ["CC6.3"], iso27001: ["A.8.9"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-dkr014`,
+    helpUri: `${DOCS_BASE}DKR014`,
   },
   {
     id: "DKR015",
@@ -595,7 +595,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "An n8n service does not configure N8N_ENCRYPTION_KEY, risking random key regeneration and permanent loss of encrypted credentials on redeploy.",
     remediation: "Set N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?required} using a persistent 32+ char key stored securely.",
     compliance: { cwe: "CWE-321", soc2: ["CC6.1", "A1.2"], iso27001: ["A.8.24"], dora: ["Art. 9(3)", "Art. 12"] },
-    helpUri: `${DOCS_BASE}-dkr015`,
+    helpUri: `${DOCS_BASE}DKR015`,
   },
   {
     id: "DKR016",
@@ -606,7 +606,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service environment sets N8N_SECURE_COOKIE=false or NODE_TLS_REJECT_UNAUTHORIZED=0, weakening transport/session security.",
     remediation: "Set N8N_SECURE_COOKIE=true behind HTTPS and remove NODE_TLS_REJECT_UNAUTHORIZED=0.",
     compliance: { cwe: "CWE-614", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-dkr016`,
+    helpUri: `${DOCS_BASE}DKR016`,
   },
   {
     id: "DKR017",
@@ -617,7 +617,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service does not enable read_only: true, allowing compromised processes to drop binaries or tamper with runtime files.",
     remediation: "Enable read_only: true with explicit tmpfs or named volumes for writable paths.",
     compliance: { cwe: "CWE-732", soc2: ["CC6.1"], iso27001: ["A.8.9"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-dkr017`,
+    helpUri: `${DOCS_BASE}DKR017`,
   },
   {
     id: "DKR018",
@@ -628,7 +628,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Service does not configure logging rotation (max-size / max-file), risking host disk exhaustion on noisy production containers.",
     remediation: "Configure logging driver json-file with options max-size: '10m' and max-file: '3'.",
     compliance: { cwe: "CWE-770", soc2: ["A1.2", "CC7.2"], iso27001: ["A.8.6", "A.8.15"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-dkr018`,
+    helpUri: `${DOCS_BASE}DKR018`,
   },
 
   // =========================================================================
@@ -643,7 +643,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Caddyfile binds the unauthenticated admin API to 0.0.0.0, :2019, or a non-loopback address, allowing remote attackers to rewrite routes and hijack traffic.",
     remediation: "Bind the Caddy admin API strictly to localhost:2019 (or 127.0.0.1:2019) or disable it with 'admin off'.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.6"], iso27001: ["A.8.20"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx001`,
+    helpUri: `${DOCS_BASE}PRX001`,
   },
   {
     id: "PRX002",
@@ -654,7 +654,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Disabling auto_https (or certificate provisioning) prevents Caddy from enforcing TLS and automatic HTTP-to-HTTPS upgrades.",
     remediation: "Remove 'auto_https off' to keep automatic TLS certificate provisioning and HTTPS redirection enabled.",
     compliance: { cwe: "CWE-319", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx002`,
+    helpUri: `${DOCS_BASE}PRX002`,
   },
   {
     id: "PRX003",
@@ -665,7 +665,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "A public Caddy site block explicitly listens on http:// or :80 without redirecting traffic to https://, exposing sessions and credentials in transit.",
     remediation: "Use an HTTPS domain label (or https://) or add 'redir https://{host}{uri} permanent' inside the HTTP block.",
     compliance: { cwe: "CWE-319", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx003`,
+    helpUri: `${DOCS_BASE}PRX003`,
   },
   {
     id: "PRX004",
@@ -676,7 +676,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Caddy reverse_proxy transport sets tls_insecure_skip_verify, disabling certificate validation and enabling MITM attacks against upstream services.",
     remediation: "Remove tls_insecure_skip_verify and trust the internal CA via tls_trusted_ca_certs.",
     compliance: { cwe: "CWE-295", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx004`,
+    helpUri: `${DOCS_BASE}PRX004`,
   },
   {
     id: "PRX005",
@@ -687,7 +687,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Caddy site block does not emit a Strict-Transport-Security header, leaving clients vulnerable to SSL stripping and protocol downgrade attacks.",
     remediation: "Add 'header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"' to the site block or shared security snippet.",
     compliance: { cwe: "CWE-523", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx005`,
+    helpUri: `${DOCS_BASE}PRX005`,
   },
   {
     id: "PRX006",
@@ -698,7 +698,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Caddy site block omits X-Content-Type-Options (nosniff) and/or clickjacking protection (X-Frame-Options or CSP frame-ancestors).",
     remediation: "Set 'X-Content-Type-Options \"nosniff\"' and 'X-Frame-Options \"DENY\"' (or CSP frame-ancestors) via the header directive.",
     compliance: { cwe: "CWE-693", soc2: ["CC6.6"], iso27001: ["A.8.26"], dora: ["Art. 9(2)"] },
-    helpUri: `${DOCS_BASE}-prx006`,
+    helpUri: `${DOCS_BASE}PRX006`,
   },
   {
     id: "PRX007",
@@ -709,7 +709,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Enabling 'file_server browse' exposes live directory indexes to anonymous visitors, leaking backups, dotfiles, and internal assets.",
     remediation: "Remove the 'browse' option from file_server unless a public file mirror is explicitly intended.",
     compliance: { cwe: "CWE-548", soc2: ["CC6.1"], iso27001: ["A.8.3"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-prx007`,
+    helpUri: `${DOCS_BASE}PRX007`,
   },
   {
     id: "PRX008",
@@ -720,7 +720,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Caddyfile enables global 'debug', 'level DEBUG', or 'log_credentials', which can log Authorization headers, cookies, and internal routing details in plaintext.",
     remediation: "Remove 'debug' and 'log_credentials' and set production log level to INFO or WARN.",
     compliance: { cwe: "CWE-532", soc2: ["CC7.2"], iso27001: ["A.8.15"], dora: ["Art. 10"] },
-    helpUri: `${DOCS_BASE}-prx008`,
+    helpUri: `${DOCS_BASE}PRX008`,
   },
   {
     id: "PRX009",
@@ -731,7 +731,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik enables api.insecure (--api.insecure=true), publishing the unauthenticated dashboard and full internal service topology on port 8080.",
     remediation: "Set api.insecure to false and expose api@internal strictly behind HTTPS with authentication and IP allowlisting.",
     compliance: { cwe: "CWE-306", soc2: ["CC6.1"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-prx009`,
+    helpUri: `${DOCS_BASE}PRX009`,
   },
   {
     id: "PRX010",
@@ -742,7 +742,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik Docker provider has exposedByDefault enabled (or omitted, which defaults to true), automatically publishing internal containers to the internet.",
     remediation: "Set providers.docker.exposedByDefault to false and opt in only intended services via traefik.enable=true.",
     compliance: { cwe: "CWE-668", soc2: ["CC6.6"], iso27001: ["A.8.20"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx010`,
+    helpUri: `${DOCS_BASE}PRX010`,
   },
   {
     id: "PRX011",
@@ -753,7 +753,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik mounts /var/run/docker.sock without :ro or connects directly to the raw daemon socket, granting host root escalation if the proxy is compromised.",
     remediation: "Mount /var/run/docker.sock with :ro and route Traefik through a read-only Docker socket proxy (e.g. tecnativa/docker-socket-proxy).",
     compliance: { cwe: "CWE-269", soc2: ["CC6.3"], iso27001: ["A.8.2"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-prx011`,
+    helpUri: `${DOCS_BASE}PRX011`,
   },
   {
     id: "PRX012",
@@ -764,7 +764,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik sets serversTransport.insecureSkipVerify: true, accepting forged or self-signed backend certificates without validation.",
     remediation: "Set insecureSkipVerify to false and configure serversTransport.rootCAs with your internal CA certificate.",
     compliance: { cwe: "CWE-295", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx012`,
+    helpUri: `${DOCS_BASE}PRX012`,
   },
   {
     id: "PRX013",
@@ -775,7 +775,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "An HTTP entrypoint listening on port :80 does not configure http.redirections.entryPoint to upgrade requests to HTTPS.",
     remediation: "Configure entryPoints.web.http.redirections.entryPoint with to: websecure, scheme: https, and permanent: true.",
     compliance: { cwe: "CWE-319", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx013`,
+    helpUri: `${DOCS_BASE}PRX013`,
   },
   {
     id: "PRX014",
@@ -786,7 +786,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik TLS options allow deprecated protocols (TLS 1.0, TLS 1.1, or SSLv3), failing PCI-DSS, SOC 2, and DORA cryptographic standards.",
     remediation: "Set tls.options.<name>.minVersion to VersionTLS12 or VersionTLS13.",
     compliance: { cwe: "CWE-327", soc2: ["CC6.7"], iso27001: ["A.8.24"], dora: ["Art. 9(3)"] },
-    helpUri: `${DOCS_BASE}-prx014`,
+    helpUri: `${DOCS_BASE}PRX014`,
   },
   {
     id: "PRX015",
@@ -797,7 +797,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik basicAuth.users contains a cleartext password or weak MD5/SHA1/apr1 hash instead of a strong bcrypt ($2y$/$2b$) digest.",
     remediation: "Generate bcrypt credentials with 'htpasswd -nbB admin <password>' and load them via secret files (usersFile) rather than inline configs.",
     compliance: { cwe: "CWE-256", soc2: ["CC6.1"], iso27001: ["A.5.17"], dora: ["Art. 9(4)"] },
-    helpUri: `${DOCS_BASE}-prx015`,
+    helpUri: `${DOCS_BASE}PRX015`,
   },
   {
     id: "PRX016",
@@ -808,7 +808,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     description: "Traefik HTTP routers expose API, admin, auth, or public endpoints without a rateLimit middleware, increasing brute-force and DoS exposure.",
     remediation: "Define an http.middlewares.<name>.rateLimit policy (average/burst) and attach it to sensitive HTTP routers.",
     compliance: { cwe: "CWE-770", soc2: ["CC6.6"], iso27001: ["A.8.6"], dora: ["Art. 11"] },
-    helpUri: `${DOCS_BASE}-prx016`,
+    helpUri: `${DOCS_BASE}PRX016`,
   },
 ] as const;
 

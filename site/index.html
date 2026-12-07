@@ -4,10 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>StackGuard — 100% Local MCP, n8n, Docker &amp; Caddy/Traefik Security Scanner</title>
-    <meta
-      name="description"
-      content="Free browser &amp; IDE security scanner for mcp.json, n8n workflows, Docker Compose, Caddyfile &amp; Traefik. 72 local static rules, 0 bytes uploaded, 1-click Quick Fixes, SARIF 2.1.0 &amp; SOC 2 / ISO 27001 / DORA reports."
-    />
+    <meta name="description" content="100% local, 0-upload security linter for mcp.json, n8n, Docker Compose, Caddy & Traefik. 72 static AST rules, IDE Quick Fixes & Pro SARIF packs from $29." />
     <link rel="canonical" href="https://stackguard.oriancy.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="StackGuard" />
@@ -32,92 +29,95 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "SoftwareApplication",
-            "name": "StackGuard",
-            "applicationCategory": "DeveloperApplication",
-            "applicationSubCategory": "Security Linter",
-            "operatingSystem": "Windows, macOS, Linux, Web",
-            "softwareVersion": "0.2.1",
-            "url": "https://stackguard.oriancy.com/",
-            "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard",
-            "description": "100% local, zero-telemetry security auditor for MCP configs (mcp.json), n8n workflows, Docker Compose, Caddyfile, and Traefik with 72 static rules, 1-click Quick Fixes, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://stackguard.oriancy.com/"
-            },
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "StackGuard Free (MIT)",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://open-vsx.org/extension/oriancy/stackguard"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Solo License (3 seats)",
-                "price": "29",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Team License (10 seats)",
-                "price": "49",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does the online StackGuard scanner send my config files to a server?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. The exact same 72-rule TypeScript AST engine is bundled into scanner-bundle.js and runs 100% inside your browser. Zero bytes of your mcp.json, n8n workflow, docker-compose.yml, Caddyfile, or traefik.yml ever leave your device."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which editors and CI pipelines does StackGuard support?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "StackGuard installs in 1 click from the Microsoft VS Code Marketplace or Open VSX (Cursor, Windsurf, VSCodium), and runs in GitHub Actions, GitLab CI, or local terminals via stackguard-cli with native SARIF 2.1.0 output."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does Pro licensing work offline?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Once activated against Polar.sh's public Customer Portal API, the license is cached locally in your IDE SecretStorage with a 14-day offline grace period. Your source code is never transmitted."
-                }
-              }
-            ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Security Linter",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.2.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard",
+      "description": "100% local, zero-telemetry security auditor for MCP configs (mcp.json), n8n workflows, Docker Compose, Caddyfile, and Traefik with 72 static rules, 1-click Quick Fixes, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "StackGuard Free (MIT)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://open-vsx.org/extension/oriancy/stackguard"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Solo License (3 seats)",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Team License (10 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the online StackGuard scanner send my config files to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The exact same 72-rule TypeScript AST engine is bundled into scanner-bundle.js and runs 100% inside your browser. Zero bytes of your mcp.json, n8n workflow, docker-compose.yml, Caddyfile, or traefik.yml ever leave your device."
           }
-        ]
-      }
-    </script>
-  </head>
+        },
+        {
+          "@type": "Question",
+          "name": "Which editors and CI pipelines does StackGuard support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard installs in 1 click from the Microsoft VS Code Marketplace or Open VSX (Cursor, Windsurf, VSCodium), and runs in GitHub Actions, GitLab CI, or local terminals via stackguard-cli with native SARIF 2.1.0 output."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Pro licensing work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Once activated against Polar.sh's public Customer Portal API, the license is cached locally in your IDE SecretStorage with a 14-day offline grace period. Your source code is never transmitted."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <link rel="alternate" type="application/rss+xml" title="StackGuard RSS Feed" href="https://stackguard.oriancy.com/rss.xml" />
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -652,6 +652,10 @@
           <a href="mailto:support@oriancy.com">support@oriancy.com</a>
         </div>
         <div class="footer-links">
+          <a href="/rules.html">72 Rules Hub</a>
+          <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan & Trivy</a>
+          <a href="/llms-full.txt">llms-full.txt</a>
+          <a href="/rss.xml">RSS</a>
           <a href="/mcp-security-scanner.html">MCP Scanner</a>
           <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
           <a href="/docker-compose-security-checker.html">Docker Linter</a>
@@ -660,6 +664,7 @@
           <a href="/support.html">Support &amp; Docs</a>
         </div>
       </div>
+          <div class="wrap"><div class="oriancy-suite-bridge" style="width:100%;margin-top:14px;padding-top:12px;border-top:1px solid var(--border,#e5e7eb);font-size:0.84rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;"><strong>Oriancy Suite:</strong> <a href="https://oriancy.com/">Oriancy Hub</a> <a href="https://freshguard.oriancy.com/" rel="noopener">FreshGuard (Confluence)</a> <a href="https://dutyproof.oriancy.com/" rel="noopener">DutyProof (Jira SoD)</a> <a href="https://incidentproof.oriancy.com/" rel="noopener">IncidentProof (JSM DORA)</a> <a href="https://stackblueprint.oriancy.com/" rel="noopener">StackBlueprint (n8n)</a> <a href="https://ledgerandlaw.oriancy.com/" rel="noopener">Ledger &amp; Law</a></div></div>
     </footer>
 
     <script>

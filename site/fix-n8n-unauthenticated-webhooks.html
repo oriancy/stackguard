@@ -32,74 +32,92 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "How to Fix Unauthenticated n8n Webhooks and Execute Command RCE (N8N001–N8N006)",
-            "description": "Engineering remediation guide for self-hosted n8n workflows covering unauthenticated webhooks (N8N001), Execute Command shell injection (N8N002), dynamic eval in Code nodes (N8N003), allowUnauthorizedCerts TLS bypass (N8N004), hardcoded Bearer tokens (N8N005), and missing errorWorkflow (N8N006).",
-            "url": "https://stackguard.oriancy.com/fix-n8n-unauthenticated-webhooks.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "dependencies": "n8n 1.x+, Docker Compose, Reverse Proxy (Caddy/Traefik)",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://stackguard.oriancy.com/icon.png"
-              }
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "How do I secure an n8n Webhook trigger without breaking third-party callers?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Set authentication to headerAuth or jwtAuth inside the n8n Webhook node (stored in n8n Credentials, never plaintext JSON), restrict options.allowedOrigins to your exact domain, and verify HMAC signatures for providers like Stripe, GitHub, or Polar.sh before running downstream nodes."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why is interpolating {{ $json.* }} inside an n8n Execute Command node a critical RCE vulnerability?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "The Execute Command node passes strings to /bin/sh. Any attacker-controlled webhook field containing shell metacharacters like ;, |, or $() executes arbitrary commands inside the n8n container. Replace Execute Command with typed HTTP Request / native nodes or strictly allowlist input with a regex before calling fixed argument scripts."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does StackGuard upload my exported n8n workflow JSON or credentials?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. StackGuard parses your *.n8n.json workflow 100% client-side inside scanner-bundle.js with 0 bytes sent over the network, verifiable in DevTools Network."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I audit all 20 n8n security rules automatically in CI/CD?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Export workflows to Git and run stackguard-cli in GitHub Actions or GitLab CI with SARIF 2.1.0 output. StackGuard Pro ($29 Solo / $49 Team one-time) unlocks all 72 rules across n8n, MCP, Docker Compose, and Caddy/Traefik."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Fix Unauthenticated n8n Webhooks and Execute Command RCE (N8N001–N8N006)",
+      "description": "Engineering remediation guide for self-hosted n8n workflows covering unauthenticated webhooks (N8N001), Execute Command shell injection (N8N002), dynamic eval in Code nodes (N8N003), allowUnauthorizedCerts TLS bypass (N8N004), hardcoded Bearer tokens (N8N005), and missing errorWorkflow (N8N006).",
+      "url": "https://stackguard.oriancy.com/fix-n8n-unauthenticated-webhooks.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "dependencies": "n8n 1.x+, Docker Compose, Reverse Proxy (Caddy/Traefik)",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
-  </head>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I secure an n8n Webhook trigger without breaking third-party callers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set authentication to headerAuth or jwtAuth inside the n8n Webhook node (stored in n8n Credentials, never plaintext JSON), restrict options.allowedOrigins to your exact domain, and verify HMAC signatures for providers like Stripe, GitHub, or Polar.sh before running downstream nodes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is interpolating {{ $json.* }} inside an n8n Execute Command node a critical RCE vulnerability?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Execute Command node passes strings to /bin/sh. Any attacker-controlled webhook field containing shell metacharacters like ;, |, or $() executes arbitrary commands inside the n8n container. Replace Execute Command with typed HTTP Request / native nodes or strictly allowlist input with a regex before calling fixed argument scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does StackGuard upload my exported n8n workflow JSON or credentials?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard parses your *.n8n.json workflow 100% client-side inside scanner-bundle.js with 0 bytes sent over the network, verifiable in DevTools Network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I audit all 20 n8n security rules automatically in CI/CD?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Export workflows to Git and run stackguard-cli in GitHub Actions or GitLab CI with SARIF 2.1.0 output. StackGuard Pro ($29 Solo / $49 Team one-time) unlocks all 72 rules across n8n, MCP, Docker Compose, and Caddy/Traefik."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How to Fix Unauthenticated n8n Webhooks & Execute Command RCE — N8N001–N8N006",
+      "item": "https://stackguard.oriancy.com/fix-n8n-unauthenticated-webhooks.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

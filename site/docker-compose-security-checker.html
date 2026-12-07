@@ -23,92 +23,114 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "StackGuard Docker Compose Security Linter",
-            "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, Windows, macOS, Linux",
-            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
-            "softwareVersion": "0.2.0",
-            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
-            "description": "Free 100% client-side browser security linter for docker-compose.yml and compose.yaml with 18 production checks and zero file upload.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "Free Browser Scanner & MIT .vsix",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Solo License (3 seats)",
-                "price": "29",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Team License (10 seats)",
-                "price": "49",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Does this Docker Compose security checker send my compose file to a backend?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. StackGuard parses your YAML AST directly inside your browser via scanner-bundle.js. Zero bytes of your docker-compose.yml, environment variables, or service topology are sent over the network."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why does StackGuard flag ports like 5432:5432 or 6379:6379?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Docker publishes host ports on 0.0.0.0 by default, bypassing common UFW firewall rules on Linux VPS hosts. Rule DKR001 catches exposed database, cache, and admin ports and offers a 1-click IDE Quick Fix to bind strictly to 127.0.0.1."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does it check self-hosted AI & n8n Docker Compose deployments?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. Beyond container hardening (privileged: true, docker.sock, cap_add, root user, mem_limit, healthcheck, restart policy, no-new-privileges, read_only, log rotation), StackGuard specifically validates n8n production requirements such as N8N_ENCRYPTION_KEY (DKR015) and N8N_SECURE_COOKIE / TLS overrides (DKR016)."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I run all 18 Docker rules locally in VS Code or CI?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Download the free stackguard-0.2.0.vsix extension for instant Problems-panel diagnostics and 1-click Quick Fixes, or upgrade once to StackGuard Pro ($29 Solo / $49 Team via Polar.sh) to unlock all 72 rules across MCP, n8n, Docker, and Caddy/Traefik with SARIF 2.1.0 and compliance reports."
-                }
-              }
-            ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "StackGuard Docker Compose Security Linter",
+      "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, Windows, macOS, Linux",
+      "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
+      "description": "Free 100% client-side browser security linter for docker-compose.yml and compose.yaml with 18 production checks and zero file upload.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Browser Scanner & MIT .vsix",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://stackguard.oriancy.com/docker-compose-security-checker.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Solo License (3 seats)",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Team License (10 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this Docker Compose security checker send my compose file to a backend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard parses your YAML AST directly inside your browser via scanner-bundle.js. Zero bytes of your docker-compose.yml, environment variables, or service topology are sent over the network."
           }
-        ]
-      }
-    </script>
-  </head>
+        },
+        {
+          "@type": "Question",
+          "name": "Why does StackGuard flag ports like 5432:5432 or 6379:6379?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Docker publishes host ports on 0.0.0.0 by default, bypassing common UFW firewall rules on Linux VPS hosts. Rule DKR001 catches exposed database, cache, and admin ports and offers a 1-click IDE Quick Fix to bind strictly to 127.0.0.1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it check self-hosted AI & n8n Docker Compose deployments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Beyond container hardening (privileged: true, docker.sock, cap_add, root user, mem_limit, healthcheck, restart policy, no-new-privileges, read_only, log rotation), StackGuard specifically validates n8n production requirements such as N8N_ENCRYPTION_KEY (DKR015) and N8N_SECURE_COOKIE / TLS overrides (DKR016)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run all 18 Docker rules locally in VS Code or CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the free stackguard-0.2.0.vsix extension for instant Problems-panel diagnostics and 1-click Quick Fixes, or upgrade once to StackGuard Pro ($29 Solo / $49 Team via Polar.sh) to unlock all 72 rules across MCP, n8n, Docker, and Caddy/Traefik with SARIF 2.1.0 and compliance reports."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Docker Compose Security Linter (docker-compose.yml) — 18 Production Checks",
+      "item": "https://stackguard.oriancy.com/docker-compose-security-checker.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

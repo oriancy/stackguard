@@ -386,6 +386,45 @@
     }
     resultsEl.appendChild(pillBar);
 
+    // 1-click Copy README Badge & PR Security Summary (PLG viral loop, 0 egress)
+    var shareBar = el("div", "plg-share-bar");
+    shareBar.setAttribute("style", "display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 16px;");
+    var copyBadgePrBtn = el("button", "btn btn-secondary btn-sm", "Copy README Badge & PR Security Summary");
+    copyBadgePrBtn.type = "button";
+    copyBadgePrBtn.id = "sg-copy-pr-badge";
+    var copyBadgeStatus = el("span", "status-msg", "");
+    copyBadgeStatus.setAttribute("aria-live", "polite");
+    copyBadgeStatus.setAttribute("style", "font-size:0.84rem;color:var(--ink-muted,#4b5563);");
+    copyBadgePrBtn.addEventListener("click", function () {
+      var badgeColor = report.counts.CRITICAL === 0 && report.counts.HIGH === 0 ? "16a34a" : "d97706";
+      var badgeMsg = report.counts.CRITICAL === 0 ? "0%20critical" : report.counts.CRITICAL + "%20critical";
+      var topFinding = report.findings && report.findings[0]
+        ? report.findings[0].ruleId + " — " + report.findings[0].title
+        : "0 issues detected across " + report.ruleCountEvaluated + " rules";
+      var md = [
+        "[![StackGuard Audited](https://img.shields.io/badge/StackGuard-" + badgeMsg + "-" + badgeColor + ")](https://stackguard.oriancy.com?utm_source=github&utm_medium=readme_badge)",
+        "",
+        "### StackGuard Local Security Summary (" + report.targetType.toUpperCase() + ") — Risk Score " + report.riskScore + "/100 (" + report.riskLabel + ")",
+        "| Severity | Count | Key Finding |",
+        "| --- | ---: | --- |",
+        "| Critical | " + report.counts.CRITICAL + " | " + (report.counts.CRITICAL > 0 ? topFinding : "None") + " |",
+        "| High | " + report.counts.HIGH + " | " + (report.counts.HIGH > 0 && report.counts.CRITICAL === 0 ? topFinding : "—") + " |",
+        "| Medium / Low | " + (report.counts.MEDIUM + report.counts.LOW) + " | " + report.ruleCountEvaluated + " static rules evaluated locally |",
+        "",
+        "*Audited 100% locally (0 bytes uploaded) with [StackGuard](https://stackguard.oriancy.com?utm_source=pr_comment) · [Full 72-Rule Catalog](https://stackguard.oriancy.com/rules.html)*"
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(function () {
+          copyBadgeStatus.textContent = "Copied README badge & PR Security Summary Markdown to clipboard.";
+        }, function () {
+          copyBadgeStatus.textContent = "Clipboard unavailable — copy from console or allow clipboard permission.";
+        });
+      }
+    });
+    shareBar.appendChild(copyBadgePrBtn);
+    shareBar.appendChild(copyBadgeStatus);
+    resultsEl.appendChild(shareBar);
+
     if (report.counts.total === 0) {
       var cleanCard = el("div", "scanner-clean");
       cleanCard.appendChild(

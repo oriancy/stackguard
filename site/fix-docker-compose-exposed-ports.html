@@ -32,74 +32,92 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "TechArticle",
-            "headline": "How to Fix Docker Compose Exposed Ports (0.0.0.0:5432) and docker.sock Mounts (DKR001–DKR006)",
-            "description": "Engineering remediation guide for docker-compose.yml security hardening covering 0.0.0.0 database port exposure (DKR001), privileged containers (DKR002), /var/run/docker.sock mounts (DKR003), unpinned :latest images (DKR004), network_mode: host (DKR005), and dangerous cap_add capabilities (DKR006).",
-            "url": "https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html",
-            "datePublished": "2026-12-06",
-            "dateModified": "2026-12-06",
-            "proficiencyLevel": "Intermediate",
-            "dependencies": "Docker Engine 24+, Docker Compose v2",
-            "author": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://stackguard.oriancy.com/icon.png"
-              }
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Why does ports: \"5432:5432\" in docker-compose.yml bypass UFW firewall rules on Linux?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Docker inserts DNAT rules into the iptables DOCKER chain ahead of UFW's ufw-user-input chain. Binding \"5432:5432\" without a loopback IP binds to 0.0.0.0 and exposes PostgreSQL to the public internet even when UFW denies port 5432. Bind to \"127.0.0.1:5432:5432\" or omit ports entirely and communicate over an internal Docker network."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Why is mounting /var/run/docker.sock (DKR003) equivalent to root access on the host?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Any process that can talk to /var/run/docker.sock can spawn a new privileged container mounting the host root filesystem (/:/host), instantly escalating to full host root. Remove the socket mount or isolate read-only metadata calls behind a dedicated docker-socket-proxy."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Does the embedded Docker Compose security linter send my YAML to a backend?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "No. StackGuard parses your docker-compose.yml locally in your browser via scanner-bundle.js with 0 bytes transmitted over the network."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How can I enforce DKR001–DKR018 across every repository automatically?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Install the free StackGuard .vsix extension for 1-click IDE Quick Fixes (such as converting 5432:5432 to 127.0.0.1:5432:5432), or unlock StackGuard Pro ($29 Solo / $49 Team one-time) for stackguard-cli, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports."
-                }
-              }
-            ]
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Fix Docker Compose Exposed Ports (0.0.0.0:5432) and docker.sock Mounts (DKR001–DKR006)",
+      "description": "Engineering remediation guide for docker-compose.yml security hardening covering 0.0.0.0 database port exposure (DKR001), privileged containers (DKR002), /var/run/docker.sock mounts (DKR003), unpinned :latest images (DKR004), network_mode: host (DKR005), and dangerous cap_add capabilities (DKR006).",
+      "url": "https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "proficiencyLevel": "Intermediate",
+      "dependencies": "Docker Engine 24+, Docker Compose v2",
+      "author": {
+        "@type": "Organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
       }
-    </script>
-  </head>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does ports: \"5432:5432\" in docker-compose.yml bypass UFW firewall rules on Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Docker inserts DNAT rules into the iptables DOCKER chain ahead of UFW's ufw-user-input chain. Binding \"5432:5432\" without a loopback IP binds to 0.0.0.0 and exposes PostgreSQL to the public internet even when UFW denies port 5432. Bind to \"127.0.0.1:5432:5432\" or omit ports entirely and communicate over an internal Docker network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is mounting /var/run/docker.sock (DKR003) equivalent to root access on the host?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any process that can talk to /var/run/docker.sock can spawn a new privileged container mounting the host root filesystem (/:/host), instantly escalating to full host root. Remove the socket mount or isolate read-only metadata calls behind a dedicated docker-socket-proxy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the embedded Docker Compose security linter send my YAML to a backend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard parses your docker-compose.yml locally in your browser via scanner-bundle.js with 0 bytes transmitted over the network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I enforce DKR001–DKR018 across every repository automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the free StackGuard .vsix extension for 1-click IDE Quick Fixes (such as converting 5432:5432 to 127.0.0.1:5432:5432), or unlock StackGuard Pro ($29 Solo / $49 Team one-time) for stackguard-cli, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How to Fix Docker Compose Exposed Ports (0.0.0.0:5432) & docker.sock Mounts — DKR001–DKR006",
+      "item": "https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">

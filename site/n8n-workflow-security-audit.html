@@ -23,92 +23,114 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="/styles.css" />
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "WebApplication",
-            "name": "StackGuard n8n Workflow Security Auditor",
-            "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
-            "applicationCategory": "SecurityApplication",
-            "operatingSystem": "Web, Windows, macOS, Linux",
-            "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
-            "softwareVersion": "0.2.0",
-            "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
-            "description": "Free 100% local browser security auditor for exported n8n workflow JSON files with 20 automated AST rules and zero data upload.",
-            "publisher": {
-              "@type": "Organization",
-              "name": "Oriancy",
-              "url": "https://oriancy.com/"
-            },
-            "offers": [
-              {
-                "@type": "Offer",
-                "name": "Free Browser Scanner & MIT .vsix",
-                "price": "0",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Solo License (3 seats)",
-                "price": "29",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
-              },
-              {
-                "@type": "Offer",
-                "name": "StackGuard Pro — Team License (10 seats)",
-                "price": "49",
-                "priceCurrency": "USD",
-                "availability": "https://schema.org/InStock",
-                "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
-              }
-            ]
-          },
-          {
-            "@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Are my n8n workflows or credentials ever sent to a server?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Never. All 20 n8n AST checks execute strictly inside your browser tab via scanner-bundle.js. Zero bytes of your workflow JSON, webhook URLs, or expressions ever leave your machine."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do I export a workflow from n8n to audit it here?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Open your workflow in n8n, open the top-right menu, and select Download (or copy all nodes). Paste the exported JSON into the scanner above, or commit it to Git and audit automatically with the StackGuard VS Code/Cursor extension or stackguard-cli."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Which n8n vulnerabilities and reliability gaps are checked?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "StackGuard checks 20 exact rules (N8N001–N8N020): unauthenticated webhooks, Execute Command OS injection, Code node eval/child_process, allowUnauthorizedCerts TLS bypass, hardcoded tokens, missing errorWorkflow/retryOnFail/timeout/executionTimeout, leaked meta.instanceId and pinData, $env secret exposure in URLs/responses, SQL injection, deprecated Function nodes, unbounded LLM loops, raw webhook responses, disabled error logging, cleartext HTTP, silent continueOnFail, and wildcard CORS."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Can I automate n8n workflow audits in GitHub Actions?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Yes. With StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh), run stackguard-cli on every pull request to emit SARIF 2.1.0 directly into GitHub Code Scanning and generate SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
-                }
-              }
-            ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "StackGuard n8n Workflow Security Auditor",
+      "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
+      "applicationCategory": "SecurityApplication",
+      "operatingSystem": "Web, Windows, macOS, Linux",
+      "browserRequirements": "Requires JavaScript. 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "0.2.0",
+      "downloadUrl": "https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix",
+      "description": "Free 100% local browser security auditor for exported n8n workflow JSON files with 20 automated AST rules and zero data upload.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free Browser Scanner & MIT .vsix",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Solo License (3 seats)",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Team License (10 seats)",
+          "price": "49",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are my n8n workflows or credentials ever sent to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. All 20 n8n AST checks execute strictly inside your browser tab via scanner-bundle.js. Zero bytes of your workflow JSON, webhook URLs, or expressions ever leave your machine."
           }
-        ]
-      }
-    </script>
-  </head>
+        },
+        {
+          "@type": "Question",
+          "name": "How do I export a workflow from n8n to audit it here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open your workflow in n8n, open the top-right menu, and select Download (or copy all nodes). Paste the exported JSON into the scanner above, or commit it to Git and audit automatically with the StackGuard VS Code/Cursor extension or stackguard-cli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which n8n vulnerabilities and reliability gaps are checked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard checks 20 exact rules (N8N001–N8N020): unauthenticated webhooks, Execute Command OS injection, Code node eval/child_process, allowUnauthorizedCerts TLS bypass, hardcoded tokens, missing errorWorkflow/retryOnFail/timeout/executionTimeout, leaked meta.instanceId and pinData, $env secret exposure in URLs/responses, SQL injection, deprecated Function nodes, unbounded LLM loops, raw webhook responses, disabled error logging, cleartext HTTP, silent continueOnFail, and wildcard CORS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I automate n8n workflow audits in GitHub Actions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. With StackGuard Pro ($29 Solo / $49 Team one-time via Polar.sh), run stackguard-cli on every pull request to emit SARIF 2.1.0 directly into GitHub Code Scanning and generate SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://stackguard.oriancy.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free n8n Workflow Security Auditor (*.n8n.json) — 20 Automated Checks, 0 Upload",
+      "item": "https://stackguard.oriancy.com/n8n-workflow-security-audit.html"
+    }
+  ]
+}
+  </script>
+</head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
