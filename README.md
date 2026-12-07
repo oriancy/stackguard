@@ -4,11 +4,11 @@
 
 [![CI](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
+[![GitHub Release](https://img.shields.io/github/v/release/sebastienborne42/stackguard?label=VS%20Code%20.vsix)](https://github.com/sebastienborne42/stackguard/releases/latest)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) · [Open VSX (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)
+> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [Open VSX v0.2.1 (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard) · [VS Code `.vsix` (Release v0.2.1)](https://github.com/sebastienborne42/stackguard/releases/latest) *(VS Code Marketplace verification in progress)*
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 

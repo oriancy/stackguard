@@ -44,24 +44,24 @@
 
       <h2 id="install">1. Installation (VS Code, Cursor, Windsurf)</h2>
       <p>
-        Install from the VS Code Marketplace (VS Code) or Open VSX (Cursor, Windsurf, VSCodium, Gitpod). Air-gapped machine? Download the local <code>.vsix</code> (156 KB, zero telemetry) and verify its checksum below.
+        Install from Open VSX (Cursor, Windsurf, VSCodium, Gitpod) or grab the signed <code>.vsix</code> from GitHub Release <code>v0.2.1</code> for VS Code (VS Code Marketplace verification in progress). Air-gapped machine? Download the local <code>.vsix</code> (232 KB, zero telemetry) and verify its checksum below.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard" target="_blank" rel="noopener">VS Code Marketplace</a>
-        <a class="btn btn-secondary" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX</a>
-        <a class="btn btn-secondary" href="/downloads/stackguard-0.2.0.vsix" download="stackguard-0.2.0.vsix">Download stackguard-0.2.0.vsix</a>
+        <a class="btn btn-primary" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX v0.2.1 (Cursor / Windsurf / VSCodium)</a>
+        <a class="btn btn-secondary" href="https://github.com/sebastienborne42/stackguard/releases/latest" target="_blank" rel="noopener">VS Code .vsix (Release v0.2.1)</a>
+        <a class="btn btn-secondary" href="/downloads/stackguard-0.2.1.vsix" download="stackguard-0.2.1.vsix">Download stackguard-0.2.1.vsix</a>
       </div>
-      <pre class="code-block"># Marketplace / Open VSX
-code --install-extension oriancy.stackguard
+      <pre class="code-block"># Open VSX (Cursor / Windsurf / VSCodium)
+cursor --install-extension oriancy.stackguard
 
-# Offline .vsix — verify checksum (optional)
-shasum -a 256 stackguard-0.2.0.vsix
-# Expected: c5c2da2dae1d34a86e5b94f40f1906623f49a89f6179b91dfde029de2ea21bfd
+# VS Code / Offline .vsix — verify checksum (optional)
+shasum -a 256 stackguard-0.2.1.vsix
+# Expected: d3d794354555d1817369f6c53229ed784d91fd22407c9758f358606fd729db3e
 
-code --install-extension stackguard-0.2.0.vsix
+code --install-extension stackguard-0.2.1.vsix
 # Or for Cursor / Windsurf:
-cursor --install-extension stackguard-0.2.0.vsix
-windsurf --install-extension stackguard-0.2.0.vsix</pre>
+cursor --install-extension stackguard-0.2.1.vsix
+windsurf --install-extension stackguard-0.2.1.vsix</pre>
 
       <h2>2. Activating a Pro License Key</h2>
       <ol>

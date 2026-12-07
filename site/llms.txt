@@ -22,9 +22,9 @@ Contact: support@oriancy.com
 
 ## IDE Extension (.vsix), CI CLI & Licensing
 
-- [StackGuard on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard): Official listing (`oriancy.stackguard`, v0.2.0) for VS Code.
-- [StackGuard on Open VSX](https://open-vsx.org/extension/oriancy/stackguard): Official listing for Cursor, Windsurf, VSCodium and Gitpod.
-- [Download StackGuard v0.2.0 (.vsix)](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix): Direct install package for VS Code, Cursor, and Windsurf (`156 KB`, MIT license). Free tier includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry; all 72 rules run free in the browser scanner.
+- [StackGuard on Open VSX (v0.2.1)](https://open-vsx.org/extension/oriancy/stackguard): Official listing (`oriancy.stackguard`, v0.2.1) for Cursor, Windsurf, VSCodium and Gitpod.
+- [StackGuard VS Code .vsix — GitHub Release v0.2.1](https://github.com/sebastienborne42/stackguard/releases/latest): Official `.vsix` release for VS Code (`code --install-extension stackguard-0.2.1.vsix`; VS Code Marketplace verification in progress).
+- [Download StackGuard v0.2.1 (.vsix)](https://stackguard.oriancy.com/downloads/stackguard-0.2.1.vsix): Direct install package for VS Code, Cursor, and Windsurf (`232 KB`, MIT license). Free tier includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry; all 72 rules run free in the browser scanner.
 - [StackGuard Pro — Solo License ($29 one-time)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe): One-time payment (no subscription) via Polar.sh for up to 3 machine activations; unlocks all 72 rules in IDE and `stackguard-cli`, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA Markdown reports.
 - [StackGuard Pro — Team License ($49 one-time)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF): One-time payment (no subscription) via Polar.sh for up to 10 machine activations across developer workstations and CI runners, with self-service seat management and Polar.sh MoR VAT/Sales Tax invoicing.
 - Offline license validation: Pro keys (`STKG-...`) validate once against Polar.sh's public Customer Portal API (`POST https://api.polar.sh/v1/customer-portal/license-keys/validate`) and cache locally in IDE `SecretStorage` with a 14-day offline grace period. Scanned files and source code are never transmitted.
