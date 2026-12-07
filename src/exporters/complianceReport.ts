@@ -28,7 +28,7 @@ export function buildComplianceMarkdownReport(
   options: ComplianceReportOptions = {},
 ): ComplianceReportOutput {
   const generatedAt = options.generatedAt ?? new Date().toISOString();
-  const toolVersion = options.toolVersion ?? "0.2.0";
+  const toolVersion = options.toolVersion ?? "0.2.1";
   const workspaceName = options.workspaceName ?? "Workspace";
 
   const findings = results.flatMap((r) => r.findings);

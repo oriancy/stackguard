@@ -1,5 +1,7 @@
 node_modules/
-dist/
+dist/*
+!dist/cli.js
+!dist/action.js
 dist-pro/
 *.vsix
 .wrangler/

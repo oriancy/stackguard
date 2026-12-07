@@ -1,0 +1,49 @@
+name: "StackGuard Security Audit (MCP, n8n, Docker & Proxy)"
+description: "100% local, zero-egress security & compliance auditor for MCP configs, n8n workflows, Docker Compose, Caddyfile & Traefik."
+author: "Oriancy"
+
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Directory or file path to audit"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the workflow on severity threshold: error, warning, or none"
+    required: false
+    default: "error"
+  format:
+    description: "Primary stdout output format: text, json, sarif, or markdown"
+    required: false
+    default: "text"
+  config:
+    description: "Optional path to a StackGuard ruleset JSON file (disabledRules, minimumSeverity)"
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional path to write SARIF 2.1.0 output in the same single pass (requires Pro license-key)"
+    required: false
+    default: ""
+  markdown-file:
+    description: "Optional path to write SOC 2 / ISO 27001 / DORA compliance Markdown dossier (requires Pro license-key)"
+    required: false
+    default: ""
+  license-key:
+    description: "Optional Polar.sh StackGuard Pro license key (STKG-...) for all 72 rules + SARIF/compliance exports"
+    required: false
+    default: ""
+
+outputs:
+  findings-count:
+    description: "Total number of security findings detected"
+  sarif-file:
+    description: "Path to generated SARIF 2.1.0 file (when sarif-file input is set)"
+  compliance-report:
+    description: "Path to generated SOC 2 / ISO 27001 / DORA Markdown dossier (when markdown-file input is set)"
+
+runs:
+  using: "node20"
+  main: "dist/action.js"

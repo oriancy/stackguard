@@ -1523,3 +1523,23 @@ table.rules-table td.col-sev {
   font-size: 0.8rem;
   margin-bottom: 2px;
 }
+
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.expense-email-btn {
+  font-size: 0.84rem;
+  padding: 8px 12px;
+}
+
+.quartet-cta-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.quartet-cta-outline:hover {
+  background: var(--surface-alt);
+}

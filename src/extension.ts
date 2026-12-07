@@ -16,7 +16,7 @@ import {
 } from "./licensing/polarLicense";
 import { getRule } from "./rules/catalog";
 
-const EXTENSION_VERSION = "0.2.0";
+const EXTENSION_VERSION = "0.2.1";
 
 function toVsCodeSeverity(sev: Severity): vscode.DiagnosticSeverity {
   if (sev === "error") return vscode.DiagnosticSeverity.Error;

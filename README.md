@@ -30,11 +30,40 @@ node dist/cli.js . --free
 node dist/cli.js --list-rules
 ```
 
-For CI pipelines (Pro license — SARIF 2.1.0 for GitHub Code Scanning or SHA-256 sealed Markdown report):
+For CI pipelines (Pro license — single-pass SARIF 2.1.0 + SOC 2 / ISO / DORA Markdown + team ruleset):
 
 ```bash
-STACKGUARD_LICENSE_KEY="STKG-..." node dist/cli.js . --format sarif --out stackguard.sarif
-STACKGUARD_LICENSE_KEY="STKG-..." node dist/cli.js . --format markdown --out compliance-report.md
+STACKGUARD_LICENSE_KEY="STKG-..." node dist/cli.js . \
+  --config rulesets/team-balanced.json \
+  --sarif-out stackguard.sarif \
+  --markdown-out compliance-report.md \
+  --fail-on error
+```
+
+### GitHub Action & `pre-commit`
+
+Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action dependencies):
+
+```yaml
+- name: StackGuard Security Audit
+  uses: sebastienborne42/stackguard@v0.2.1 # pin to full 40-char commit SHA in production
+  with:
+    path: "."
+    fail-on: "error"
+    # Optional Pro inputs for SARIF + SOC 2/ISO/DORA exports:
+    # sarif-file: "stackguard.sarif"
+    # markdown-file: "stackguard-compliance.md"
+    # license-key: ${{ secrets.STACKGUARD_LICENSE_KEY }}
+```
+
+Or enable shift-left scanning via `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/sebastienborne42/stackguard
+    rev: v0.2.1
+    hooks:
+      - id: stackguard
 ```
 
 ---

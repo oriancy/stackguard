@@ -1,0 +1,7 @@
+- id: stackguard
+  name: StackGuard Security Audit (MCP, n8n, Docker & Caddy/Traefik)
+  description: 100% local, zero-egress security audit for MCP configs, n8n workflows, Docker Compose, Caddyfile & Traefik.
+  entry: stackguard-cli --free --fail-on error
+  language: node
+  files: (?i)(mcp\.json|claude_desktop_config\.json|docker-compose.*\.(ya?ml)|compose\.(ya?ml)|Caddyfile|\.caddy$|traefik.*\.(ya?ml|toml)|\.n8n\.json$|workflow.*\.json$)
+  pass_filenames: true
