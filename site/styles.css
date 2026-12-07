@@ -103,8 +103,10 @@ nav.top-nav a:hover {
   color: var(--ink);
 }
 
+main.wrap,
 main {
-  padding: 48px 0 64px;
+  padding-top: 48px;
+  padding-bottom: 64px;
 }
 
 .kicker {
@@ -1026,8 +1028,10 @@ table.rules-table td.col-sev {
 }
 
 @media (max-width: 600px) {
+  main.wrap,
   main {
-    padding: 32px 0 48px;
+    padding-top: 32px;
+    padding-bottom: 48px;
   }
   .btn {
     width: 100%;
@@ -1305,8 +1309,10 @@ table.rules-table td.col-sev {
     display: none;
   }
 
+  main.wrap,
   main {
-    padding: 18px 0 44px;
+    padding-top: 18px;
+    padding-bottom: 44px;
   }
 
   .breadcrumb {
@@ -1358,3 +1364,11 @@ table.rules-table td.col-sev {
 
 /* Oriancy 1A endorsement mark (2026-12-07) — footer signature, matte, no shadow. */
 .oriancy-mark { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: .3em; flex: none; }
+
+/* Store line under hero CTAs (2026-12-07, Show HN) — matte, no shadow. */
+.store-line {
+  margin: -4px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+.store-line code { font-size: 0.85em; }

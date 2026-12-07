@@ -4,9 +4,11 @@
 
 [![CI](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
+[![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [Download VS Code / Cursor / Windsurf `.vsix`](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix)
+> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) · [Open VSX (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard) · [offline `.vsix`](https://stackguard.oriancy.com/downloads/stackguard-0.2.0.vsix)
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 
@@ -87,4 +89,4 @@ npm audit --omit=dev
 
 MIT License — see [LICENSE](LICENSE).
 
-Sébastien Borne — EI (d/b/a [Oriancy](https://oriancy.com/)) · SIREN 889 882 015 · Saint-Symphorien-d'Ozon, 69360, France · `support@oriancy.com`
+Published by [Oriancy](https://oriancy.com/) · [Legal notice](https://oriancy.com/legal.html) · `support@oriancy.com`
