@@ -103,6 +103,27 @@ nav.top-nav a:hover {
   color: var(--ink);
 }
 
+.header-pro-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid var(--navy);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.header-pro-cta:hover {
+  background: var(--navy-hover);
+  color: #ffffff;
+}
+
 main.wrap,
 main {
   padding-top: 48px;
@@ -1437,15 +1458,64 @@ table.rules-table td.col-sev {
   background: #1a1f26;
   color: #ece9e1;
   border: 1px solid #2b323d;
-  border-radius: 4px;
+  border-radius: 4px 4px 0 0;
   padding: 14px;
   margin: 0;
   font-family: var(--mono);
   font-size: 0.78rem;
   line-height: 1.5;
-  max-height: 300px;
+  max-height: 140px;
   overflow: auto;
   white-space: pre;
+}
+
+.pro-gate-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pro-gate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.pro-gate-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  margin-right: 8px;
+}
+
+.pro-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pro-gate-guarantee {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
 }
 
 .pro-preview-foot {

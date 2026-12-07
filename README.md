@@ -4,11 +4,11 @@
 
 [![CI](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml/badge.svg)](https://github.com/sebastienborne42/stackguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
-[![GitHub Release](https://img.shields.io/github/v/release/sebastienborne42/stackguard?label=VS%20Code%20.vsix)](https://github.com/sebastienborne42/stackguard/releases/latest)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · [Caddy & Traefik Scanner](https://stackguard.oriancy.com/caddy-traefik-hardening.html) · [Open VSX v0.2.1 (Cursor, Windsurf, VSCodium)](https://open-vsx.org/extension/oriancy/stackguard) · [VS Code `.vsix` (Release v0.2.1)](https://github.com/sebastienborne42/stackguard/releases/latest) *(VS Code Marketplace verification in progress)*
+> **[Try Free 0-Upload Browser Scanner (All 72 Rules, < 10 ms)](https://stackguard.oriancy.com/#scanner)** · **[Install on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (132+ installs · Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[Unlock Pro Pack ($29 Solo / $49 Team · Polar.sh)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 
@@ -29,6 +29,24 @@ node dist/cli.js . --free
 # List all 72 built-in rules
 node dist/cli.js --list-rules
 ```
+
+---
+
+## Free Core (MIT) vs. Pro Pack ($29 Solo / $49 Team)
+
+| Capability | Free Core (MIT) | Pro Pack — Solo (`$29`) / Team (`$49`) |
+|---|---|---|
+| Browser diagnostics ([stackguard.oriancy.com](https://stackguard.oriancy.com/)) | **All 72 rules (0 upload)** | **All 72 rules (0 upload)** |
+| VS Code / Cursor / Windsurf IDE diagnostics & Quick Fixes | 25 critical rules | **All 72 rules + full Quick Fix suite** |
+| CLI scanning (`stackguard-cli`) | `--free` (25 critical rules, offline) | **All 72 rules + multi-repo workspace** |
+| **SARIF 2.1.0 export** (GitHub Code Scanning PR gate) | 3-line browser preview | **Full CLI & CI SARIF 2.1.0 export** |
+| **SOC 2 / ISO 27001 / DORA** HTML + Markdown report (SHA-256) | 3-line browser preview | **Full auditor dossier + SHA-256 seal** |
+| License (one-time via Polar.sh · 14-day money-back guarantee · 0 subscription) | MIT (`$0`) | **3 seats (`$29`) / 10 seats (`$49`)** |
+
+- **StackGuard Pro Solo (`$29` one-time, 3 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe) · [See full details on stackguard.oriancy.com](https://stackguard.oriancy.com/#pricing)
+- **StackGuard Pro Team (`$49` one-time, 10 seats, expense-ready MoR VAT invoice):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF)
+- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/sebastienborne42/complyproof) + RunnerProof + LeastProof — all 4 local CLIs & auditor packs, one-time): [Solo `$139` (save `$47`)](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1)
+- **Risk-free purchase:** Instant Polar.sh Merchant of Record VAT/Sales Tax invoice + **14-day no-questions-asked money-back guarantee** + 14-day offline license grace cache.
 
 For CI pipelines (Pro license — single-pass SARIF 2.1.0 + SOC 2 / ISO / DORA Markdown + team ruleset):
 
@@ -77,26 +95,6 @@ repos:
 | **Docker Compose** (`docker-compose*.yml`, `compose*.yml`) | `DKR001`–`DKR018` | 18 | Postgres/Redis/Mongo/n8n ports exposed on `0.0.0.0` (bypassing UFW), `privileged: true`, `/var/run/docker.sock` mount, sensitive host mounts, `:latest` tags, `network_mode: host`, dangerous `cap_add`, plaintext secrets, missing `N8N_ENCRYPTION_KEY`, missing `healthcheck` / `mem_limit` / non-root `user` / `no-new-privileges` |
 | **Caddy & Traefik** (`Caddyfile`, `*.caddy`, `traefik*.yml`, `traefik*.toml`) | `PRX001`–`PRX016` | 16 | Exposed Caddy admin API (`0.0.0.0:2019`), `auto_https off`, cleartext `:80` without HTTPS redirect, `tls_insecure_skip_verify`, missing HSTS / security headers, `file_server browse`, `debug` / `log_credentials`, Traefik `api.insecure: true`, `exposedByDefault: true`, writable `docker.sock`, TLS `< 1.2`, weak `basicAuth`, missing `rateLimit` |
 | **Total** | **`MCP` + `N8N` + `DKR` + `PRX`** | **72** | **100% deterministic TypeScript AST analysis, `< 10 ms` per file** |
-
----
-
-## Free Core (MIT) vs. Pro Auditor Pack
-
-| Capability | Free Core (MIT) | Pro Solo (`$29`) / Team (`$49`) |
-|---|---|---|
-| Open-source AST engine & browser scanner (`stackguard.oriancy.com`) | **All 72 rules** | **All 72 rules** |
-| VS Code / Cursor / Windsurf IDE diagnostics & status bar score | 25 critical rules | **All 72 rules** |
-| 1-Click Quick Fixes | Included on free rules | **Full suite** |
-| CLI scanning (`stackguard-cli`) | `--free` (25 critical rules, offline) | **All 72 rules + multi-repo workspace** |
-| SARIF 2.1.0 export (GitHub Code Scanning) | — | **Included** |
-| SOC 2 / ISO 27001 / DORA Markdown report + SHA-256 integrity seal | — | **Included** |
-| License model (one-time via Polar.sh, no subscription, 14-day offline grace) | MIT (0 $) | **3 seats (`$29`) / 10 seats (`$49`)** |
-
-- **StackGuard Pro Solo (`$29` one-time, 3 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)
-- **StackGuard Pro Team (`$49` one-time, 10 seats):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF)
-- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/sebastienborne42/complyproof) + RunnerProof + LeastProof — all 4 local CLIs & auditor packs, one-time):
-  - **Quartet Solo (`$139`, save `$47`):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y)
-  - **Quartet Team (`$249`, save `$147`):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1)
 
 ---
 

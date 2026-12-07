@@ -85,6 +85,21 @@
     return out;
   }
 
+  var PREVIEW_LINE_LIMIT = 3;
+  var POLAR_SOLO_URL = "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe";
+  var POLAR_TEAM_URL = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+
+  function slicePreviewLines(fullText, maxLines) {
+    var allLines = String(fullText || "").split("\n");
+    var visible = allLines.slice(0, maxLines);
+    var hiddenCount = Math.max(0, allLines.length - visible.length);
+    return {
+      previewText: visible.join("\n"),
+      totalLines: allLines.length,
+      hiddenLines: hiddenCount
+    };
+  }
+
   function buildCompliancePreview(report) {
     var findings = report.findings || [];
     var errors = 0;
@@ -104,16 +119,11 @@
       }
     }
     var lines = [
-      "# StackGuard Compliance & Security Audit Report",
+      "# StackGuard Compliance & Security Audit Report — " + report.virtualFile + " (" + String(report.targetType).toUpperCase() + ")",
+      "- Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings + " | Engine: StackGuard Pro v0.2.1 (0 bytes egress)",
+      "- Controls Mapped: SOC 2 (" + (Object.keys(soc2Set).sort().join(", ") || "PASS") + ") · ISO 27001 (" + (Object.keys(isoSet).sort().join(", ") || "PASS") + ") · DORA (" + (Object.keys(doraSet).sort().join(", ") || "PASS") + ")",
       "",
-      "- Target File: " + report.virtualFile + " (" + String(report.targetType).toUpperCase() + ")",
-      "- Engine: StackGuard Pro v0.2.1 (100% local AST · 0 bytes egress)",
-      "- Overall Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings,
-      "- SOC 2 Type II Controls: " + (Object.keys(soc2Set).sort().join(", ") || "PASS (0 violations)"),
-      "- ISO/IEC 27001:2022 Controls: " + (Object.keys(isoSet).sort().join(", ") || "PASS (0 violations)"),
-      "- EU DORA Controls: " + (Object.keys(doraSet).sort().join(", ") || "PASS (0 violations)"),
-      "",
-      "## Findings & Remediation (Top Preview)",
+      "## Findings & Remediation",
       "| Rule | Severity | Line | Remediation |",
       "|---|---|---:|---|"
     ];
@@ -186,12 +196,12 @@
 
     var head = el("div", "pro-preview-head");
     var titleWrap = el("div");
-    titleWrap.appendChild(el("h3", "", "Preview Pro Output — Generated Live from Your Scan"));
+    titleWrap.appendChild(el("h3", "", "Pro Export Preview (First 3 Lines) — SARIF 2.1.0 & Compliance Pack"));
     titleWrap.appendChild(
       el(
         "p",
         "pro-preview-sub",
-        "Inspect the exact SARIF 2.1.0, SOC 2 / ISO 27001 / DORA dossier, and GitHub Actions PR gate unlocked by StackGuard Pro Pack v0.2.1."
+        "Browser diagnostics below stay 100% free and instant. Full SARIF 2.1.0 exports, SHA-256 SOC 2 / ISO 27001 / DORA Markdown dossiers, and SHA-pinned GitHub Actions PR gates are unlocked with StackGuard Pro."
       )
     );
     head.appendChild(titleWrap);
@@ -200,17 +210,18 @@
     var tabs = el("div", "pro-preview-tabs");
     tabs.setAttribute("role", "tablist");
     var tabDefs = [
-      { id: "sarif", label: "SARIF 2.1.0 (GitHub Code Scanning)" },
-      { id: "compliance", label: "SOC 2 / ISO 27001 / DORA Report" },
+      { id: "sarif", label: "SARIF 2.1.0 Export" },
+      { id: "compliance", label: "SOC 2 / ISO 27001 / DORA Markdown" },
       { id: "ci", label: "GitHub Actions PR Gate (.yml)" }
     ];
 
-    var codeText =
+    var fullCodeText =
       activePreviewTab === "sarif"
         ? buildSarifPreview(report)
         : activePreviewTab === "compliance"
           ? buildCompliancePreview(report)
           : buildCiGatePreview();
+    var sliced = slicePreviewLines(fullCodeText, PREVIEW_LINE_LIMIT);
 
     for (var t = 0; t < tabDefs.length; t++) {
       (function (def) {
@@ -228,46 +239,49 @@
     }
     proPreviewEl.appendChild(tabs);
 
-    var pre = el("pre", "pro-preview-code", codeText);
+    var pre = el("pre", "pro-preview-code", sliced.previewText);
     pre.setAttribute("data-testid", "pro-preview-code");
     proPreviewEl.appendChild(pre);
 
-    var foot = el("div", "pro-preview-foot");
-    foot.appendChild(
+    var gateBox = el("div", "pro-gate-box");
+    gateBox.setAttribute("data-testid", "pro-export-gate");
+
+    var findingCount = (report.findings || []).length;
+    var gateMeta = el("div", "pro-gate-meta");
+    var gateSummary = el("span");
+    gateSummary.appendChild(el("span", "pro-gate-badge", "Pro Export"));
+    var summaryCopy =
+      activePreviewTab === "sarif"
+        ? "Showing first " + PREVIEW_LINE_LIMIT + " of " + sliced.totalLines + " SARIF 2.1.0 lines (" + findingCount + " findings for " + report.virtualFile + "). +" + sliced.hiddenLines + " lines locked in browser preview."
+        : activePreviewTab === "compliance"
+          ? "Showing first " + PREVIEW_LINE_LIMIT + " of " + sliced.totalLines + " Compliance Markdown lines (" + findingCount + " mapped findings + SHA-256 seal). +" + sliced.hiddenLines + " lines locked in browser preview."
+          : "Showing first " + PREVIEW_LINE_LIMIT + " of " + sliced.totalLines + " GitHub Actions PR Gate lines (SHA-pinned SARIF upload). +" + sliced.hiddenLines + " lines locked in browser preview.";
+    gateSummary.appendChild(document.createTextNode(summaryCopy));
+    gateMeta.appendChild(gateSummary);
+    gateBox.appendChild(gateMeta);
+
+    var actions = el("div", "pro-gate-actions");
+    var soloLink = el("a", "btn btn-primary btn-sm", "Unlock Full SARIF & Compliance Pack — $29");
+    soloLink.href = POLAR_SOLO_URL;
+    soloLink.rel = "noopener";
+    soloLink.setAttribute("data-cta", "scanner-unlock-pro-29");
+    actions.appendChild(soloLink);
+
+    var teamLink = el("a", "btn btn-secondary btn-sm", "Pro Team (10 seats) — $49");
+    teamLink.href = POLAR_TEAM_URL;
+    teamLink.rel = "noopener";
+    teamLink.setAttribute("data-cta", "scanner-unlock-pro-49");
+    actions.appendChild(teamLink);
+    gateBox.appendChild(actions);
+
+    gateBox.appendChild(
       el(
-        "span",
-        "",
-        "Pro Pack v0.2.1: Offline .vsix + CLI + SARIF + HTML/MD Audit Generator · Instant Polar MoR Invoice · 14-day Refund"
+        "p",
+        "pro-gate-guarantee",
+        "One-time payment via Polar.sh (no subscription) · Instant MoR VAT invoice · 14-day money-back guarantee · Includes offline CLI, IDE extension & CI workflows."
       )
     );
-    var actions = el("div", "pro-preview-foot-actions");
-    var copyBtn = el("button", "btn btn-secondary btn-sm", "Copy sample");
-    copyBtn.type = "button";
-    copyBtn.addEventListener("click", function () {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-        navigator.clipboard.writeText(codeText).then(
-          function () {
-            copyBtn.textContent = "Copied";
-            window.setTimeout(function () {
-              copyBtn.textContent = "Copy sample";
-            }, 1500);
-          },
-          function () {
-            copyBtn.textContent = "Select & copy above";
-          }
-        );
-      } else {
-        copyBtn.textContent = "Select & copy above";
-      }
-    });
-    actions.appendChild(copyBtn);
-
-    var teamLink = el("a", "btn btn-primary btn-sm", "Unlock Pro Team ($49 · Expense-Ready)");
-    teamLink.href = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
-    actions.appendChild(teamLink);
-
-    foot.appendChild(actions);
-    proPreviewEl.appendChild(foot);
+    proPreviewEl.appendChild(gateBox);
   }
 
   function el(tag, className, text) {

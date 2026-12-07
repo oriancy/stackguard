@@ -170,10 +170,36 @@ test("Site SEO metadata, JSON-LD, robots.txt, sitemap.xml & Show HN title length
 test("Site includes live Pro Output Preview (SARIF/SOC2/CI), $49 Team featured card, Pro Pack v0.2.1 manifest & 14-day MoR guarantee", () => {
   const html = fs.readFileSync(path.join(ROOT, "site", "index.html"), "utf8");
   const uiJs = fs.readFileSync(path.join(ROOT, "site", "scanner-ui.js"), "utf8");
+  const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
   assert.ok(html.includes('id="scanner-pro-preview"'), "Pro preview container present");
   assert.ok(html.includes("Best for Teams · Expense-Ready"), "Team card featured badge present");
   assert.ok(html.includes("stackguard-pro-pack-v0.2.1.zip"), "Pro Pack v0.2.1 manifest present");
   assert.ok(html.includes("14-day no-questions-asked refund"), "14-day refund guarantee present");
+  assert.ok(html.includes("14-day money-back guarantee"), "14-day money-back guarantee near Hero/CTAs");
   assert.ok(html.includes("Merchant of Record"), "MoR invoicing present");
+  assert.ok(html.includes('data-cta="nav-pro-29"'), "Navbar $29 Polar CTA present");
+  assert.ok(html.includes('data-cta="hero-pro-29"'), "Hero $29 Polar CTA present");
+  assert.ok(
+    html.includes("https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard"),
+    "Live 1-click Microsoft VS Code Marketplace link present in index.html",
+  );
+  assert.ok(
+    html.includes("https://open-vsx.org/extension/oriancy/stackguard"),
+    "Open VSX link kept alongside VS Code Marketplace",
+  );
+  assert.ok(
+    !html.includes("VS Code Marketplace verification in progress"),
+    "Outdated VS Marketplace verification notice removed from index.html",
+  );
   assert.ok(uiJs.includes("buildSarifPreview") && uiJs.includes("buildCompliancePreview"), "Live SARIF & compliance preview builders present");
+  assert.ok(uiJs.includes("PREVIEW_LINE_LIMIT = 3"), "SARIF/Markdown preview gated to first 3 lines");
+  assert.ok(
+    uiJs.includes("Unlock Full SARIF & Compliance Pack — $29"),
+    "Gated export CTA points to $29 Polar pack",
+  );
+  assert.ok(uiJs.includes("14-day money-back guarantee"), "14-day guarantee displayed in scanner export gate");
+  assert.ok(!uiJs.includes("Copy sample"), "Free full-export Copy button removed from gated preview");
+  const proBlockLine = readme.split("\n").findIndex((l) => l.includes("## Free Core (MIT) vs. Pro Pack"));
+  assert.ok(proBlockLine > 0 && proBlockLine < 45, `README Free vs Pro Pack block must appear near top (found at line ${proBlockLine + 1})`);
+  assert.ok(readme.includes("https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard"), "README links VS Code Marketplace");
 });
