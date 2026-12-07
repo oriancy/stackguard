@@ -1,3 +1,12 @@
+/* Oriancy Brand System v1.0 (DR-23) — self-hosted Satoshi, CSP font-src 'self'. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #f7f5f0;
   --surface: #ffffff;
@@ -12,7 +21,7 @@
   --amber: #9a5b13;
   --slate: #4f5d6e;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
 }
 

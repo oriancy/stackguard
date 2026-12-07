@@ -2,7 +2,7 @@
 
 > 100% local, zero-telemetry static security analyzer for Model Context Protocol (MCP) configs, n8n workflows, Docker Compose files, and Caddy/Traefik reverse proxies. 72 deterministic AST rules (18 MCP, 20 n8n, 18 Docker, 16 Caddy/Traefik), 0 bytes uploaded in browser scanners, 1-click IDE Quick Fixes, SARIF 2.1.0 output, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.
 
-Publisher: Sébastien Borne — Entrepreneur Individuel (d/b/a Oriancy), SIREN 889 882 015, Saint-Symphorien-d'Ozon, 69360, France.
+Publisher: Oriancy, independent software studio based in France (statutory identity: https://oriancy.com/legal.html).
 Contact: support@oriancy.com
 
 ## Free Zero-Upload Browser Scanners (All 72 Rules)
