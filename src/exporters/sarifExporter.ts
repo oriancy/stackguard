@@ -33,7 +33,7 @@ export function buildSarifReport(
   results: AuditResult[],
   options: SarifExportOptions = {},
 ): Record<string, unknown> {
-  const toolVersion = options.toolVersion ?? "0.2.2";
+  const toolVersion = options.toolVersion ?? "0.3.0";
   const allFindings = results.flatMap((r) => r.findings);
   const triggeredRuleIds = new Set(allFindings.map((f) => f.ruleId));
 

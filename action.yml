@@ -31,8 +31,20 @@ inputs:
     description: "Optional path to write SOC 2 / ISO 27001 / DORA compliance Markdown dossier (requires Pro license-key)"
     required: false
     default: ""
+  html-file:
+    description: "Optional path to write executive print-PDF HTML audit report"
+    required: false
+    default: ""
+  client:
+    description: "Optional client/workspace name shown in the HTML executive audit report"
+    required: false
+    default: ""
+  agency:
+    description: "Optional agency/auditor name shown in the HTML executive audit report"
+    required: false
+    default: ""
   license-key:
-    description: "Optional Polar.sh StackGuard Pro license key (STKG-...) for all 72 rules + SARIF/compliance exports"
+    description: "Optional Polar.sh StackGuard Pro license key (STKG-...) for all 74 rules + SARIF/compliance exports"
     required: false
     default: ""
 
@@ -43,6 +55,8 @@ outputs:
     description: "Path to generated SARIF 2.1.0 file (when sarif-file input is set)"
   compliance-report:
     description: "Path to generated SOC 2 / ISO 27001 / DORA Markdown dossier (when markdown-file input is set)"
+  html-report:
+    description: "Path to generated executive HTML audit report (when html-file input is set)"
 
 runs:
   using: "node20"

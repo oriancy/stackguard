@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-08
+
+- **Engine (72 → 74 AST rules):** Added n8n SSRF & Cloud IMDS rules (`N8N021` for `169.254.169.254` / `metadata.google.internal` / `100.100.100.200` / `file://` and `N8N022` for unrestricted dynamic HTTP Request URLs) plus modern AI/SaaS secret detectors (Supabase `sbp_`/`sb_secret_`, Groq `gsk_`, HuggingFace `hf_`, n8n API `n8n_api_`, Perplexity `pplx-`, Resend `re_`, Telegram Bot).
+- **+8 Docker Quick Fixes:** Added 1-click Quick Fixes for `DKR005`, `DKR010`, `DKR011`, `DKR013`, `DKR014`, `DKR015`, `DKR017`, and `DKR018` (13 total Docker Quick Fixes).
+- **CLI `v0.3.0`:** Added `stackguard scan <path>` subcommand support, native `--html-out <file>` executive print-to-PDF report exporter (`--client`, `--agency`, matte print CSS, SHA-256 seal), and `+N Pro checks available` summary line in free mode.
+- **IDE Extension `v0.3.0`:** Upgraded Status Bar (`StackGuard: 2E · +N Pro`), structured QuickPick security menu, HTML report export command, and Founding `-20%` auto-discount links.
+- **Pro Pack ZIP `v0.3.0`:** Dynamic version builder, fully rewritten 4–6 KB field playbooks with 100% verified Rule IDs (guarded by automated anti-drift unit test), new AI Agency Client Audit Kit, and fixed `team-balanced.json` (never disables error rules `DKR015`/`PRX014`).
+- **Distribution:** Unified all repo references to `oriancy/stackguard`, added Homebrew quickstart (`brew install oriancy/tap/stackguard`), and removed broken VS Marketplace 404 links in favor of Open VSX + direct GitHub Release `.vsix`.
+
 ## 0.2.2 — 2026-12-08
 
 - Added a one-time, non-blocking post-scan notification (`context.globalState`) shown only after a real audit detects ≥ 1 security finding, linking directly to StackGuard Pro (Founding Batch -20%).

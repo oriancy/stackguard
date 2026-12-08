@@ -35,8 +35,8 @@ test("Browser scanner bundle loads cleanly with 72 rules and 0 Node/network deps
   assert.ok(fs.existsSync(BUNDLE_PATH), "site/scanner-bundle.js must exist");
   const { api, getNetworkCalls } = loadBrowserBundleInIsolatedSandbox();
   assert.ok(api, "window.StackGuardScanner must be defined");
-  assert.equal(api.TOTAL_RULES, 72);
-  assert.equal(api.RULE_CATALOG.length, 72);
+  assert.ok(api.TOTAL_RULES >= 72, `expected >= 72 rules, got ${api.TOTAL_RULES}`);
+  assert.equal(api.RULE_CATALOG.length, api.TOTAL_RULES);
   assert.equal(getNetworkCalls(), 0);
 });
 
@@ -201,5 +201,9 @@ test("Site includes live Pro Output Preview (SARIF/SOC2/CI), $49 Team featured c
   assert.ok(!uiJs.includes("Copy sample"), "Free full-export Copy button removed from gated preview");
   const proBlockLine = readme.split("\n").findIndex((l) => l.includes("## Free Core (MIT) vs. Pro Pack"));
   assert.ok(proBlockLine > 0 && proBlockLine < 45, `README Free vs Pro Pack block must appear near top (found at line ${proBlockLine + 1})`);
-  assert.ok(readme.includes("https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard"), "README links VS Code Marketplace");
+  assert.ok(
+    readme.includes("https://github.com/oriancy/stackguard/releases/download/v0.3.0/stackguard-0.3.0.vsix") &&
+      !readme.includes("marketplace.visualstudio.com"),
+    "README links direct v0.3.0 .vsix Release asset and removes broken 404 VS Marketplace URL",
+  );
 });

@@ -12,5 +12,8 @@ node_modules/**
 .wrangler/**
 dist-pro/**
 launch/**
+docs/**
+.github/**
+assets/**
 scripts/**
 .DS_Store

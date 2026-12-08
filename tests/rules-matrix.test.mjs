@@ -83,6 +83,8 @@ const n8nCases = [
   ["N8N018", baseN8n({ settings: { errorWorkflow: "e", executionTimeout: 0 } })],
   ["N8N019", baseN8n({ nodes: [{ name: "W", type: "n8n-nodes-base.webhook", parameters: { authentication: "headerAuth", options: { allowedOrigins: "*" } } }] })],
   ["N8N020", baseN8n({ pinData: { Trigger: [{ json: { ssn: "123-45-6789" } }] } })],
+  ["N8N021", baseN8n({ nodes: [{ name: "H", type: "n8n-nodes-base.httpRequest", retryOnFail: true, parameters: { url: "http://169.254.169.254/latest/meta-data/", options: { timeout: 5000 } } }] })],
+  ["N8N022", baseN8n({ nodes: [{ name: "H", type: "n8n-nodes-base.httpRequest", retryOnFail: true, parameters: { url: "={{ $json.targetUrl }}", options: { timeout: 5000 } } }] })],
 ];
 
 for (const [ruleId, obj] of n8nCases) {

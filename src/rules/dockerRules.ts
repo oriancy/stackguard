@@ -100,6 +100,18 @@ function detectServiceIndent(content: string, serviceKeyStart: number): string {
   return `${baseIndent}  `;
 }
 
+function lineInsertPointAfter(content: string, offset: number): number {
+  const nl = content.indexOf("\n", offset);
+  return nl === -1 ? content.length : nl;
+}
+
+function fullLineSpan(content: string, offset: number): [number, number] {
+  const start = content.lastIndexOf("\n", offset) + 1;
+  const nl = content.indexOf("\n", offset);
+  const end = nl === -1 ? content.length : nl + 1;
+  return [start, end];
+}
+
 export function auditDockerCompose(filePath: string, content: string): Finding[] {
   const findings: Finding[] = [];
   const lineIndex = new LineIndex(content);
@@ -115,6 +127,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
     const svcMap = svcItem.value;
     const [svcStart, svcEnd] = getRange(svcItem.key);
     const svcIndent = detectServiceIndent(content, svcStart);
+    const svcInsertAt = lineInsertPointAfter(content, svcEnd);
 
     // DKR004: image tag check + detect n8n service
     const imagePair = getMapPair(svcMap, "image");
@@ -286,6 +299,12 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: s,
           endOffset: e,
           message: `Service '${svcName}' uses network_mode: host, bypassing container network isolation.`,
+          quickFix: {
+            title: "Switch network_mode from host to bridge",
+            startOffset: s,
+            endOffset: e,
+            replacement: "bridge",
+          },
         }),
       );
     }
@@ -453,6 +472,31 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
 
     // DKR015: n8n container missing N8N_ENCRYPTION_KEY
     if (isN8nService && !hasN8nEncryptionKey) {
+      let quickFix;
+      if (envPair && isMap(envPair.value)) {
+        const envInsert = lineInsertPointAfter(content, getRange(envPair.key)[1]);
+        quickFix = {
+          title: 'Add N8N_ENCRYPTION_KEY: "${N8N_ENCRYPTION_KEY:?required}"',
+          startOffset: envInsert,
+          endOffset: envInsert,
+          replacement: `\n${svcIndent}  N8N_ENCRYPTION_KEY: "\${N8N_ENCRYPTION_KEY:?required}"`,
+        };
+      } else if (envPair && isSeq(envPair.value)) {
+        const envInsert = lineInsertPointAfter(content, getRange(envPair.key)[1]);
+        quickFix = {
+          title: "Add - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?required}",
+          startOffset: envInsert,
+          endOffset: envInsert,
+          replacement: `\n${svcIndent}  - N8N_ENCRYPTION_KEY=\${N8N_ENCRYPTION_KEY:?required}`,
+        };
+      } else {
+        quickFix = {
+          title: "Add environment block with N8N_ENCRYPTION_KEY",
+          startOffset: svcInsertAt,
+          endOffset: svcInsertAt,
+          replacement: `\n${svcIndent}environment:\n${svcIndent}  N8N_ENCRYPTION_KEY: "\${N8N_ENCRYPTION_KEY:?required}"`,
+        };
+      }
       findings.push(
         makeFinding({
           ruleId: "DKR015",
@@ -461,6 +505,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: svcStart,
           endOffset: svcEnd,
           message: `n8n service '${svcName}' does not define N8N_ENCRYPTION_KEY in environment.`,
+          quickFix,
         }),
       );
     }
@@ -470,6 +515,20 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
     const userVal = userPair && isScalar(userPair.value) ? String(userPair.value.value).trim() : null;
     if (!userPair || userVal === "root" || userVal === "0" || userVal === "0:0") {
       const range = userPair ? getRange(userPair.value) : [svcStart, svcEnd];
+      const quickFix =
+        userPair && isScalar(userPair.value)
+          ? {
+              title: 'Set non-root user: "1000:1000"',
+              startOffset: range[0],
+              endOffset: range[1],
+              replacement: '"1000:1000"',
+            }
+          : {
+              title: 'Add non-root user: "1000:1000"',
+              startOffset: svcInsertAt,
+              endOffset: svcInsertAt,
+              replacement: `\n${svcIndent}user: "1000:1000"`,
+            };
       findings.push(
         makeFinding({
           ruleId: "DKR010",
@@ -480,6 +539,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           message: userPair
             ? `Service '${svcName}' explicitly runs as root (user: ${userVal}).`
             : `Service '${svcName}' does not specify a non-root 'user:' directive.`,
+          quickFix,
         }),
       );
     }
@@ -505,6 +565,12 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: svcStart,
           endOffset: svcEnd,
           message: `Service '${svcName}' has no memory limit (mem_limit or deploy.resources.limits.memory).`,
+          quickFix: {
+            title: "Add mem_limit: 512m",
+            startOffset: svcInsertAt,
+            endOffset: svcInsertAt,
+            replacement: `\n${svcIndent}mem_limit: 512m`,
+          },
         }),
       );
     }
@@ -514,6 +580,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
       const nsPair = getMapPair(svcMap, nsKey);
       if (nsPair && isScalar(nsPair.value) && String(nsPair.value.value).trim() === "host") {
         const [s, e] = getRange(nsPair.value);
+        const [lineStart, lineEnd] = fullLineSpan(content, getRange(nsPair.key)[0]);
         findings.push(
           makeFinding({
             ruleId: "DKR013",
@@ -522,6 +589,12 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
             startOffset: s,
             endOffset: e,
             message: `Service '${svcName}' shares host namespace (${nsKey}: host).`,
+            quickFix: {
+              title: `Remove ${nsKey}: host`,
+              startOffset: lineStart,
+              endOffset: lineEnd,
+              replacement: "",
+            },
           }),
         );
       }
@@ -536,6 +609,23 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
       );
     }
     if (!hasNoNewPriv) {
+      const quickFix =
+        secOptPair && isSeq(secOptPair.value)
+          ? (() => {
+              const secInsert = lineInsertPointAfter(content, getRange(secOptPair.key)[1]);
+              return {
+                title: "Add no-new-privileges:true to security_opt",
+                startOffset: secInsert,
+                endOffset: secInsert,
+                replacement: `\n${svcIndent}  - no-new-privileges:true`,
+              };
+            })()
+          : {
+              title: "Add security_opt: [no-new-privileges:true]",
+              startOffset: svcInsertAt,
+              endOffset: svcInsertAt,
+              replacement: `\n${svcIndent}security_opt:\n${svcIndent}  - no-new-privileges:true`,
+            };
       findings.push(
         makeFinding({
           ruleId: "DKR014",
@@ -544,6 +634,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: svcStart,
           endOffset: svcEnd,
           message: `Service '${svcName}' is missing security_opt: ["no-new-privileges:true"].`,
+          quickFix,
         }),
       );
     }
@@ -551,6 +642,20 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
     // DKR017: missing read_only: true
     const roPair = getMapPair(svcMap, "read_only");
     if (!roPair || (isScalar(roPair.value) && (roPair.value as Scalar).value !== true)) {
+      const quickFix =
+        roPair && isScalar(roPair.value)
+          ? {
+              title: "Set read_only: true",
+              startOffset: getRange(roPair.value)[0],
+              endOffset: getRange(roPair.value)[1],
+              replacement: "true",
+            }
+          : {
+              title: "Add read_only: true",
+              startOffset: svcInsertAt,
+              endOffset: svcInsertAt,
+              replacement: `\n${svcIndent}read_only: true`,
+            };
       findings.push(
         makeFinding({
           ruleId: "DKR017",
@@ -559,6 +664,7 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: svcStart,
           endOffset: svcEnd,
           message: `Service '${svcName}' has a writable root filesystem (read_only: true not set).`,
+          quickFix,
         }),
       );
     }
@@ -581,6 +687,14 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
           startOffset: svcStart,
           endOffset: svcEnd,
           message: `Service '${svcName}' does not configure log rotation (logging.options.max-size).`,
+          quickFix: !logPair
+            ? {
+                title: 'Add json-file log rotation (max-size: "10m", max-file: "3")',
+                startOffset: svcInsertAt,
+                endOffset: svcInsertAt,
+                replacement: `\n${svcIndent}logging:\n${svcIndent}  driver: json-file\n${svcIndent}  options:\n${svcIndent}    max-size: "10m"\n${svcIndent}    max-file: "3"`,
+              }
+            : undefined,
         }),
       );
     }

@@ -2,7 +2,7 @@
 
 ## Zero-Egress Architecture Guarantee
 
-StackGuard is engineered as a **100% local, zero-telemetry static analyzer** (72 deterministic rules (MCP001–MCP018, N8N001–N8N020, DKR001–DKR018, PRX001–PRX016)):
+StackGuard is engineered as a **100% local, zero-telemetry static analyzer** (74 deterministic rules (MCP001–MCP018, N8N001–N8N022, DKR001–DKR018, PRX001–PRX016)):
 
 - **No source code, manifests, policies, or workflow files ever leave your machine or browser.**
 - **Zero runtime npm dependencies** in the scanner core.
@@ -13,14 +13,14 @@ StackGuard is engineered as a **100% local, zero-telemetry static analyzer** (72
 
 | Version | Supported |
 | --- | --- |
-| `0.2.x` (latest `main`) | Yes |
+| `0.3.x` (latest `main`) | Yes |
 | Older versions | No |
 
 ## Reporting a Vulnerability
 
 Please **do not** open a public GitHub issue for security vulnerabilities.
 
-1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `sebastienborne42/stackguard`, **or**
+1. Use **GitHub Private Vulnerability Reporting** (*Security → Advisories → Report a vulnerability*) on `oriancy/stackguard`, **or**
 2. Email **support@oriancy.com** with subject `[SECURITY] StackGuard: <short summary>`.
 
 Include:

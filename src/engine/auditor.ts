@@ -37,6 +37,7 @@ export function auditContent(
       targetType: "unknown",
       findings: [],
       suppressedProCount: 0,
+      suppressedProRuleIds: [],
       score: 100,
       ruleCountEvaluated: 0,
       durationMs: Date.now() - start,
@@ -59,12 +60,14 @@ export function auditContent(
   const minSev = options.minimumSeverity ?? "info";
 
   let suppressedProCount = 0;
+  const suppressedProRuleSet = new Set<string>();
   const filtered: Finding[] = [];
 
   for (const f of rawFindings) {
     if (disabled.has(f.ruleId.toUpperCase())) continue;
     if (f.tier === "pro" && !proEnabled) {
       suppressedProCount++;
+      suppressedProRuleSet.add(f.ruleId);
       continue;
     }
     if (!meetsMinimumSeverity(f.severity, minSev)) continue;
@@ -84,6 +87,7 @@ export function auditContent(
     targetType,
     findings: filtered,
     suppressedProCount,
+    suppressedProRuleIds: [...suppressedProRuleSet].sort(),
     score: computeHealthScore(filtered),
     ruleCountEvaluated: evaluated,
     durationMs: Date.now() - start,

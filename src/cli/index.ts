@@ -3,6 +3,7 @@ import * as path from "node:path";
 import { auditContent, auditWorkspaceDirectory } from "../engine/auditor";
 import { AuditOptions, AuditResult, Severity } from "../engine/types";
 import { buildComplianceMarkdownReport } from "../exporters/complianceReport";
+import { buildHtmlAuditReport } from "../exporters/htmlReport";
 import { buildSarifReport } from "../exporters/sarifExporter";
 import { validatePolarLicense } from "../licensing/polarLicense";
 import { RULE_CATALOG } from "../rules/catalog";
@@ -10,11 +11,14 @@ import { resolvePackageVersion } from "../version";
 
 interface CliArgs {
   targets: string[];
-  format: "text" | "json" | "sarif" | "markdown";
+  format: "text" | "json" | "sarif" | "markdown" | "html";
   outFile?: string;
   sarifOut?: string;
   markdownOut?: string;
+  htmlOut?: string;
   jsonOut?: string;
+  clientName?: string;
+  agencyName?: string;
   configPath?: string;
   failOn: "none" | "warning" | "error";
   licenseKey?: string;
@@ -41,6 +45,7 @@ function parseArgs(argv: string[]): CliArgs {
     help: false,
   };
 
+  let consumedSubcommand = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-h" || a === "--help") args.help = true;
@@ -49,13 +54,21 @@ function parseArgs(argv: string[]): CliArgs {
     else if (a === "--free") args.offlineFree = true;
     else if (a === "--format" && argv[i + 1]) {
       const f = argv[++i];
-      if (f === "text" || f === "json" || f === "sarif" || f === "markdown") args.format = f;
+      if (f === "text" || f === "json" || f === "sarif" || f === "markdown" || f === "html") {
+        args.format = f;
+      }
     } else if (a === "--out" && argv[i + 1]) {
       args.outFile = argv[++i];
     } else if (a === "--sarif-out" && argv[i + 1]) {
       args.sarifOut = argv[++i];
     } else if (a === "--markdown-out" && argv[i + 1]) {
       args.markdownOut = argv[++i];
+    } else if (a === "--html-out" && argv[i + 1]) {
+      args.htmlOut = argv[++i];
+    } else if (a === "--client" && argv[i + 1]) {
+      args.clientName = argv[++i];
+    } else if (a === "--agency" && argv[i + 1]) {
+      args.agencyName = argv[++i];
     } else if (a === "--json-out" && argv[i + 1]) {
       args.jsonOut = argv[++i];
     } else if ((a === "--config" || a === "-c") && argv[i + 1]) {
@@ -66,6 +79,32 @@ function parseArgs(argv: string[]): CliArgs {
     } else if ((a === "--license" || a === "--license-key") && argv[i + 1]) {
       args.licenseKey = argv[++i];
     } else if (!a.startsWith("-")) {
+      if (!consumedSubcommand && args.targets.length === 0 && a === "scan") {
+        const hasLaterPositional = argv.slice(i + 1).some((tok, idx, rest) => {
+          if (tok.startsWith("-")) return false;
+          const prev = idx > 0 ? rest[idx - 1] : "";
+          const takesVal = [
+            "--format",
+            "--out",
+            "--sarif-out",
+            "--markdown-out",
+            "--html-out",
+            "--client",
+            "--agency",
+            "--json-out",
+            "--config",
+            "-c",
+            "--fail-on",
+            "--license",
+            "--license-key",
+          ].includes(prev);
+          return !takesVal;
+        });
+        if (hasLaterPositional || !fs.existsSync(path.resolve(a))) {
+          consumedSubcommand = true;
+          continue;
+        }
+      }
       args.targets.push(a);
     }
   }
@@ -119,21 +158,24 @@ function printHelp(version: string): void {
   console.log(`StackGuard CLI v${version} — 100% Local MCP, n8n, Docker & Caddy/Traefik Security Auditor
 
 Usage:
-  stackguard-cli [path ...] [options]
+  stackguard [scan] [path ...] [options]
 
 Options:
-  --format <text|json|sarif|markdown>  Output format (default: text; sarif/markdown require Pro license)
-  --out <file>                         Write primary output to file instead of stdout
-  --sarif-out <file>                   Also write SARIF 2.1.0 report in the same pass (Pro)
-  --markdown-out <file>                Also write SOC 2/ISO/DORA Markdown dossier in the same pass (Pro)
-  --json-out <file>                    Also write JSON findings report in the same pass
-  -c, --config <ruleset.json>          Load ruleset JSON (supports disabledRules & minimumSeverity)
-  --fail-on <error|warning|none>       Exit code 1 threshold (default: error)
-  --license <key>                      Polar.sh Pro license key (or env STACKGUARD_LICENSE_KEY)
-  --free                               Run 25 free critical rules strictly offline
-  --list-rules                         List all ${RULE_CATALOG.length} built-in rules
-  -v, --version                        Print StackGuard CLI version
-  -h, --help                           Show this help
+  --format <text|json|sarif|markdown|html>  Output format (default: text; sarif/markdown require Pro license)
+  --out <file>                              Write primary output to file instead of stdout
+  --html-out <file>                         Write client-ready executive HTML print-PDF audit report
+  --client <name>                           Client / workspace name displayed on the HTML executive report
+  --agency <name>                           Agency / auditor name displayed on the HTML executive report
+  --sarif-out <file>                        Also write SARIF 2.1.0 report in the same pass (Pro)
+  --markdown-out <file>                     Also write SOC 2/ISO/DORA Markdown dossier in the same pass (Pro)
+  --json-out <file>                         Also write JSON findings report in the same pass
+  -c, --config <ruleset.json>               Load ruleset JSON (supports disabledRules & minimumSeverity)
+  --fail-on <error|warning|none>            Exit code 1 threshold (default: error)
+  --license <key>                           Polar.sh Pro license key (or env STACKGUARD_LICENSE_KEY)
+  --free                                    Run 25 free critical rules strictly offline
+  --list-rules                              List all ${RULE_CATALOG.length} built-in rules
+  -v, --version                             Print StackGuard CLI version
+  -h, --help                                Show this help
 `);
 }
 
@@ -155,18 +197,33 @@ function buildQuartetTip(baseDir: string): string {
   return "Tip: Full Oriancy local DevSecOps Quartet (RunnerProof · LeastProof · ComplyProof) → https://oriancy.com/#quartet-bundles";
 }
 
-function formatText(results: AuditResult[], baseDir: string): string {
+function formatText(results: AuditResult[], baseDir: string, proEnabled: boolean): string {
   const lines: string[] = [];
   let total = 0;
+  let totalSuppressedPro = 0;
+  const suppressedIds = new Set<string>();
   for (const r of results) {
     const rel = path.relative(baseDir, r.filePath) || r.filePath;
-    lines.push(`\n${rel} [${r.targetType.toUpperCase()}] — Score ${r.score}/100 (${r.findings.length} finding(s))`);
+    totalSuppressedPro += r.suppressedProCount ?? 0;
+    for (const id of r.suppressedProRuleIds ?? []) suppressedIds.add(id);
+    const proTag =
+      !proEnabled && (r.suppressedProCount ?? 0) > 0
+        ? ` · +${r.suppressedProCount} Pro`
+        : "";
+    lines.push(`\n${rel} [${r.targetType.toUpperCase()}] — Score ${r.score}/100 (${r.findings.length} finding(s)${proTag})`);
     for (const f of r.findings) {
       total++;
       lines.push(`  ${f.line}:${f.column}  ${f.severity.toUpperCase().padEnd(7)}  ${f.ruleId}  ${f.message}`);
     }
   }
   lines.push(`\nSummary: ${results.length} file(s) audited, ${total} finding(s).`);
+  if (!proEnabled && totalSuppressedPro > 0) {
+    const sampleIds = [...suppressedIds].sort().slice(0, 5);
+    const idSuffix = sampleIds.length > 0 ? ` (${sampleIds.join(", ")}${suppressedIds.size > 5 ? ", ..." : ""})` : "";
+    lines.push(
+      `+${totalSuppressedPro} Pro checks available${idSuffix} — unlock all ${RULE_CATALOG.length} rules: https://stackguard.oriancy.com/?s=cli&discount_code=FOUNDING#pricing`,
+    );
+  }
   lines.push(buildQuartetTip(baseDir));
   return lines.join("\n");
 }
@@ -259,14 +316,23 @@ async function main(): Promise<void> {
     output = JSON.stringify(buildSarifReport(results, { baseDir, toolVersion: version }), null, 2);
   } else if (args.format === "markdown") {
     output = buildComplianceMarkdownReport(results, {
-      workspaceName: path.basename(baseDir),
+      workspaceName: args.clientName || path.basename(baseDir),
       baseDir,
       toolVersion: version,
     }).markdown;
+  } else if (args.format === "html") {
+    output = buildHtmlAuditReport(results, {
+      workspaceName: path.basename(baseDir),
+      client: args.clientName,
+      agency: args.agencyName,
+      baseDir,
+      toolVersion: version,
+      proEnabled,
+    }).html;
   } else if (args.format === "json") {
     output = JSON.stringify({ results }, null, 2);
   } else {
-    output = formatText(results, baseDir);
+    output = formatText(results, baseDir, proEnabled);
   }
 
   if (args.outFile) {
@@ -281,11 +347,22 @@ async function main(): Promise<void> {
   }
   if (args.markdownOut) {
     const md = buildComplianceMarkdownReport(results, {
-      workspaceName: path.basename(baseDir),
+      workspaceName: args.clientName || path.basename(baseDir),
       baseDir,
       toolVersion: version,
     }).markdown;
     writeOutFile(args.markdownOut, md);
+  }
+  if (args.htmlOut) {
+    const htmlReport = buildHtmlAuditReport(results, {
+      workspaceName: path.basename(baseDir),
+      client: args.clientName,
+      agency: args.agencyName,
+      baseDir,
+      toolVersion: version,
+      proEnabled,
+    });
+    writeOutFile(args.htmlOut, htmlReport.html);
   }
   if (args.jsonOut) {
     writeOutFile(args.jsonOut, JSON.stringify({ results }, null, 2));

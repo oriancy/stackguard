@@ -63,6 +63,7 @@ export interface AuditResult {
   targetType: RuleCategory | "unknown";
   findings: Finding[];
   suppressedProCount: number;
+  suppressedProRuleIds?: string[];
   score: number;
   ruleCountEvaluated: number;
   durationMs: number;

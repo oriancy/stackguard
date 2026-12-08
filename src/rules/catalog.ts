@@ -206,7 +206,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
   },
 
   // =========================================================================
-  // n8n RULES (20 rules: N8N001 - N8N020)
+  // n8n RULES (22 rules: N8N001 - N8N022)
   // =========================================================================
   {
     id: "N8N001",
@@ -427,6 +427,28 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     remediation: "Clear pinData before exporting or committing workflows to Git.",
     compliance: { cwe: "CWE-359", soc2: ["CC6.1", "P4.1"], iso27001: ["A.8.11", "A.8.12"], dora: ["Art. 9(3)"] },
     helpUri: `${DOCS_BASE}N8N020`,
+  },
+  {
+    id: "N8N021",
+    title: "SSRF / Cloud metadata (IMDS) or unsafe scheme target in n8n HTTP Request",
+    category: "n8n",
+    severity: "error",
+    tier: "pro",
+    description: "HTTP Request node targets a cloud instance metadata endpoint (169.254.169.254, metadata.google.internal, 100.100.100.200, 169.254.170.2), link-local address, or unsafe SSRF scheme (file://, gopher://, dict://), risking cloud IAM credential theft.",
+    remediation: "Remove metadata/internal IP targets, block link-local/RFC1918 egress at the host firewall, and restrict HTTP Request nodes to verified public HTTPS endpoints.",
+    compliance: { cwe: "CWE-918", soc2: ["CC6.6", "CC7.1"], iso27001: ["A.8.20", "A.8.28"], dora: ["Art. 9(3)"] },
+    helpUri: `${DOCS_BASE}N8N021`,
+  },
+  {
+    id: "N8N022",
+    title: "Unrestricted dynamic URL (SSRF risk) in n8n HTTP Request node",
+    category: "n8n",
+    severity: "warning",
+    tier: "pro",
+    description: "HTTP Request node constructs its full URL or hostname directly from a dynamic expression (={{ $json.* }}, $input, or $fromAI) without pinning a fixed trusted scheme and host, allowing untrusted inputs or prompt-injected agents to trigger SSRF.",
+    remediation: "Pin a fixed HTTPS scheme and trusted hostname (e.g. https://api.partner.com/v1/{{ $json.id }}) or validate the URL against an explicit host allowlist in a Code node before the request.",
+    compliance: { cwe: "CWE-918", soc2: ["CC6.6", "CC7.1"], iso27001: ["A.8.20", "A.8.28"], dora: ["Art. 9(2)", "Art. 9(3)"] },
+    helpUri: `${DOCS_BASE}N8N022`,
   },
 
   // =========================================================================

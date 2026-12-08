@@ -75,6 +75,27 @@ function isLocalHttpUrl(u: string): boolean {
   return /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\]|host\.docker\.internal|n8n|postgres|redis)(?::\d+)?(?:\/|$)/i.test(u);
 }
 
+const IMDS_OR_SSRF_TARGET_RE =
+  /(?:169\.254\.169\.254|169\.254\.170\.2|metadata\.google\.internal|metadata\.goog|100\.100\.100\.200|fd00:ec2::254|metadata\.azure\.internal|\b(?:file|gopher|dict):\/\/)/i;
+
+function isUnrestrictedDynamicHttpUrl(rawUrl: string): boolean {
+  const exprUrl = rawUrl.trim().replace(/^=/, "").trim();
+  if (!/\{\{[\s\S]*?\}\}/.test(exprUrl)) return false;
+
+  // Extract first expression block
+  const exprBlocks = [...exprUrl.matchAll(/\{\{([\s\S]*?)\}\}/g)].map((m) => m[1].trim());
+  const allEnvOrVars = exprBlocks.length > 0 && exprBlocks.every((b) => /^\$(?:env|vars)\b/i.test(b));
+  if (allEnvOrVars) return false;
+
+  // Case 1: entire URL starts with an expression (e.g., "={{ $json.url }}", "={{ $fromAI('url') }}")
+  if (exprUrl.startsWith("{{")) return true;
+
+  // Case 2: expression interpolated inside the host portion (e.g., "=https://{{ $json.host }}/api")
+  if (/^https?:\/\/[^/?#]*\{\{/i.test(exprUrl)) return true;
+
+  return false;
+}
+
 export function auditN8n(filePath: string, content: string): Finding[] {
   const findings: Finding[] = [];
   const lineIndex = new LineIndex(content);
@@ -406,8 +427,33 @@ export function auditN8n(filePath: string, content: string): Finding[] {
 
       const urlNode = getProp(params, "url");
       if (urlNode && typeof urlNode.value === "string") {
-        const u = urlNode.value.trim().replace(/^=/, "");
-        if (/^http:\/\//i.test(u) && !isLocalHttpUrl(u)) {
+        const rawUrl = urlNode.value.trim();
+        const u = rawUrl.replace(/^=/, "");
+        if (IMDS_OR_SSRF_TARGET_RE.test(u)) {
+          findings.push(
+            makeFinding({
+              ruleId: "N8N021",
+              filePath,
+              lineIndex,
+              startOffset: urlNode.offset,
+              endOffset: urlNode.offset + urlNode.length,
+              message: `HTTP Request node '${nodeName}' targets cloud metadata (IMDS) or an unsafe SSRF scheme (${u}).`,
+            }),
+          );
+        } else if (isUnrestrictedDynamicHttpUrl(rawUrl)) {
+          findings.push(
+            makeFinding({
+              ruleId: "N8N022",
+              filePath,
+              lineIndex,
+              startOffset: urlNode.offset,
+              endOffset: urlNode.offset + urlNode.length,
+              message: `HTTP Request node '${nodeName}' builds its full URL or hostname from an unrestricted dynamic expression (${rawUrl}). Pin a fixed HTTPS host or allowlist domains.`,
+            }),
+          );
+        }
+
+        if (/^http:\/\//i.test(u) && !isLocalHttpUrl(u) && !IMDS_OR_SSRF_TARGET_RE.test(u)) {
           findings.push(
             makeFinding({
               ruleId: "N8N016",

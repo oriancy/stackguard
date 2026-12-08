@@ -1,7 +1,7 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
 
-export const STACKGUARD_VERSION = "0.2.2";
+export const STACKGUARD_VERSION = "0.3.0";
 
 export function resolvePackageVersion(): string {
   try {

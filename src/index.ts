@@ -9,5 +9,6 @@ export * from "./rules/proxyRules";
 export * from "./fixes/quickFixEngine";
 export * from "./exporters/sarifExporter";
 export * from "./exporters/complianceReport";
+export * from "./exporters/htmlReport";
 export * from "./licensing/polarLicense";
 export * from "./licensing/postScanPrompt";

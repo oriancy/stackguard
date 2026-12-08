@@ -5,6 +5,10 @@ export const POLAR_CHECKOUT_SOLO_URL =
   "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe";
 export const POLAR_CHECKOUT_TEAM_URL =
   "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+export const POLAR_CHECKOUT_TEAM_FOUNDING_URL =
+  "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=ide-pro&discount_code=FOUNDING";
+export const IDE_PRO_PRICING_URL =
+  "https://stackguard.oriancy.com/?s=ide-pro&discount_code=FOUNDING#pricing";
 
 export interface StoredLicenseState {
   key: string;

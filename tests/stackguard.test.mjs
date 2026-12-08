@@ -13,17 +13,17 @@ const sg = require("../dist/core.cjs");
 // ===========================================================================
 // 1. CATALOG INTEGRITY (>= 50 real, unique, documented rules)
 // ===========================================================================
-test("Rule catalog has 72 unique, documented rules across MCP (18), n8n (20), Docker (18), Proxy (16)", () => {
-  assert.equal(sg.RULE_CATALOG.length, 72);
+test("Rule catalog has 74 unique, documented rules across MCP (18), n8n (22), Docker (18), Proxy (16)", () => {
+  assert.equal(sg.RULE_CATALOG.length, 74);
   const ids = new Set(sg.RULE_CATALOG.map((r) => r.id));
-  assert.equal(ids.size, 72, "Every rule ID must be unique");
+  assert.equal(ids.size, 74, "Every rule ID must be unique");
 
   const mcp = sg.getRulesByCategory("mcp");
   const n8n = sg.getRulesByCategory("n8n");
   const docker = sg.getRulesByCategory("docker");
   const proxy = sg.getRulesByCategory("proxy");
   assert.equal(mcp.length, 18);
-  assert.equal(n8n.length, 20);
+  assert.equal(n8n.length, 22);
   assert.equal(docker.length, 18);
   assert.equal(proxy.length, 16);
 
@@ -105,9 +105,9 @@ test("MCP rules detect every single MCP001..MCP018 vulnerability", () => {
 });
 
 // ===========================================================================
-// 3. ALL 20 n8n RULES (N8N001 - N8N020)
+// 3. ALL 22 n8n RULES (N8N001 - N8N022)
 // ===========================================================================
-test("n8n rules detect every single N8N001..N8N020 vulnerability", () => {
+test("n8n rules detect every single N8N001..N8N022 vulnerability", () => {
   const vulnerableN8n = JSON.stringify(
     {
       name: "Vulnerable Prod Workflow",
@@ -183,6 +183,26 @@ test("n8n rules detect every single N8N001..N8N020 vulnerability", () => {
           type: "@n8n/n8n-nodes-langchain.openAi",
           parameters: {},
         },
+        {
+          id: "8",
+          name: "IMDS Metadata SSRF",
+          type: "n8n-nodes-base.httpRequest",
+          retryOnFail: true,
+          parameters: {
+            url: "http://169.254.169.254/latest/meta-data/iam/security-credentials/",
+            options: { timeout: 5000 },
+          },
+        },
+        {
+          id: "9",
+          name: "Dynamic URL SSRF",
+          type: "n8n-nodes-base.httpRequest",
+          retryOnFail: true,
+          parameters: {
+            url: "={{ $json.webhookCallbackUrl }}",
+            options: { timeout: 5000 },
+          },
+        },
       ],
     },
     null,
@@ -193,7 +213,7 @@ test("n8n rules detect every single N8N001..N8N020 vulnerability", () => {
   assert.equal(res.targetType, "n8n");
   const triggered = new Set(res.findings.map((f) => f.ruleId));
 
-  for (let i = 1; i <= 20; i++) {
+  for (let i = 1; i <= 22; i++) {
     const id = `N8N${String(i).padStart(3, "0")}`;
     assert.ok(triggered.has(id), `Expected rule ${id} to trigger on vulnerable n8n workflow`);
   }
@@ -856,7 +876,7 @@ http:
 test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid SHA-256 seal", () => {
   const res = sg.auditContent("/workspace/traefik.yml", "api:\n  insecure: true\n", { proEnabled: true });
   const sarif = sg.buildSarifReport([res], { baseDir: "/workspace" });
-  assert.equal(sarif.runs[0].tool.driver.version, "0.2.2");
+  assert.equal(sarif.runs[0].tool.driver.version, "0.3.0");
   assert.ok(sarif.runs[0].results.some((r) => r.ruleId === "PRX009"));
 
   const report = sg.buildComplianceMarkdownReport([res], {
@@ -865,7 +885,7 @@ test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid S
     generatedAt: "2026-12-06T18:00:00.000Z",
   });
   assert.ok(report.markdown.includes("PRX009"));
-  assert.ok(report.markdown.includes("StackGuard v0.2.2"));
+  assert.ok(report.markdown.includes("StackGuard v0.3.0"));
   assert.match(report.sha256, /^[0-9a-f]{64}$/);
 });
 
@@ -905,7 +925,7 @@ test("OneTimePostScanPrompt fires at most once via globalState only when >= 1 fi
   assert.equal(shown.length, 1);
   assert.match(shown[0].msg, /StackGuard found 3 issues\. Export SARIF \/ CI gate \/ auto-fix checklist with StackGuard Pro — Founding Batch -20%\./);
   assert.deepEqual(shown[0].items, ["View Pro Pack", "Not now"]);
-  assert.deepEqual(opened, ["https://stackguard.oriancy.com/?s=ide-scan#pricing"]);
+  assert.deepEqual(opened, ["https://stackguard.oriancy.com/?s=ide-pro&discount_code=FOUNDING#pricing"]);
   assert.equal(store.get(sg.FIRST_FINDING_PROMPT_STATE_KEY), true);
 
   // Subsequent scan in same session -> never prompts again
@@ -925,4 +945,123 @@ test("OneTimePostScanPrompt fires at most once via globalState only when >= 1 fi
   });
   assert.equal(await secondSessionPrompt.maybePrompt(2, false), false);
   assert.equal(shown.length, 1);
+});
+
+// ===========================================================================
+// 12. V0.3.0: AI SECRETS, N8N SSRF/IMDS, +8 DOCKER QUICK FIXES, HTML REPORT
+// ===========================================================================
+test("v0.3.0 secret detector catches Supabase, Groq, HuggingFace, n8n API, Perplexity, Resend, and Telegram tokens", () => {
+  const cases = [
+    [["sbp", "0123456789abcdef0123456789abcdef01234567"].join("_"), "Supabase"],
+    [["sb", "secret", "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234"].join("_"), "Supabase"],
+    [["gsk", "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456"].join("_"), "Groq"],
+    [["hf", "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456"].join("_"), "HuggingFace"],
+    [["n8n", "api", "1234567890abcdef12345678"].join("_"), "n8n API"],
+    [["pplx", "1234567890abcdef1234567890abcdef"].join("-"), "Perplexity"],
+    [["re", "1234567890abcdef1234567890"].join("_"), "Resend"],
+    [["123456789", "AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw"].join(":"), "Telegram"],
+  ];
+  for (const [token, expectedLabel] of cases) {
+    const detected = sg.detectHardcodedSecret(token, "GENERIC_FIELD");
+    assert.ok(detected && detected.includes(expectedLabel), `Expected ${expectedLabel} for ${token.slice(0, 12)}..., got ${detected}`);
+  }
+  // Safe env references must not false-positive
+  assert.equal(sg.detectHardcodedSecret("${SUPABASE_KEY}", "SUPABASE_KEY"), null);
+  assert.equal(sg.detectHardcodedSecret("={{ $env.GROQ_API_KEY }}", "GROQ_API_KEY"), null);
+});
+
+test("v0.3.0 N8N021 & N8N022 distinguish IMDS/SSRF from safe pinned-host dynamic path", () => {
+  const wf = JSON.stringify({
+    settings: { errorWorkflow: "err", executionTimeout: 120 },
+    connections: {},
+    nodes: [
+      {
+        id: "1",
+        name: "GCP Metadata",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "http://metadata.google.internal/computeMetadata/v1/", options: { timeout: 5000 } },
+      },
+      {
+        id: "2",
+        name: "Dynamic Host",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "=https://{{ $json.host }}/v1/hook", options: { timeout: 5000 } },
+      },
+      {
+        id: "3",
+        name: "Safe Pinned Host",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "=https://api.stripe.com/v1/customers/{{ $json.customerId }}", options: { timeout: 5000 } },
+      },
+      {
+        id: "4",
+        name: "Safe Env Base",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "={{ $env.PARTNER_BASE_URL }}", options: { timeout: 5000 } },
+      },
+    ],
+  });
+  const res = sg.auditContent("ssrf-check.n8n.json", wf, { proEnabled: true });
+  const n21 = res.findings.filter((f) => f.ruleId === "N8N021");
+  const n22 = res.findings.filter((f) => f.ruleId === "N8N022");
+  assert.equal(n21.length, 1, "Only GCP metadata node triggers N8N021");
+  assert.equal(n22.length, 1, "Only unrestricted dynamic-host node triggers N8N022 (not pinned Stripe host or $env)");
+});
+
+test("v0.3.0 Docker Quick Fixes remediate DKR005, DKR010, DKR011, DKR013, DKR014, DKR015, DKR017, DKR018 cleanly", () => {
+  let doc = `services:
+  n8n:
+    image: n8nio/n8n:1.72.1
+    network_mode: host
+    pid: host
+    user: root
+    environment:
+      N8N_PORT: "5678"
+`;
+  const targetRules = ["DKR005", "DKR010", "DKR011", "DKR013", "DKR014", "DKR015", "DKR017", "DKR018"];
+  for (const ruleId of targetRules) {
+    const before = sg.auditContent("docker-compose.yml", doc, { proEnabled: true });
+    const finding = before.findings.find((f) => f.ruleId === ruleId);
+    assert.ok(finding, `Expected ${ruleId} before Quick Fix`);
+    assert.ok(finding.quickFix, `Expected Quick Fix on ${ruleId}`);
+    doc = sg.applyQuickFix(doc, finding.quickFix);
+    const after = sg.auditContent("docker-compose.yml", doc, { proEnabled: true });
+    assert.equal(
+      after.findings.some((f) => f.ruleId === ruleId),
+      false,
+      `${ruleId} must be resolved after applying Quick Fix`,
+    );
+  }
+  assert.ok(doc.includes("N8N_ENCRYPTION_KEY"));
+  assert.ok(doc.includes("no-new-privileges:true"));
+  assert.ok(doc.includes("read_only: true"));
+  assert.ok(doc.includes("mem_limit: 512m"));
+  assert.ok(doc.includes('max-size: "10m"'));
+});
+
+test("v0.3.0 buildHtmlAuditReport generates executive print-PDF HTML with client/agency branding, SHA-256 seal & zero neon glow", () => {
+  const res = sg.auditContent(
+    "/workspace/docker-compose.yml",
+    `services:\n  db:\n    image: postgres:16.4-alpine\n    ports:\n      - "5432:5432"\n`,
+    { proEnabled: false },
+  );
+  const out = sg.buildHtmlAuditReport([res], {
+    client: "Acme Corp",
+    agency: "Oriancy SecOps",
+    baseDir: "/workspace",
+    proEnabled: false,
+  });
+  assert.ok(out.html.includes("Acme Corp"), "includes client name");
+  assert.ok(out.html.includes("Oriancy SecOps"), "includes agency name");
+  assert.ok(out.html.includes("@media print"), "includes print-PDF rules");
+  assert.ok(out.html.includes("DKR001"), "includes finding rule ID");
+  assert.ok(out.html.includes(out.sha256), "embeds SHA-256 seal");
+  assert.ok(out.suppressedProCount > 0, "tracks suppressed Pro findings");
+  assert.ok(!out.html.includes("radial-gradient"), "matte DA: zero radial-gradient glow");
+  assert.ok(!out.html.includes("drop-shadow("), "matte DA: zero neon drop-shadow");
+  assert.ok(!out.html.includes("<script"), "zero inline JS for strict CSP compatibility");
 });

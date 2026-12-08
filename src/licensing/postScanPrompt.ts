@@ -1,5 +1,6 @@
 export const FIRST_FINDING_PROMPT_STATE_KEY = "stackguard.firstFindingPromptShown.v1";
-export const IDE_SCAN_PRICING_URL = "https://stackguard.oriancy.com/?s=ide-scan#pricing";
+export const IDE_SCAN_PRICING_URL =
+  "https://stackguard.oriancy.com/?s=ide-pro&discount_code=FOUNDING#pricing";
 export const VIEW_PRO_PACK_BUTTON = "View Pro Pack";
 export const NOT_NOW_BUTTON = "Not now";
 

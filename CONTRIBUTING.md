@@ -11,7 +11,7 @@ Thank you for helping make local-first DevSecOps auditing more accurate and veri
 ## Local Development
 
 ```bash
-git clone https://github.com/sebastienborne42/stackguard.git
+git clone https://github.com/oriancy/stackguard.git
 cd stackguard
 npm ci
 npm run typecheck

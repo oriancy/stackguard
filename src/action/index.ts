@@ -22,6 +22,9 @@ function main(): void {
   const configPath = getInput("config", "");
   const sarifFile = getInput("sarif-file", "");
   const markdownFile = getInput("markdown-file", "");
+  const htmlFile = getInput("html-file", "");
+  const clientName = getInput("client", "");
+  const agencyName = getInput("agency", "");
   const licenseKey = getInput("license-key", process.env.STACKGUARD_LICENSE_KEY || "");
 
   const cliScript = path.resolve(__dirname, "cli.js");
@@ -36,6 +39,15 @@ function main(): void {
   }
   if (markdownFile) {
     args.push("--markdown-out", markdownFile);
+  }
+  if (htmlFile) {
+    args.push("--html-out", htmlFile);
+  }
+  if (clientName) {
+    args.push("--client", clientName);
+  }
+  if (agencyName) {
+    args.push("--agency", agencyName);
   }
   if (!licenseKey) {
     args.push("--free");
@@ -71,6 +83,10 @@ function main(): void {
   setOutput(
     "compliance-report",
     markdownFile && fs.existsSync(path.resolve(markdownFile)) ? markdownFile : "",
+  );
+  setOutput(
+    "html-report",
+    htmlFile && fs.existsSync(path.resolve(htmlFile)) ? htmlFile : "",
   );
 
   process.exit(result.status ?? 1);
