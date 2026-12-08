@@ -250,13 +250,13 @@ test("Anti-drift Rule ID & Pro Pack integrity: 100% real catalog Rule IDs, zero 
   }
 });
 
-test("Zero sebastienborne42 or broken VS Marketplace 404 references in core repo files", () => {
+test("Zero sebastienborne42 or broken legacy VS Marketplace references in core repo files", () => {
   for (const rel of ["package.json", "README.md", "action.yml", "CONTRIBUTING.md", "SECURITY.md"]) {
     const content = fs.readFileSync(path.join(ROOT, rel), "utf8");
     assert.ok(!content.includes("sebastienborne42"), `${rel} must not contain sebastienborne42`);
     assert.ok(
-      !content.includes("marketplace.visualstudio.com"),
-      `${rel} must not contain broken 404 VS Marketplace URL`,
+      !content.includes("itemName=sebastienborne42.stackguard"),
+      `${rel} must not contain broken legacy VS Marketplace publisher URL`,
     );
   }
 });

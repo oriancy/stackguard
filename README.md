@@ -4,12 +4,15 @@
 
 [![CI](https://github.com/oriancy/stackguard/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/stackguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@oriancy/stackguard?label=npm)](https://www.npmjs.com/package/@oriancy/stackguard)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
-[![Open VSX Installs: 173+](https://img.shields.io/badge/Open%20VSX%20Installs-173%2B-16a34a.svg)](https://open-vsx.org/extension/oriancy/stackguard)
+[![Open VSX Downloads](https://img.shields.io/open-vsx/dt/oriancy/stackguard?label=Open%20VSX%20Downloads)](https://open-vsx.org/extension/oriancy/stackguard)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Action%20v0.3.1-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)
 [![Rules: 74](https://img.shields.io/badge/Rules-74%20Static%20AST-0f172a.svg)](https://stackguard.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[Install on Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[Download VS Code `.vsix` (`v0.3.1`)](https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix)** · **[Unlock Pro Team — $39.20 Founding (-20%, first 25 · reg. $49)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING)** · **[Pro Solo ($29)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
+> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)** · **[npm (`@oriancy/stackguard`)](https://www.npmjs.com/package/@oriancy/stackguard)** · **[Unlock Pro Team — $39.20 Founding (-20%, first 25 · reg. $49)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING)** · **[Pro Solo ($29)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
 >
 > **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · one-time license, zero subscription).
 
@@ -22,7 +25,7 @@ Verify the zero-egress guarantee yourself: open **DevTools → Network** on [sta
 | Capability | Free Core (MIT) | Pro Pack — Solo (`$29`) / Team (`$49` → `$39.20` Founding) |
 |---|---|---|
 | Browser diagnostics ([stackguard.oriancy.com](https://stackguard.oriancy.com/?s=gh-sg)) | **All 74 rules (0 upload)** | **All 74 rules (0 upload)** |
-| IDE diagnostics & Quick Fixes (`173+` Open VSX installs) | 25 critical rules | **All 74 rules + 30+ 1-click Quick Fixes** |
+| IDE diagnostics & Quick Fixes (VS Code Marketplace & Open VSX) | 25 critical rules | **All 74 rules + 30+ 1-click Quick Fixes** |
 | CLI scanning (`stackguard scan .`) | `--free` (25 critical rules, offline) | **All 74 rules + multi-repo workspace** |
 | **Executive HTML / Print-PDF Client Audit Report** (`--html-out`) | Free 25-rule preview | **Full 74-rule white-label `--client` / `--agency` PDF + SHA-256 seal** |
 | **SARIF 2.1.0 export** (GitHub Code Scanning PR gate) | 3-line browser preview | **Full CLI & CI SARIF 2.1.0 export** |
@@ -81,7 +84,20 @@ See the full interactive print-to-PDF HTML client deliverable at **[stackguard.o
 
 ## 10-Second Install & CLI Quickstart
 
-### Homebrew (macOS & Linux — Recommended)
+### npm / `npx` (Zero-Install — Recommended)
+
+```bash
+# Audit the current workspace locally (0 bytes uploaded)
+npx @oriancy/stackguard@0.3.1 scan . --free
+
+# Generate a client-ready executive HTML / Print-PDF audit report in 1 command
+npx @oriancy/stackguard@0.3.1 scan . --free --html-out audit-report.html --client "Acme Corp" --agency "Your Agency"
+
+# List all 74 built-in AST rules
+npx @oriancy/stackguard@0.3.1 --list-rules
+```
+
+### Homebrew (macOS & Linux)
 
 ```bash
 brew install oriancy/tap/stackguard
@@ -96,10 +112,11 @@ stackguard scan . --free --html-out audit-report.html --client "Acme Corp" --age
 stackguard --list-rules
 ```
 
-### IDE Extension (Cursor, Windsurf, VSCodium, VS Code)
+### IDE Extension (VS Code, Cursor, Windsurf, VSCodium)
 
-- **Cursor / Windsurf / VSCodium (Open VSX):** Install [`oriancy.stackguard`](https://open-vsx.org/extension/oriancy/stackguard) directly from the Extensions panel (`173+` installs).
-- **VS Code (1-command `.vsix` from GitHub Release `v0.3.1`):**
+- **VS Code Marketplace:** Install [`oriancy.stackguard`](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) directly from the Extensions panel or via `code --install-extension oriancy.stackguard`.
+- **Cursor / Windsurf / VSCodium (Open VSX):** Install [`oriancy.stackguard`](https://open-vsx.org/extension/oriancy/stackguard) directly from the Extensions panel.
+- **Offline `.vsix` (GitHub Release `v0.3.1`):**
   ```bash
   curl -fsSLO https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix
   code --install-extension stackguard-0.3.1.vsix
@@ -131,7 +148,7 @@ STACKGUARD_LICENSE_KEY="STKG-..." stackguard scan . \
 
 ### GitHub Action & `pre-commit`
 
-Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action dependencies):
+Use the official [GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy) (`action.yml`, Node 20 native, 0 external action dependencies):
 
 ```yaml
 - name: StackGuard Security Audit
@@ -169,6 +186,22 @@ repos:
 | **Docker Compose** (`docker-compose*.yml`, `compose*.yml`) | `DKR001`–`DKR018` | 18 | Postgres/Redis/Mongo/n8n ports exposed on `0.0.0.0` (bypassing UFW), `privileged: true`, `/var/run/docker.sock` mount, sensitive host mounts, `:latest` tags, `network_mode: host`, dangerous `cap_add`, plaintext secrets, missing `N8N_ENCRYPTION_KEY`, missing `healthcheck` / `mem_limit` / non-root `user` / `no-new-privileges` / `read_only` / log rotation (13 1-click Quick Fixes) |
 | **Caddy & Traefik** (`Caddyfile`, `*.caddy`, `traefik*.yml`, `traefik*.toml`) | `PRX001`–`PRX016` | 16 | Exposed Caddy admin API (`0.0.0.0:2019`), `auto_https off`, cleartext `:80` without HTTPS redirect, `tls_insecure_skip_verify`, missing HSTS / security headers, `file_server browse`, `debug` / `log_credentials`, Traefik `api.insecure: true`, `exposedByDefault: true`, writable `docker.sock`, TLS `< 1.2`, weak `basicAuth`, missing `rateLimit` |
 | **Total** | **`MCP` + `N8N` + `DKR` + `PRX`** | **74** | **100% deterministic TypeScript AST analysis, `< 10 ms` per file** |
+
+---
+
+## Comparisons & Hardening Guides
+
+Explore side-by-side comparisons and zero-upload hardening playbooks on [stackguard.oriancy.com](https://stackguard.oriancy.com/):
+
+### Tool Comparisons
+- [**StackGuard vs Checkov (2026)**](https://stackguard.oriancy.com/vs/checkov.html) — Structural AST coverage for Docker Compose, MCP & n8n vs traditional IaC scanning
+- [**StackGuard vs Semgrep (2026)**](https://stackguard.oriancy.com/vs/semgrep.html) — Zero-config MCP, n8n & reverse-proxy security linting vs custom SAST rules
+- [**StackGuard vs Snyk IaC (2026)**](https://stackguard.oriancy.com/vs/snyk-iac.html) — Zero-upload one-time local auditing vs cloud seat subscriptions
+
+### Hardening Guides & Checklists
+- [**Cursor `mcp.json` Security Hardening Guide**](https://stackguard.oriancy.com/guides/cursor-mcp-security.html) — Hardening `.cursor/mcp.json` against token leaks, unpinned `npx`, shell pipes & tool poisoning (`MCP001`–`MCP018`)
+- [**Claude Desktop MCP Hardening Guide**](https://stackguard.oriancy.com/guides/claude-desktop-mcp-hardening.html) — Locking down `claude_desktop_config.json` with loopback bindings, pinned packages & minimal filesystem mounts
+- [**n8n Self-Hosted Security Checklist (2026)**](https://stackguard.oriancy.com/guides/n8n-self-hosted-security-checklist.html) — Production hardening for n8n webhooks, SSRF/IMDS guards, Docker UFW bypasses & `N8N_ENCRYPTION_KEY`
 
 ---
 
