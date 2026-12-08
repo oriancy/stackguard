@@ -2,6 +2,7 @@ import * as crypto from "node:crypto";
 import * as path from "node:path";
 import { AuditResult, Severity } from "../engine/types";
 import { RULE_CATALOG } from "../rules/catalog";
+import { STACKGUARD_VERSION } from "../version";
 
 function toSarifLevel(sev: Severity): "error" | "warning" | "note" {
   if (sev === "error") return "error";
@@ -33,7 +34,7 @@ export function buildSarifReport(
   results: AuditResult[],
   options: SarifExportOptions = {},
 ): Record<string, unknown> {
-  const toolVersion = options.toolVersion ?? "0.3.0";
+  const toolVersion = options.toolVersion ?? STACKGUARD_VERSION;
   const allFindings = results.flatMap((r) => r.findings);
   const triggeredRuleIds = new Set(allFindings.map((f) => f.ruleId));
 

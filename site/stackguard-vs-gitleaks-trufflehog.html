@@ -24,7 +24,7 @@
     <meta name="twitter:title" content="StackGuard vs Gitleaks &amp; TruffleHog (2026) | StackGuard" />
     <meta
       name="twitter:description"
-      content="Honest engineering comparison: Gitleaks &amp; TruffleHog vs StackGuard v0.3.0 for MCP, n8n, Docker Compose, and reverse-proxy stacks."
+      content="Honest engineering comparison: Gitleaks &amp; TruffleHog vs StackGuard v0.3.1 for MCP, n8n, Docker Compose, and reverse-proxy stacks."
     />
     <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -61,7 +61,7 @@
       "name": "StackGuard",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, macOS, Linux, Web",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.3.1",
       "url": "https://stackguard.oriancy.com/",
       "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
     },
@@ -106,7 +106,7 @@
           "name": "Can I use StackGuard without uploading my config files or paying a monthly subscription?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The browser scanner runs all 72 rules locally with 0 bytes uploaded, the MIT IDE extension and Homebrew CLI run 100% offline, and StackGuard Pro is a one-time Polar.sh license ($39.20 Founding Team for 10 seats, reg. $49, or $29 Solo) with a 14-day no-questions-asked refund."
+            "text": "Yes. The browser scanner runs all 74 rules locally with 0 bytes uploaded, the MIT IDE extension and Homebrew CLI run 100% offline, and StackGuard Pro is a one-time Polar.sh license ($39.20 Founding Team for 10 seats, reg. $49, or $29 Solo) with a 14-day no-questions-asked refund."
           }
         }
       ]
@@ -125,7 +125,7 @@
         <nav class="top-nav" aria-label="Primary">
           <a href="/#scanner">Live Scanner</a>
           <a href="/sample-audit-report.html">Sample Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/#pricing">Pricing</a>
           <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
           <a href="/support.html">Support</a>
@@ -144,7 +144,7 @@
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo; <span>StackGuard vs Gitleaks &amp; TruffleHog</span>
       </nav>
-      <p class="kicker">Honest Engineering Comparison · v0.3.0 · December 2026</p>
+      <p class="kicker">Honest Engineering Comparison · v0.3.1 · December 2026</p>
       <h1>StackGuard vs Gitleaks &amp; TruffleHog: Secret Scanners vs AI Stack AST Linting</h1>
       <p class="lead">
         Gitleaks and TruffleHog are the gold standard for catching raw credentials in Git commits. Here is exactly where they excel, where they stay completely blind on self-hosted AI stacks, and how StackGuard fills the gap locally in &lt; 10 ms.
@@ -160,7 +160,7 @@
 
       <h2>Short Answer: Which Tool Should You Run?</h2>
       <div class="answer-capsule">
-        Use <strong>Gitleaks</strong> or <strong>TruffleHog</strong> to sweep full Git commit history and verify live leaked API tokens across 800+ SaaS providers. Pair them with <strong>StackGuard v0.3.0</strong> to catch the structural configuration bugs secret scanners cannot see: Docker Compose <code>0.0.0.0</code> ports bypassing UFW, unauthenticated n8n webhooks, <code>npx -y</code> supply-chain RCE in <code>mcp.json</code>, prompt-injection metadata, Traefik <code>api.insecure: true</code>, and missing <code>N8N_ENCRYPTION_KEY</code>—with 1-click IDE Quick Fixes and print-PDF client audit reports.
+        Use <strong>Gitleaks</strong> or <strong>TruffleHog</strong> to sweep full Git commit history and verify live leaked API tokens across 800+ SaaS providers. Pair them with <strong>StackGuard v0.3.1</strong> to catch the structural configuration bugs secret scanners cannot see: Docker Compose <code>0.0.0.0</code> ports bypassing UFW, unauthenticated n8n webhooks, <code>npx -y</code> supply-chain RCE in <code>mcp.json</code>, prompt-injection metadata, Traefik <code>api.insecure: true</code>, and missing <code>N8N_ENCRYPTION_KEY</code>—with 1-click IDE Quick Fixes and print-PDF client audit reports.
       </div>
 
       <h2>Side-by-Side Comparison (2026)</h2>
@@ -171,7 +171,7 @@
               <th>Capability</th>
               <th>Gitleaks (MIT)</th>
               <th>TruffleHog (AGPL / SaaS)</th>
-              <th>StackGuard v0.3.0 (MIT + Pro)</th>
+              <th>StackGuard v0.3.1 (MIT + Pro)</th>
             </tr>
           </thead>
           <tbody>
@@ -179,7 +179,7 @@
               <td><strong>Core Superpower</strong></td>
               <td>Blazing-fast regex &amp; entropy secret scanning across Git history &amp; pre-commit</td>
               <td>Deep Git/S3/Slack secret discovery + <strong>live active-key verification</strong></td>
-              <td><strong>Structural AST linting</strong> for <code>mcp.json</code>, n8n, Docker Compose &amp; Caddy/Traefik (72 rules)</td>
+              <td><strong>Structural AST linting</strong> for <code>mcp.json</code>, n8n, Docker Compose &amp; Caddy/Traefik (74 rules)</td>
             </tr>
             <tr>
               <td><strong>Full Git Commit History</strong></td>
@@ -197,7 +197,7 @@
               <td><strong>n8n Workflow Security (Webhooks, RCE, TLS)</strong></td>
               <td>Catches raw tokens only; misses webhook auth, <code>eval</code>, SQLi, CORS</td>
               <td>Catches raw tokens only</td>
-              <td><strong>20 dedicated n8n AST rules</strong> (<code>N8N001–N8N020</code>)</td>
+              <td><strong>22 dedicated n8n AST rules</strong> (<code>N8N001–N8N022</code>)</td>
             </tr>
             <tr>
               <td><strong>MCP Server Configs (<code>mcp.json</code>)</strong></td>
@@ -277,7 +277,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         <div>
           <strong>Audit your AI stack locally &amp; ship print-PDF client reports in 30 seconds.</strong>
           <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
-            Founding Batch (-20% off $49, first 25 licenses) · 10 seats · 72 rules · SARIF 2.1.0 + HTML/PDF reports + 4 playbooks · 14-day no-questions-asked refund.
+            Founding Batch (-20% off $49, first 25 licenses) · 10 seats · 74 rules · SARIF 2.1.0 + HTML/PDF reports + 4 playbooks · 14-day no-questions-asked refund.
           </p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -308,7 +308,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         <div class="footer-links">
           <a href="/">Home</a>
           <a href="/sample-audit-report.html">Sample PDF Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/stackguard-vs-checkov-semgrep.html">vs Checkov &amp; Semgrep</a>
           <a href="/n8n-security-audit-checklist.html">n8n Checklist</a>
           <a href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>

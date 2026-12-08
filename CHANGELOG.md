@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-08
+
+- **Secret detection accuracy (`textUtils.ts`):** Ordered Anthropic API key matching (`sk-ant-...`) ahead of OpenAI (`sk-...`) so Anthropic keys are accurately labeled `Anthropic API key` rather than `OpenAI API key`.
+- **Hardened Cloud IMDS / SSRF detection (`N8N021`):** Explicitly covers IPv6-mapped IPv4 IMDS (`::ffff:169.254.169.254`, `::ffff:a9fe:a9fe`), AWS IPv6 IMDS (`fd00:ec2::254`), AWS ECS task metadata (`169.254.170.2`), and GCP metadata (`metadata.google.internal`), with zero ReDoS and zero false positives on `$env` references.
+- **CLI summary transparency (`+N Pro checks available`):** When more than 5 Pro rules are suppressed, explicitly displays `(+M more)` (and `across K rules:` when rules repeat across occurrences) so the count and displayed rule list always match.
+- **Site, Catalog & Docs parity (`74` rules everywhere):** Documented `N8N021` and `N8N022` across `rules.html`, `n8n-workflow-security-audit.html`, `n8n-security-audit-checklist.html`, `llms.txt`, `llms-full.txt`, and all site pages (`74` total / `22` n8n rules).
+
 ## 0.3.0 — 2026-12-08
 
 - **Engine (72 → 74 AST rules):** Added n8n SSRF & Cloud IMDS rules (`N8N021` for `169.254.169.254` / `metadata.google.internal` / `100.100.100.200` / `file://` and `N8N022` for unrestricted dynamic HTTP Request URLs) plus modern AI/SaaS secret detectors (Supabase `sbp_`/`sb_secret_`, Groq `gsk_`, HuggingFace `hf_`, n8n API `n8n_api_`, Perplexity `pplx-`, Resend `re_`, Telegram Bot).

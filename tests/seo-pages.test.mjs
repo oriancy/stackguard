@@ -36,7 +36,10 @@ function assertDedicatedScannerPage({ file, canonical, category, expectedCount, 
   assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${file} canonical mismatch`);
   assert.ok(html.includes(`data-default-sample="${defaultSample}"`), `${file} must preset default sample ${defaultSample}`);
   assert.ok(html.includes(`data-default-mode="${category}"`), `${file} must preset default mode ${category}`);
-  assert.ok(html.includes('href="/downloads/stackguard-0.2.0.vsix"'), `${file} must link to .vsix 0.2.0`);
+  assert.ok(
+    html.includes('href="https://github.com/oriancy/stackguard/releases/latest"'),
+    `${file} must link to GitHub latest .vsix release`,
+  );
   assert.ok(html.includes(POLAR_SOLO), `${file} must include Polar Solo $29 link`);
   assert.ok(html.includes(POLAR_TEAM), `${file} must include Polar Team $49 link`);
   assert.ok(html.includes('<script defer src="/scanner-bundle.js"></script>'), `${file} must load scanner-bundle.js`);
@@ -88,12 +91,12 @@ test("MCP dedicated SEO page renders exact 18 real MCP rules, valid JSON-LD, and
   });
 });
 
-test("n8n dedicated SEO page renders exact 20 real n8n rules, valid JSON-LD, and StackBlueprint cross-link", () => {
+test("n8n dedicated SEO page renders exact 22 real n8n rules, valid JSON-LD, and StackBlueprint cross-link", () => {
   assertDedicatedScannerPage({
     file: "n8n-workflow-security-audit.html",
     canonical: "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
     category: "n8n",
-    expectedCount: 20,
+    expectedCount: 22,
     extraLinks: ["https://stackblueprint.oriancy.com/", "https://oriancy.com/"],
   });
 });
@@ -119,7 +122,7 @@ test("Caddy & Traefik dedicated SEO page renders exact 16 real PRX rules, valid 
   });
 });
 
-test("Union of 4 dedicated scanner pages matches all 72 real RULE_CATALOG rules with 0 invented rules", () => {
+test("Union of 4 dedicated scanner pages matches all 74 real RULE_CATALOG rules with 0 invented rules", () => {
   const api = loadScannerApi();
   const files = [
     "mcp-security-scanner.html",
@@ -131,8 +134,8 @@ test("Union of 4 dedicated scanner pages matches all 72 real RULE_CATALOG rules 
     extractRuleRowIds(fs.readFileSync(path.join(SITE_DIR, f), "utf8")),
   );
   const catalogIds = Array.from(api.RULE_CATALOG, (r) => r.id);
-  assert.equal(allRendered.length, 72);
-  assert.equal(new Set(allRendered).size, 72);
+  assert.equal(allRendered.length, 74);
+  assert.equal(new Set(allRendered).size, 74);
   assert.deepEqual([...allRendered].sort(), [...catalogIds].sort());
 });
 
@@ -177,7 +180,7 @@ test("All site HTML pages contain 0 personal street address and 0 leaked secrets
   }
 });
 
-test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 Proxy), 4 scanners, .vsix, Polar Pro, and 0 secrets/street", () => {
+test("site/llms.txt documents all 74 exact rules (18 MCP, 22 n8n, 18 Docker, 16 Proxy), 4 scanners, .vsix, Polar Pro, and 0 secrets/street", () => {
   const api = loadScannerApi();
   const llmsPath = path.join(SITE_DIR, "llms.txt");
   assert.equal(fs.existsSync(llmsPath), true, "Missing site/llms.txt");
@@ -191,7 +194,8 @@ test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 
     "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
     "https://stackguard.oriancy.com/docker-compose-security-checker.html",
     "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
-    "https://stackguard.oriancy.com/downloads/stackguard-0.2.2.vsix",
+    "https://github.com/oriancy/stackguard/releases/latest",
+    "https://open-vsx.org/extension/oriancy/stackguard",
     POLAR_SOLO,
     POLAR_TEAM,
     "$29",
@@ -206,8 +210,8 @@ test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 
   }
 
   const bulletIds = [...llms.matchAll(/^- `((?:MCP|N8N|DKR|PRX)\d{3})`/gm)].map((m) => m[1]);
-  assert.equal(bulletIds.length, 72, "site/llms.txt must list exactly 72 rule bullets");
-  assert.equal(new Set(bulletIds).size, 72, "site/llms.txt rule bullets must be unique");
+  assert.equal(bulletIds.length, 74, "site/llms.txt must list exactly 74 rule bullets");
+  assert.equal(new Set(bulletIds).size, 74, "site/llms.txt rule bullets must be unique");
   assert.deepEqual([...bulletIds].sort(), Array.from(api.RULE_CATALOG, (r) => r.id).sort());
   const counts = {
     mcp: bulletIds.filter((id) => id.startsWith("MCP")).length,
@@ -215,7 +219,7 @@ test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 
     docker: bulletIds.filter((id) => id.startsWith("DKR")).length,
     proxy: bulletIds.filter((id) => id.startsWith("PRX")).length,
   };
-  assert.deepEqual(counts, { mcp: 18, n8n: 20, docker: 18, proxy: 16 });
+  assert.deepEqual(counts, { mcp: 18, n8n: 22, docker: 18, proxy: 16 });
 
   assert.doesNotMatch(llms, /\b\d{1,4}\s+(?:rue|avenue|boulevard|all[ée]e|impasse|chemin)\b/i);
   assert.doesNotMatch(llms, /\b(?:sk-(?:proj|live|ant)-[A-Za-z0-9_-]{16,}|polar_oat_[A-Za-z0-9_-]{10,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})\b/);

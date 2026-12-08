@@ -76,7 +76,7 @@ function isLocalHttpUrl(u: string): boolean {
 }
 
 const IMDS_OR_SSRF_TARGET_RE =
-  /(?:169\.254\.169\.254|169\.254\.170\.2|metadata\.google\.internal|metadata\.goog|100\.100\.100\.200|fd00:ec2::254|metadata\.azure\.internal|\b(?:file|gopher|dict):\/\/)/i;
+  /(?:::ffff:169\.254\.169\.254|::ffff:a9fe:a9fe|169\.254\.169\.254|169\.254\.170\.2|fd00:ec2::254|metadata\.google\.internal|metadata\.goog|100\.100\.100\.200|metadata\.azure\.internal|\b(?:file|gopher|dict):\/\/)/i;
 
 function isUnrestrictedDynamicHttpUrl(rawUrl: string): boolean {
   const exprUrl = rawUrl.trim().replace(/^=/, "").trim();

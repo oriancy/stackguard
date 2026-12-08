@@ -36,7 +36,7 @@ test("StackGuard index.html includes 20s ungated demo, Trust Block Option B, and
   assert.ok(trustHtml.includes("0 Network Calls"), "trust block must state 0 Network Calls");
   assert.ok(trustHtml.includes("Polar.sh Merchant of Record"), "trust block must state Polar.sh MoR");
   assert.ok(trustHtml.includes("14-day refund"), "trust block must state 14-day refund");
-  assert.ok(trustHtml.includes("185+"), "trust block must include 185+ installs");
+  assert.ok(trustHtml.includes("173+"), "trust block must include verified 173+ Open VSX installs");
   assert.ok(!trustHtml.includes("<img"), "Option B trust block must contain 0 personal photos");
 
   const sampleMatch = html.match(/<section id="sample-audit"[\s\S]*?<\/section>/);
@@ -69,7 +69,7 @@ test("StackGuard scanner-ui.js propagates validated ?discount_code=FOUNDING stri
       setAttribute(k, v) { if (k === "href") this.href = v; },
     },
     {
-      href: "https://github.com/sebastienborne42/stackguard",
+      href: "https://github.com/oriancy/stackguard",
       getAttribute(k) { return k === "href" ? this.href : null; },
       setAttribute(k, v) { if (k === "href") this.href = v; },
     },
@@ -108,7 +108,7 @@ test("StackGuard scanner-ui.js propagates validated ?discount_code=FOUNDING stri
   );
   assert.equal(
     fakeLinks[2].href,
-    "https://github.com/sebastienborne42/stackguard",
+    "https://github.com/oriancy/stackguard",
     "Non-Polar links must never be rewritten",
   );
 });

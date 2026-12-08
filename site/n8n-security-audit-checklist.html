@@ -61,7 +61,7 @@
       "name": "StackGuard",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, macOS, Linux, Web",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.3.1",
       "url": "https://stackguard.oriancy.com/",
       "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
     },
@@ -106,7 +106,7 @@
           "name": "How can I audit my n8n workflows and docker-compose.yml without uploading secrets?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Use StackGuard's 0-upload browser scanner at stackguard.oriancy.com/n8n-workflow-security-audit.html or run 'brew install oriancy/tap/stackguard && stackguard scan .' locally. All 72 AST rules execute on-device with 0 bytes transmitted."
+            "text": "Use StackGuard's 0-upload browser scanner at stackguard.oriancy.com/n8n-workflow-security-audit.html or run 'brew install oriancy/tap/stackguard && stackguard scan .' locally. All 74 AST rules execute on-device with 0 bytes transmitted."
           }
         }
       ]
@@ -125,7 +125,7 @@
         <nav class="top-nav" aria-label="Primary">
           <a href="/#scanner">Live Scanner</a>
           <a href="/sample-audit-report.html">Sample Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/n8n-workflow-security-audit.html">n8n Scanner</a>
           <a href="/#pricing">Pricing</a>
           <a href="/support.html">Support</a>
@@ -144,7 +144,7 @@
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo; <span>n8n Security Audit Checklist (2026)</span>
       </nav>
-      <p class="kicker">Production Hardening Checklist · v0.3.0 · December 2026</p>
+      <p class="kicker">Production Hardening Checklist · v0.3.1 · December 2026</p>
       <h1>Self-Hosted n8n Security Audit Checklist (2026 Production)</h1>
       <p class="lead">
         Six critical failure modes we see repeatedly in real self-hosted n8n + Docker Compose + Caddy/Traefik deployments—with exact verification commands, hardened configs, and automated local AST checks.
@@ -194,12 +194,12 @@ ss -tulpn | grep -E ":(5432|5678|6379)\b"</pre>
 
       <article class="checklist-item">
         <div class="checklist-item-head">
-          <span class="checklist-badge">3 · N8N004 / N8N010</span>
+          <span class="checklist-badge">3 · N8N021 / N8N022 / N8N004</span>
           <span class="checklist-sev checklist-sev-crit">CRITICAL</span>
           <strong>Block SSRF / Cloud IMDS (<code>169.254.169.254</code>) &amp; TLS Bypass</strong>
         </div>
         <p>
-          Workflows that accept webhook payloads and pass <code>={{ $json.targetUrl }}</code> directly into an HTTP Request node turn your n8n container into an internal SSRF pivot against cloud metadata (<code>169.254.169.254</code>, <code>metadata.google.internal</code>) or internal admin APIs. Allowlist target hostnames explicitly, keep <code>allowUnauthorizedCerts: false</code> (<code>N8N004</code>), and never interpolate <code>$env</code> secrets into URL query strings (<code>N8N010</code>).
+          Workflows that accept webhook payloads and pass <code>={{ $json.targetUrl }}</code> directly into an HTTP Request node (<code>N8N022</code>) turn your n8n container into an internal SSRF pivot against cloud metadata (<code>169.254.169.254</code>, <code>169.254.170.2</code>, <code>fd00:ec2::254</code>, <code>::ffff:169.254.169.254</code>, <code>metadata.google.internal</code> — blocked by <code>N8N021</code>) or internal admin APIs. Allowlist target hostnames explicitly, keep <code>allowUnauthorizedCerts: false</code> (<code>N8N004</code>), and never interpolate <code>$env</code> secrets into URL query strings (<code>N8N010</code>).
         </p>
       </article>
 
@@ -241,7 +241,7 @@ ss -tulpn | grep -E ":(5432|5678|6379)\b"</pre>
       <pre class="code-block"># Audit n8n workflows + docker-compose.yml + Caddyfile/traefik.yml in 1 command
 brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error</pre>
       <p>
-        Need to hand over proof of compliance to an SMB client? <a href="/sample-audit-report.html">Inspect our sample print-PDF client audit report</a> generated directly by StackGuard Pro v0.3.0.
+        Need to hand over proof of compliance to an SMB client? <a href="/sample-audit-report.html">Inspect our sample print-PDF client audit report</a> generated directly by StackGuard Pro v0.3.1.
       </p>
 
       <h2>Frequently Asked Questions</h2>
@@ -256,7 +256,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         </div>
         <div class="faq-item">
           <h3>How does StackGuard compare to standalone n8n scanners like Audit8n?</h3>
-          <p>Standalone scripts only inspect workflow JSONs. StackGuard audits all 4 production layers together—<code>*.n8n.json</code> (20 rules), <code>docker-compose.yml</code> (18 rules), <code>Caddyfile</code>/<code>traefik.yml</code> (16 rules), and <code>mcp.json</code> (18 rules)—locally in browser, IDE, and CI with print-PDF client reports.</p>
+          <p>Standalone scripts only inspect workflow JSONs. StackGuard audits all 4 production layers together—<code>*.n8n.json</code> (22 rules), <code>docker-compose.yml</code> (18 rules), <code>Caddyfile</code>/<code>traefik.yml</code> (16 rules), and <code>mcp.json</code> (18 rules)—locally in browser, IDE, and CI with print-PDF client reports.</p>
         </div>
       </div>
 
@@ -264,7 +264,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         <div>
           <strong>Running an n8n / AI automation agency? Hand clients a print-PDF audit dossier.</strong>
           <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
-            StackGuard Pro Team — <strong>$39.20 Founding (-20% off $49)</strong> · 10 seats · 72 rules · HTML/PDF client reports + 4 playbooks · 14-day no-questions-asked refund.
+            StackGuard Pro Team — <strong>$39.20 Founding (-20% off $49)</strong> · 10 seats · 74 rules · HTML/PDF client reports + 4 playbooks · 14-day no-questions-asked refund.
           </p>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -277,7 +277,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
       <div class="cross-links">
         <strong>Related n8n &amp; Docker Hardening Guides</strong>
         <div class="cross-links-row">
-          <a href="/n8n-workflow-security-audit.html">Dedicated n8n Browser Scanner (20 Rules)</a>
+          <a href="/n8n-workflow-security-audit.html">Dedicated n8n Browser Scanner (22 Rules)</a>
           <a href="/fix-n8n-unauthenticated-webhooks.html">Fix Unauthenticated n8n Webhooks (N8N001–N8N006)</a>
           <a href="/fix-docker-compose-exposed-ports.html">Fix Docker Compose UFW Bypass (DKR001–DKR006)</a>
           <a href="/caddy-traefik-hardening.html">Caddyfile &amp; Traefik Hardening Linter</a>
@@ -295,7 +295,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         <div class="footer-links">
           <a href="/">Home</a>
           <a href="/sample-audit-report.html">Sample PDF Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/n8n-workflow-security-audit.html">n8n Scanner</a>
           <a href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>
           <a href="/stackguard-vs-gitleaks-trufflehog.html">vs Gitleaks</a>

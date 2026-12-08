@@ -218,8 +218,17 @@ function formatText(results: AuditResult[], baseDir: string, proEnabled: boolean
   }
   lines.push(`\nSummary: ${results.length} file(s) audited, ${total} finding(s).`);
   if (!proEnabled && totalSuppressedPro > 0) {
-    const sampleIds = [...suppressedIds].sort().slice(0, 5);
-    const idSuffix = sampleIds.length > 0 ? ` (${sampleIds.join(", ")}${suppressedIds.size > 5 ? ", ..." : ""})` : "";
+    const allIds = [...suppressedIds].sort();
+    const sampleIds = allIds.slice(0, 5);
+    const remaining = allIds.length - sampleIds.length;
+    let idSuffix = "";
+    if (sampleIds.length > 0) {
+      const listText = `${sampleIds.join(", ")}${remaining > 0 ? `, +${remaining} more` : ""}`;
+      idSuffix =
+        totalSuppressedPro !== allIds.length
+          ? ` (across ${allIds.length} rules: ${listText})`
+          : ` (${listText})`;
+    }
     lines.push(
       `+${totalSuppressedPro} Pro checks available${idSuffix} — unlock all ${RULE_CATALOG.length} rules: https://stackguard.oriancy.com/?s=cli&discount_code=FOUNDING#pricing`,
     );

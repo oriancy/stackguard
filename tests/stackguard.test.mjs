@@ -876,7 +876,7 @@ http:
 test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid SHA-256 seal", () => {
   const res = sg.auditContent("/workspace/traefik.yml", "api:\n  insecure: true\n", { proEnabled: true });
   const sarif = sg.buildSarifReport([res], { baseDir: "/workspace" });
-  assert.equal(sarif.runs[0].tool.driver.version, "0.3.0");
+  assert.equal(sarif.runs[0].tool.driver.version, "0.3.1");
   assert.ok(sarif.runs[0].results.some((r) => r.ruleId === "PRX009"));
 
   const report = sg.buildComplianceMarkdownReport([res], {
@@ -885,7 +885,7 @@ test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid S
     generatedAt: "2026-12-06T18:00:00.000Z",
   });
   assert.ok(report.markdown.includes("PRX009"));
-  assert.ok(report.markdown.includes("StackGuard v0.3.0"));
+  assert.ok(report.markdown.includes("StackGuard v0.3.1"));
   assert.match(report.sha256, /^[0-9a-f]{64}$/);
 });
 
@@ -1064,4 +1064,66 @@ test("v0.3.0 buildHtmlAuditReport generates executive print-PDF HTML with client
   assert.ok(!out.html.includes("radial-gradient"), "matte DA: zero radial-gradient glow");
   assert.ok(!out.html.includes("drop-shadow("), "matte DA: zero neon drop-shadow");
   assert.ok(!out.html.includes("<script"), "zero inline JS for strict CSP compatibility");
+});
+
+// ===========================================================================
+// 13. V0.3.1: ANTHROPIC KEY LABELING & HARDENED IMDS SSRF VARIANTS
+// ===========================================================================
+test("v0.3.1 secret detector labels sk-ant-* keys as Anthropic API key (never OpenAI API key)", () => {
+  const anthropicKey = ["sk", "ant", "api03", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"].join("-");
+  const openaiKey = ["sk", "proj", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"].join("-");
+  const legacyOpenaiKey = ["sk", "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"].join("-");
+
+  assert.equal(sg.detectHardcodedSecret(anthropicKey, "API_KEY"), "Anthropic API key");
+  assert.equal(sg.detectHardcodedSecret(openaiKey, "API_KEY"), "OpenAI API key");
+  assert.equal(sg.detectHardcodedSecret(legacyOpenaiKey, "API_KEY"), "OpenAI API key");
+});
+
+test("v0.3.1 N8N021 catches AWS IPv6 IMDS, IPv4-mapped IPv6 IMDS, ECS task metadata, and GCP metadata with zero false positives on $env", () => {
+  const wf = JSON.stringify({
+    settings: { errorWorkflow: "err", executionTimeout: 120 },
+    connections: {},
+    nodes: [
+      {
+        id: "1",
+        name: "AWS IPv6 IMDS",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "http://[fd00:ec2::254]/latest/meta-data/", options: { timeout: 5000 } },
+      },
+      {
+        id: "2",
+        name: "IPv4-mapped IPv6 IMDS",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "http://[::ffff:169.254.169.254]/latest/meta-data/", options: { timeout: 5000 } },
+      },
+      {
+        id: "3",
+        name: "GCP Metadata",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "http://metadata.google.internal/computeMetadata/v1/", options: { timeout: 5000 } },
+      },
+      {
+        id: "4",
+        name: "ECS Task Metadata",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "http://169.254.170.2/v2/credentials", options: { timeout: 5000 } },
+      },
+      {
+        id: "5",
+        name: "Safe Env URL",
+        type: "n8n-nodes-base.httpRequest",
+        retryOnFail: true,
+        parameters: { url: "={{ $env.WEBHOOK_TARGET_URL }}", options: { timeout: 5000 } },
+      },
+    ],
+  });
+  const res = sg.auditContent("imds-hardened.n8n.json", wf, { proEnabled: true });
+  const n21 = res.findings.filter((f) => f.ruleId === "N8N021");
+  const n22 = res.findings.filter((f) => f.ruleId === "N8N022");
+  assert.equal(n21.length, 4, `Expected all 4 IMDS targets to trigger N8N021, got ${n21.length}`);
+  assert.equal(n22.length, 0, "Safe $env URL must not trigger N8N022 or N8N021");
 });

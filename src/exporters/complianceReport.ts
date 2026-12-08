@@ -1,6 +1,7 @@
 import * as crypto from "node:crypto";
 import * as path from "node:path";
 import { AuditResult } from "../engine/types";
+import { STACKGUARD_VERSION } from "../version";
 
 export interface ComplianceReportOptions {
   workspaceName?: string;
@@ -28,7 +29,7 @@ export function buildComplianceMarkdownReport(
   options: ComplianceReportOptions = {},
 ): ComplianceReportOutput {
   const generatedAt = options.generatedAt ?? new Date().toISOString();
-  const toolVersion = options.toolVersion ?? "0.3.0";
+  const toolVersion = options.toolVersion ?? STACKGUARD_VERSION;
   const workspaceName = options.workspaceName ?? "Workspace";
 
   const findings = results.flatMap((r) => r.findings);

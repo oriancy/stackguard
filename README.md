@@ -9,7 +9,7 @@
 [![Rules: 74](https://img.shields.io/badge/Rules-74%20Static%20AST-0f172a.svg)](https://stackguard.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[Install on Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[Download VS Code `.vsix` (`v0.3.0`)](https://github.com/oriancy/stackguard/releases/download/v0.3.0/stackguard-0.3.0.vsix)** · **[Unlock Pro Team — $39.20 Founding (-20%, first 25 · reg. $49)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING)** · **[Pro Solo ($29)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
+> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[Install on Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[Download VS Code `.vsix` (`v0.3.1`)](https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix)** · **[Unlock Pro Team — $39.20 Founding (-20%, first 25 · reg. $49)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING)** · **[Pro Solo ($29)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
 >
 > **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · one-time license, zero subscription).
 
@@ -44,7 +44,7 @@ See the full interactive print-to-PDF HTML client deliverable at **[stackguard.o
   "version": "2.1.0",
   "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
   "runs": [{
-    "tool": { "driver": { "name": "StackGuard", "version": "0.3.0" } },
+    "tool": { "driver": { "name": "StackGuard", "version": "0.3.1" } },
     "results": [
       {
         "ruleId": "MCP001",
@@ -67,7 +67,7 @@ See the full interactive print-to-PDF HTML client deliverable at **[stackguard.o
 
 ```markdown
 # StackGuard Executive Fix Plan — demo-ai-stack (Score: 42/100 · HIGH RISK)
-- Generated locally by StackGuard v0.3.0 (0 bytes uploaded) · Integrity SHA-256: e3b0c44298fc...
+- Generated locally by StackGuard v0.3.1 (0 bytes uploaded) · Integrity SHA-256: e3b0c44298fc...
 | Priority | Rule | File:Line | Compliance | 1-Step Remediation |
 | --- | --- | --- | --- | --- |
 | P0 | `MCP001` | `.cursor/mcp.json:7` | CWE-798 · SOC 2 CC6.1 | Replace secret literal with `${input:OPENAI_API_KEY}` and rotate key |
@@ -99,10 +99,10 @@ stackguard --list-rules
 ### IDE Extension (Cursor, Windsurf, VSCodium, VS Code)
 
 - **Cursor / Windsurf / VSCodium (Open VSX):** Install [`oriancy.stackguard`](https://open-vsx.org/extension/oriancy/stackguard) directly from the Extensions panel (`173+` installs).
-- **VS Code (1-command `.vsix` from GitHub Release `v0.3.0`):**
+- **VS Code (1-command `.vsix` from GitHub Release `v0.3.1`):**
   ```bash
-  curl -fsSLO https://github.com/oriancy/stackguard/releases/download/v0.3.0/stackguard-0.3.0.vsix
-  code --install-extension stackguard-0.3.0.vsix
+  curl -fsSLO https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix
+  code --install-extension stackguard-0.3.1.vsix
   ```
 
 ### From Source (Node.js `>= 20`)
@@ -135,7 +135,7 @@ Use the built-in `action.yml` in any workflow (Node 20 native, 0 external action
 
 ```yaml
 - name: StackGuard Security Audit
-  uses: oriancy/stackguard@v0.3.0 # pin to full 40-char commit SHA in production
+  uses: oriancy/stackguard@v0.3.1 # pin to full 40-char commit SHA in production
   with:
     path: "."
     fail-on: "error"
@@ -153,7 +153,7 @@ Or enable shift-left scanning via `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/oriancy/stackguard
-    rev: v0.3.0
+    rev: v0.3.1
     hooks:
       - id: stackguard
 ```

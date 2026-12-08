@@ -14,11 +14,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(ROOT, "dist", "cli.js");
 
-test("stackguard-cli --version and --help report dynamic package.json version 0.3.0", () => {
+test("stackguard-cli --version and --help report dynamic package.json version 0.3.1", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const ver = execFileSync(process.execPath, [CLI, "--version"], { encoding: "utf8" }).trim();
   assert.equal(ver, pkg.version);
-  assert.equal(ver, "0.3.0");
+  assert.equal(ver, "0.3.1");
 
   const help = execFileSync(process.execPath, [CLI, "--help"], { encoding: "utf8" });
   assert.ok(help.includes(`StackGuard CLI v${pkg.version}`), "help includes dynamic version");
@@ -163,6 +163,22 @@ test("stackguard-cli supports 'scan' subcommand, --html-out with --client/--agen
     );
     assert.equal(run.status, 0, `stackguard scan must not exit 2 (stderr: ${run.stderr})`);
     assert.match(run.stdout, /\+\d+ Pro checks available/, "CLI must surface suppressedProCount cleanly");
+    const proLine = run.stdout.split("\n").find((l) => l.includes("Pro checks available")) || "";
+    const countMatch = proLine.match(/^\+(\d+) Pro checks available \(([^)]+)\)/);
+    assert.ok(countMatch, `Expected consistent +N Pro checks available (...) line, got: ${proLine}`);
+    const totalPro = Number(countMatch[1]);
+    const inner = countMatch[2];
+    const shownIds = (inner.match(/\b(?:MCP|N8N|DKR|PRX)\d{3}\b/g) || []).length;
+    const moreMatch = inner.match(/\+(\d+) more/);
+    const moreCount = moreMatch ? Number(moreMatch[1]) : 0;
+    const acrossMatch = inner.match(/^across (\d+) rules:/);
+    const expectedUnique = acrossMatch ? Number(acrossMatch[1]) : totalPro;
+    assert.equal(
+      shownIds + moreCount,
+      expectedUnique,
+      `Displayed IDs (${shownIds}) + more (${moreCount}) must equal unique suppressed rules (${expectedUnique}) in: ${proLine}`,
+    );
+    assert.ok(!inner.includes("..."), "CLI must display (+M more) instead of ambiguous ellipsis '...'");
     assert.ok(fs.existsSync(htmlOut), "--html-out must write HTML executive report");
     const html = fs.readFileSync(htmlOut, "utf8");
     assert.ok(html.includes("Acme Robotics"), "HTML report includes --client value");

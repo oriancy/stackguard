@@ -3,16 +3,16 @@
   <channel>
     <title>StackGuard — MCP, n8n, Docker &amp; Reverse Proxy Security</title>
     <link>https://stackguard.oriancy.com/</link>
-    <description>72 local static security rules (MCP001–PRX016), remediation guides, and comparisons for self-hosted AI stacks.</description>
+    <description>74 local static security rules (MCP001–PRX016), remediation guides, and comparisons for self-hosted AI stacks.</description>
     <language>en-us</language>
     <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://stackguard.oriancy.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Sample Security Audit Report (Print-PDF) | StackGuard v0.3.0</title>
+      <title>Sample Security Audit Report (Print-PDF) | StackGuard v0.3.1</title>
       <link>https://stackguard.oriancy.com/sample-audit-report.html</link>
       <guid isPermaLink="true">https://stackguard.oriancy.com/sample-audit-report.html</guid>
       <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
-      <description>Inspect a real executive print-PDF HTML security audit dossier generated locally by StackGuard Pro v0.3.0 for n8n, Docker Compose, MCP, and Caddyfile stacks (zero email required).</description>
+      <description>Inspect a real executive print-PDF HTML security audit dossier generated locally by StackGuard Pro v0.3.1 for n8n, Docker Compose, MCP, and Caddyfile stacks (zero email required).</description>
     </item>
     <item>
       <title>StackGuard vs Gitleaks &amp; TruffleHog (2026) | StackGuard</title>
@@ -89,7 +89,7 @@
       <link>https://stackguard.oriancy.com/</link>
       <guid isPermaLink="true">https://stackguard.oriancy.com/</guid>
       <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
-      <description>100% local, 0-upload security linter for mcp.json, n8n, Docker Compose, Caddy &amp; Traefik. 72 static AST rules, IDE Quick Fixes &amp; Pro SARIF packs from $29.</description>
+      <description>100% local, 0-upload security linter for mcp.json, n8n, Docker Compose, Caddy &amp; Traefik. 74 static AST rules, IDE Quick Fixes &amp; Pro SARIF packs from $29.</description>
     </item>
     <item>
       <title>Free MCP Config Security Scanner (mcp.json) — 18 Automated Local Checks | StackGuard</title>
@@ -99,18 +99,18 @@
       <description>Audit mcp.json, .cursor/mcp.json, .vscode/mcp.json, and claude_desktop_config.json locally in your browser. 18 real AST security rules for hardcoded API keys, unpinned npx, 0.0.0.0 bindings, and prompt injection. 0 bytes uploaded.</description>
     </item>
     <item>
-      <title>Free n8n Workflow Security Auditor (*.n8n.json) — 20 Automated Checks, 0 Upload | StackGuard</title>
+      <title>Free n8n Workflow Security Auditor (*.n8n.json) — 22 Automated Checks, 0 Upload | StackGuard</title>
       <link>https://stackguard.oriancy.com/n8n-workflow-security-audit.html</link>
       <guid isPermaLink="true">https://stackguard.oriancy.com/n8n-workflow-security-audit.html</guid>
       <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
-      <description>Audit exported n8n workflow JSON files locally in your browser with 20 static security and reliability rules. Catch unauthenticated webhooks, command/SQL injection, hardcoded tokens, TLS bypass, and missing errorWorkflow. 0 bytes uploaded.</description>
+      <description>Audit exported n8n workflow JSON files locally in your browser with 22 static security and reliability rules. Catch unauthenticated webhooks, command/SQL injection, hardcoded tokens, TLS bypass, and missing errorWorkflow. 0 bytes uploaded.</description>
     </item>
     <item>
-      <title>StackGuard 72 Security Rules Catalog (MCP001–PRX016) | StackGuard</title>
+      <title>StackGuard 74 Security Rules Catalog (MCP001–PRX016) | StackGuard</title>
       <link>https://stackguard.oriancy.com/rules.html</link>
       <guid isPermaLink="true">https://stackguard.oriancy.com/rules.html</guid>
       <pubDate>Mon, 07 Dec 2026 19:00:00 +0000</pubDate>
-      <description>Complete searchable reference of all 72 deterministic StackGuard static security rules for mcp.json, n8n, Docker Compose, Caddy &amp; Traefik with CWE, SOC 2, ISO 27001 &amp; DORA mappings.</description>
+      <description>Complete searchable reference of all 74 deterministic StackGuard static security rules for mcp.json, n8n, Docker Compose, Caddy &amp; Traefik with CWE, SOC 2, ISO 27001 &amp; DORA mappings.</description>
     </item>
     <item>
       <title>StackGuard vs mcp-scan &amp; Trivy (2026): Honest MCP, n8n &amp; Docker Security Comparison</title>

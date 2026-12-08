@@ -246,7 +246,7 @@
           tool: {
             driver: {
               name: "StackGuard",
-              version: "0.3.0",
+              version: "0.3.1",
               informationUri: "https://stackguard.oriancy.com/"
             }
           },
@@ -296,7 +296,7 @@
     }
     var lines = [
       "# StackGuard Compliance & Security Audit Report — " + report.virtualFile + " (" + String(report.targetType).toUpperCase() + ")",
-      "- Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings + " | Engine: StackGuard Pro v0.3.0 (0 bytes egress)",
+      "- Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings + " | Engine: StackGuard Pro v0.3.1 (0 bytes egress)",
       "- Controls Mapped: SOC 2 (" + (Object.keys(soc2Set).sort().join(", ") || "PASS") + ") · ISO 27001 (" + (Object.keys(isoSet).sort().join(", ") || "PASS") + ") · DORA (" + (Object.keys(doraSet).sort().join(", ") || "PASS") + ")",
       "",
       "## Findings & Remediation",
@@ -323,7 +323,7 @@
 
   function buildCiGatePreview() {
     return [
-      "# Included in StackGuard Pro Pack v0.3.0: ci/github-actions-stackguard-sarif.yml",
+      "# Included in StackGuard Pro Pack v0.3.1: ci/github-actions-stackguard-sarif.yml",
       "# 100% SHA-pinned · RunnerProof 100/100 (0 findings) · 1 single Polar validation per run",
       "name: StackGuard Security Gate (SARIF 2.1.0)",
       "on:",
@@ -592,7 +592,7 @@
         "| High | " + report.counts.HIGH + " | " + (report.counts.HIGH > 0 && report.counts.CRITICAL === 0 ? topFinding : "—") + " |",
         "| Medium / Low | " + (report.counts.MEDIUM + report.counts.LOW) + " | " + report.ruleCountEvaluated + " static rules evaluated locally |",
         "",
-        "*Audited 100% locally (0 bytes uploaded) with [StackGuard](https://stackguard.oriancy.com?utm_source=pr_comment) · [Full 72-Rule Catalog](https://stackguard.oriancy.com/rules.html)*"
+        "*Audited 100% locally (0 bytes uploaded) with [StackGuard](https://stackguard.oriancy.com?utm_source=pr_comment) · [Full 74-Rule Catalog](https://stackguard.oriancy.com/rules.html)*"
       ].join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(md).then(function () {

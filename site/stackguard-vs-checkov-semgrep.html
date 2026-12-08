@@ -15,7 +15,7 @@
     <meta property="og:title" content="StackGuard vs Checkov &amp; Semgrep (2026) | StackGuard" />
     <meta
       property="og:description"
-      content="Honest comparison of Checkov, Semgrep, and StackGuard v0.3.0: cloud IaC &amp; source SAST vs 0-upload 50 ms local auditing for Docker, n8n, MCP &amp; Caddy."
+      content="Honest comparison of Checkov, Semgrep, and StackGuard v0.3.1: cloud IaC &amp; source SAST vs 0-upload 50 ms local auditing for Docker, n8n, MCP &amp; Caddy."
     />
     <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -37,7 +37,7 @@
     {
       "@type": "TechArticle",
       "headline": "StackGuard vs Checkov & Semgrep (2026): Enterprise IaC/SAST vs 0-Upload Local AI Stack Auditing",
-      "description": "Honest technical breakdown of Checkov, Semgrep, and StackGuard v0.3.0 for Terraform, application code SAST, Docker Compose, n8n workflows, MCP configs, and Caddy/Traefik.",
+      "description": "Honest technical breakdown of Checkov, Semgrep, and StackGuard v0.3.1 for Terraform, application code SAST, Docker Compose, n8n workflows, MCP configs, and Caddy/Traefik.",
       "url": "https://stackguard.oriancy.com/stackguard-vs-checkov-semgrep.html",
       "datePublished": "2026-12-08",
       "dateModified": "2026-12-08",
@@ -61,7 +61,7 @@
       "name": "StackGuard",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, macOS, Linux, Web",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.3.1",
       "url": "https://stackguard.oriancy.com/",
       "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
     },
@@ -98,7 +98,7 @@
           "name": "Why is StackGuard faster and simpler than writing custom Semgrep rules for n8n and MCP?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Semgrep YAML/JSON matching requires authoring and maintaining custom pattern rules for n8n node graphs, Caddyfile syntax, and MCP server descriptors. StackGuard ships 72 purpose-built JSONC, YAML, TOML, and Caddyfile AST rules that execute locally in under 50 ms with zero Python runtime or cloud login."
+            "text": "Semgrep YAML/JSON matching requires authoring and maintaining custom pattern rules for n8n node graphs, Caddyfile syntax, and MCP server descriptors. StackGuard ships 74 purpose-built JSONC, YAML, TOML, and Caddyfile AST rules that execute locally in under 50 ms with zero Python runtime or cloud login."
           }
         },
         {
@@ -125,7 +125,7 @@
         <nav class="top-nav" aria-label="Primary">
           <a href="/#scanner">Live Scanner</a>
           <a href="/sample-audit-report.html">Sample Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/#pricing">Pricing</a>
           <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
           <a href="/support.html">Support</a>
@@ -144,7 +144,7 @@
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo; <span>StackGuard vs Checkov &amp; Semgrep</span>
       </nav>
-      <p class="kicker">Honest Architecture Comparison · v0.3.0 · December 2026</p>
+      <p class="kicker">Honest Architecture Comparison · v0.3.1 · December 2026</p>
       <h1>StackGuard vs Checkov &amp; Semgrep: Enterprise IaC/SAST vs 50 ms Local AI Stack Auditing</h1>
       <p class="lead">
         Checkov dominates Terraform and Kubernetes IaC; Semgrep dominates multi-language application SAST. Here is an honest breakdown of when you need those heavyweight platforms—and when a zero-upload 50 ms linter for Docker Compose, n8n, MCP, and Caddy/Traefik wins outright.
@@ -160,7 +160,7 @@
 
       <h2>Executive Verdict (2026)</h2>
       <div class="answer-capsule">
-        Choose <strong>Checkov</strong> for AWS/GCP Terraform, CloudFormation, and Kubernetes clusters (and pair with <a href="https://leastproof.oriancy.com/" rel="noopener">LeastProof</a> for AWS IAM). Choose <strong>Semgrep</strong> for cross-file SAST across Python, TypeScript, Go, or Java source code. Choose <strong>StackGuard v0.3.0</strong> when your team or AI agency ships self-hosted <code>docker-compose.yml</code>, <code>*.n8n.json</code>, <code>mcp.json</code>, and <code>Caddyfile</code>/<code>traefik.yml</code> stacks and wants instant (&lt; 50 ms) 0-upload scanning, IDE Quick Fixes, and print-PDF client reports without maintaining Python toolchains or paying SaaS seat taxes.
+        Choose <strong>Checkov</strong> for AWS/GCP Terraform, CloudFormation, and Kubernetes clusters (and pair with <a href="https://leastproof.oriancy.com/" rel="noopener">LeastProof</a> for AWS IAM). Choose <strong>Semgrep</strong> for cross-file SAST across Python, TypeScript, Go, or Java source code. Choose <strong>StackGuard v0.3.1</strong> when your team or AI agency ships self-hosted <code>docker-compose.yml</code>, <code>*.n8n.json</code>, <code>mcp.json</code>, and <code>Caddyfile</code>/<code>traefik.yml</code> stacks and wants instant (&lt; 50 ms) 0-upload scanning, IDE Quick Fixes, and print-PDF client reports without maintaining Python toolchains or paying SaaS seat taxes.
       </div>
 
       <h2>Technical Comparison Matrix</h2>
@@ -171,7 +171,7 @@
               <th>Dimension</th>
               <th>Checkov (Bridgecrew / Prisma)</th>
               <th>Semgrep (OSS + Pro SaaS)</th>
-              <th>StackGuard v0.3.0 (Oriancy)</th>
+              <th>StackGuard v0.3.1 (Oriancy)</th>
             </tr>
           </thead>
           <tbody>
@@ -250,7 +250,7 @@
         </div>
         <div class="faq-item">
           <h3>Why is StackGuard faster than running Checkov or Semgrep on a Compose + n8n repo?</h3>
-          <p>StackGuard compiles its 72 AST rules into a lightweight zero-dependency bundle with no Python virtualenv, no cloud login, and no CVE database download—scanning a full 4-layer stack in under 50 ms locally.</p>
+          <p>StackGuard compiles its 74 AST rules into a lightweight zero-dependency bundle with no Python virtualenv, no cloud login, and no CVE database download—scanning a full 4-layer stack in under 50 ms locally.</p>
         </div>
         <div class="faq-item">
           <h3>How does licensing work for agencies and small teams?</h3>
@@ -260,7 +260,7 @@
 
       <section class="pro-strip">
         <div>
-          <strong>Zero SaaS seat tax. 72 AST rules + SARIF 2.1.0 + white-label PDF reports.</strong>
+          <strong>Zero SaaS seat tax. 74 AST rules + SARIF 2.1.0 + white-label PDF reports.</strong>
           <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
             Founding Batch (-20%, first 25 licenses): $39.20 Team (10 seats) or $29 Solo (3 seats) · Instant MoR VAT invoice · 14-day refund.
           </p>
@@ -293,7 +293,7 @@
         <div class="footer-links">
           <a href="/">Home</a>
           <a href="/sample-audit-report.html">Sample PDF Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/stackguard-vs-gitleaks-trufflehog.html">vs Gitleaks</a>
           <a href="/n8n-security-audit-checklist.html">n8n Checklist</a>
           <a href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>

@@ -61,7 +61,7 @@
       "name": "StackGuard",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, macOS, Linux, Web",
-      "softwareVersion": "0.3.0",
+      "softwareVersion": "0.3.1",
       "url": "https://stackguard.oriancy.com/",
       "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
     },
@@ -106,7 +106,7 @@
           "name": "How do I audit mcp.json locally in Cursor, Windsurf, or CI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Install StackGuard v0.3.0 from Open VSX (oriancy.stackguard) for real-time IDE Quick Fixes, paste your config into the 0-upload browser scanner at stackguard.oriancy.com/mcp-security-scanner.html, or run 'brew install oriancy/tap/stackguard && stackguard scan .' in CI."
+            "text": "Install StackGuard v0.3.1 from Open VSX (oriancy.stackguard) for real-time IDE Quick Fixes, paste your config into the 0-upload browser scanner at stackguard.oriancy.com/mcp-security-scanner.html, or run 'brew install oriancy/tap/stackguard && stackguard scan .' in CI."
           }
         }
       ]
@@ -125,7 +125,7 @@
         <nav class="top-nav" aria-label="Primary">
           <a href="/#scanner">Live Scanner</a>
           <a href="/sample-audit-report.html">Sample Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/mcp-security-scanner.html">MCP Scanner</a>
           <a href="/#pricing">Pricing</a>
           <a href="/support.html">Support</a>
@@ -144,7 +144,7 @@
       <nav class="breadcrumb-nav" aria-label="Breadcrumb">
         <a href="/">Home</a> &rsaquo; <span>MCP &amp; OWASP Agentic Security Checklist</span>
       </nav>
-      <p class="kicker">OWASP Agentic Mapping · MCP v0.3.0 · December 2026</p>
+      <p class="kicker">OWASP Agentic Mapping · MCP v0.3.1 · December 2026</p>
       <h1>MCP Server &amp; OWASP Agentic Top 10 Security Checklist (2026)</h1>
       <p class="lead">
         Model Context Protocol (MCP) configs in Cursor, Windsurf, VS Code, and Claude Desktop run local commands with full developer workstation privileges. Use this checklist to lock down <code>mcp.json</code> against tool poisoning, command injection, exposed stdio/SSE endpoints, and secret sprawl.
@@ -229,7 +229,7 @@
 }</pre>
 
       <h2>Run All 18 MCP Checks Locally (IDE + CLI + Browser)</h2>
-      <pre class="code-block"># Install in Cursor / Windsurf / VSCodium (Open VSX v0.3.0 — 173+ installs)
+      <pre class="code-block"># Install in Cursor / Windsurf / VSCodium (Open VSX v0.3.1 — 173+ installs)
 cursor --install-extension oriancy.stackguard
 
 # Or enforce in CI / local terminal via Homebrew
@@ -286,7 +286,7 @@ brew install oriancy/tap/stackguard &amp;&amp; stackguard scan . --fail-on error
         <div class="footer-links">
           <a href="/">Home</a>
           <a href="/sample-audit-report.html">Sample PDF Report</a>
-          <a href="/rules.html">72 Rules</a>
+          <a href="/rules.html">74 Rules</a>
           <a href="/mcp-security-scanner.html">MCP Scanner</a>
           <a href="/n8n-security-audit-checklist.html">n8n Checklist</a>
           <a href="/stackguard-vs-checkov-semgrep.html">vs Checkov &amp; Semgrep</a>

@@ -48,7 +48,7 @@
         "stackguard-cli . --sarif-out stackguard.sarif --markdown-out stackguard-compliance.md --fail-on error",
         "```",
         "",
-        "Full 72-rule catalog: https://stackguard.oriancy.com/rules.html",
+        "Full 74-rule catalog: https://stackguard.oriancy.com/rules.html",
       ].join("\n"),
     },
     runnerproof: {
