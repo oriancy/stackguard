@@ -191,7 +191,7 @@ test("site/llms.txt documents all 72 exact rules (18 MCP, 20 n8n, 18 Docker, 16 
     "https://stackguard.oriancy.com/n8n-workflow-security-audit.html",
     "https://stackguard.oriancy.com/docker-compose-security-checker.html",
     "https://stackguard.oriancy.com/caddy-traefik-hardening.html",
-    "https://stackguard.oriancy.com/downloads/stackguard-0.2.1.vsix",
+    "https://stackguard.oriancy.com/downloads/stackguard-0.2.2.vsix",
     POLAR_SOLO,
     POLAR_TEAM,
     "$29",

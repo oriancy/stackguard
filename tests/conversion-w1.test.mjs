@@ -36,8 +36,23 @@ test("StackGuard index.html includes 20s ungated demo, Trust Block Option B, and
   assert.ok(trustHtml.includes("0 Network Calls"), "trust block must state 0 Network Calls");
   assert.ok(trustHtml.includes("Polar.sh Merchant of Record"), "trust block must state Polar.sh MoR");
   assert.ok(trustHtml.includes("14-day refund"), "trust block must state 14-day refund");
-  assert.ok(trustHtml.includes("135+"), "trust block must include 135+ installs");
+  assert.ok(trustHtml.includes("185+"), "trust block must include 185+ installs");
   assert.ok(!trustHtml.includes("<img"), "Option B trust block must contain 0 personal photos");
+
+  const sampleMatch = html.match(/<section id="sample-audit"[\s\S]*?<\/section>/);
+  assert.ok(sampleMatch, "index.html must include #sample-audit 1-click Sample Audit Output");
+  const sampleHtml = sampleMatch[0];
+  assert.ok(!sampleHtml.includes("style="), "#sample-audit must contain zero inline style= attributes");
+  assert.ok(sampleHtml.includes('id="sa-panel-sarif"'), "#sample-audit must include SARIF 2.1.0 panel");
+  assert.ok(sampleHtml.includes('id="sa-panel-plan"'), "#sample-audit must include Executive Fix Plan panel");
+  assert.ok(
+    html.includes("https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"),
+    "Team checkout must auto-propagate ?discount_code=FOUNDING",
+  );
+  assert.ok(
+    html.includes("https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?discount_code=FOUNDING"),
+    "Quartet Solo checkout must auto-propagate ?discount_code=FOUNDING",
+  );
 });
 
 test("StackGuard scanner-ui.js propagates validated ?discount_code=FOUNDING strictly to Polar checkout links", () => {

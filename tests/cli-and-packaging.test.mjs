@@ -11,11 +11,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CLI = path.join(ROOT, "dist", "cli.js");
 
-test("stackguard-cli --version and --help report dynamic package.json version 0.2.1", () => {
+test("stackguard-cli --version and --help report dynamic package.json version 0.2.2", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   const ver = execFileSync(process.execPath, [CLI, "--version"], { encoding: "utf8" }).trim();
   assert.equal(ver, pkg.version);
-  assert.equal(ver, "0.2.1");
+  assert.equal(ver, "0.2.2");
 
   const help = execFileSync(process.execPath, [CLI, "--help"], { encoding: "utf8" });
   assert.ok(help.includes(`StackGuard CLI v${pkg.version}`), "help includes dynamic version");

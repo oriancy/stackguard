@@ -10,4 +10,7 @@ dist/core.cjs
 dist/*.map
 node_modules/**
 .wrangler/**
+dist-pro/**
+launch/**
+scripts/**
 .DS_Store

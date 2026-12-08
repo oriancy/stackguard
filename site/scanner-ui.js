@@ -144,6 +144,30 @@
     }
   }
 
+  function initSampleAuditTabs() {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+    var tabs = document.querySelectorAll("[data-sa-tab]");
+    if (!tabs || tabs.length === 0) return;
+    function activate(targetKey) {
+      for (var i = 0; i < tabs.length; i++) {
+        var btn = tabs[i];
+        var active = btn.getAttribute("data-sa-tab") === targetKey;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.tabIndex = active ? 0 : -1;
+        var panelId = btn.getAttribute("aria-controls");
+        var panel = panelId ? document.getElementById(panelId) : null;
+        if (panel) panel.hidden = !active;
+      }
+    }
+    for (var j = 0; j < tabs.length; j++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          activate(btn.getAttribute("data-sa-tab"));
+        });
+      })(tabs[j]);
+    }
+  }
+
   var activeDiscountCode = getActiveDiscountCode();
   window.StackGuardConversion = {
     getActiveDiscountCode: getActiveDiscountCode,
@@ -152,6 +176,7 @@
   };
   propagateDiscountCodeToPolarLinks(activeDiscountCode);
   initStackGuardDemo();
+  initSampleAuditTabs();
 
   var api = window.StackGuardScanner;
   if (!api || typeof api.scanConfig !== "function") {

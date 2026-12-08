@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 — 2026-12-08
+
+- Added a one-time, non-blocking post-scan notification (`context.globalState`) shown only after a real audit detects ≥ 1 security finding, linking directly to StackGuard Pro (Founding Batch -20%).
+- Updated README with verified `185+` installs badge, inline SARIF / Executive Fix Plan sample preview, and 14-day money-back guarantee.
+
 ## 0.2.1 — 2026-12-07
 
 - Updated extension icon to the harmonized **Oriancy** visual identity (`media/icon.png`, 128×128).

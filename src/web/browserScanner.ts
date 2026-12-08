@@ -58,7 +58,7 @@ const CRITICAL_RULE_IDS = new Set<string>([
   "PRX015",
 ]);
 
-export const ENGINE_VERSION = "0.2.1";
+export const ENGINE_VERSION = "0.2.2";
 export const TOTAL_RULES = RULE_CATALOG.length;
 
 export function mapRiskLevel(finding: Pick<Finding, "ruleId" | "severity">): RiskLevel {

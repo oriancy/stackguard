@@ -14,9 +14,10 @@ import {
   PolarLicenseManager,
   SecretStorageAdapter,
 } from "./licensing/polarLicense";
+import { OneTimePostScanPrompt } from "./licensing/postScanPrompt";
 import { getRule } from "./rules/catalog";
 
-const EXTENSION_VERSION = "0.2.1";
+const EXTENSION_VERSION = "0.2.2";
 
 function toVsCodeSeverity(sev: Severity): vscode.DiagnosticSeverity {
   if (sev === "error") return vscode.DiagnosticSeverity.Error;
@@ -38,6 +39,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     delete: async (k) => context.secrets.delete(k),
   };
   const licenseManager = new PolarLicenseManager(secretAdapter);
+  const postScanPrompt = new OneTimePostScanPrompt({
+    globalState: context.globalState,
+    showInformationMessage: (message, ...items) =>
+      vscode.window.showInformationMessage(message, ...items),
+    openExternalUrl: (url) => vscode.env.openExternal(vscode.Uri.parse(url)),
+  });
 
   let proActive = false;
   let lastLicenseReason = "Free tier (25 critical rules active).";
@@ -108,6 +115,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     diagnosticCollection.set(doc.uri, diagnostics);
     if (vscode.window.activeTextEditor?.document.uri.toString() === doc.uri.toString()) {
       updateStatusBar(result);
+    }
+    if (!proActive && result.findings.length >= 1) {
+      void postScanPrompt.maybePrompt(result.findings.length, proActive);
     }
     return result;
   };

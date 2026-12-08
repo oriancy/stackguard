@@ -10,3 +10,4 @@ export * from "./fixes/quickFixEngine";
 export * from "./exporters/sarifExporter";
 export * from "./exporters/complianceReport";
 export * from "./licensing/polarLicense";
+export * from "./licensing/postScanPrompt";

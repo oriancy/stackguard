@@ -856,7 +856,7 @@ http:
 test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid SHA-256 seal", () => {
   const res = sg.auditContent("/workspace/traefik.yml", "api:\n  insecure: true\n", { proEnabled: true });
   const sarif = sg.buildSarifReport([res], { baseDir: "/workspace" });
-  assert.equal(sarif.runs[0].tool.driver.version, "0.2.1");
+  assert.equal(sarif.runs[0].tool.driver.version, "0.2.2");
   assert.ok(sarif.runs[0].results.some((r) => r.ruleId === "PRX009"));
 
   const report = sg.buildComplianceMarkdownReport([res], {
@@ -865,6 +865,64 @@ test("SARIF 2.1.0 & Compliance Markdown report include PRX findings with valid S
     generatedAt: "2026-12-06T18:00:00.000Z",
   });
   assert.ok(report.markdown.includes("PRX009"));
-  assert.ok(report.markdown.includes("StackGuard v0.2.1"));
+  assert.ok(report.markdown.includes("StackGuard v0.2.2"));
   assert.match(report.sha256, /^[0-9a-f]{64}$/);
+});
+
+test("OneTimePostScanPrompt fires at most once via globalState only when >= 1 finding and free tier", async () => {
+  const store = new Map();
+  const globalState = {
+    get(k, def) {
+      return store.has(k) ? store.get(k) : def;
+    },
+    async update(k, v) {
+      store.set(k, v);
+    },
+  };
+  const shown = [];
+  const opened = [];
+  const prompt = new sg.OneTimePostScanPrompt({
+    globalState,
+    async showInformationMessage(msg, ...items) {
+      shown.push({ msg, items });
+      return "View Pro Pack";
+    },
+    async openExternalUrl(url) {
+      opened.push(url);
+    },
+  });
+
+  // Clean scan (0 findings) -> no prompt
+  assert.equal(await prompt.maybePrompt(0, false), false);
+  assert.equal(shown.length, 0);
+
+  // Pro active -> no prompt
+  assert.equal(await prompt.maybePrompt(3, true), false);
+  assert.equal(shown.length, 0);
+
+  // First real scan with findings -> prompts once and opens pricing URL
+  assert.equal(await prompt.maybePrompt(3, false), true);
+  assert.equal(shown.length, 1);
+  assert.match(shown[0].msg, /StackGuard found 3 issues\. Export SARIF \/ CI gate \/ auto-fix checklist with StackGuard Pro — Founding Batch -20%\./);
+  assert.deepEqual(shown[0].items, ["View Pro Pack", "Not now"]);
+  assert.deepEqual(opened, ["https://stackguard.oriancy.com/?s=ide-scan#pricing"]);
+  assert.equal(store.get(sg.FIRST_FINDING_PROMPT_STATE_KEY), true);
+
+  // Subsequent scan in same session -> never prompts again
+  assert.equal(await prompt.maybePrompt(5, false), false);
+  assert.equal(shown.length, 1);
+
+  // Fresh instance with same persisted globalState -> never prompts again
+  const secondSessionPrompt = new sg.OneTimePostScanPrompt({
+    globalState,
+    async showInformationMessage(msg, ...items) {
+      shown.push({ msg, items });
+      return "Not now";
+    },
+    async openExternalUrl(url) {
+      opened.push(url);
+    },
+  });
+  assert.equal(await secondSessionPrompt.maybePrompt(2, false), false);
+  assert.equal(shown.length, 1);
 });
