@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StackGuard vs Trivy &amp; Hadolint (2026) | StackGuard</title>
+    <meta name="description" content="Factual 2026 comparison of StackGuard vs Trivy and Hadolint for Docker Compose, Dockerfile, MCP, n8n &amp; Caddy/Traefik security." />
+    <link rel="canonical" href="https://stackguard.oriancy.com/stackguard-vs-trivy-hadolint.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/stackguard-vs-trivy-hadolint.html" />
+    <meta property="og:title" content="StackGuard vs. Trivy &amp; Hadolint (2026): Honest Container &amp; AI Stack Comparison" />
+    <meta property="og:description" content="Factual 2026 comparison of StackGuard vs Trivy and Hadolint for Docker Compose, Dockerfile, MCP, n8n &amp; Caddy/Traefik security." />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StackGuard vs. Trivy &amp; Hadolint (2026): Honest Container &amp; AI Stack Comparison" />
+    <meta name="twitter:description" content="Factual 2026 comparison of StackGuard vs Trivy and Hadolint for Docker Compose, Dockerfile, MCP, n8n &amp; Caddy/Traefik security." />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .answer-capsule { border-left:4px solid #141413; padding:14px 18px; background:var(--surface,#fff); border-radius:0 8px 8px 0; margin:16px 0 22px; font-size:0.98rem; line-height:1.58; }
+      .meta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:16px 0 24px; }
+      .meta-box { border:1px solid var(--border,#e5e7eb); border-radius:8px; padding:11px 13px; background:var(--surface,#fff); }
+      .meta-label { font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-muted,#4b5563); display:block; margin-bottom:4px; }
+      .meta-val { font-weight:600; font-size:0.92rem; color:var(--ink,#111827); word-break:break-word; }
+      .diff-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:18px 0 26px; }
+      .code-card { border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:hidden; background:var(--surface,#fff); }
+      .code-card-head { padding:9px 14px; font-size:0.82rem; font-weight:700; border-bottom:1px solid var(--border,#e5e7eb); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+      .code-card-bad .code-card-head { background:#fef2f2; color:#991b1b; }
+      .code-card-good .code-card-head { background:#ecfdf5; color:#065f46; }
+      .code-card pre { margin:0; padding:14px; overflow-x:auto; font-size:0.84rem; line-height:1.5; background:#141413; color:#f7f5f0; }
+      .cli-box { background:#141413; color:#f7f5f0; padding:14px 16px; border-radius:10px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.86rem; margin:12px 0 20px; }
+      .rule-pill { display:inline-block; font-size:0.75rem; font-weight:700; padding:2px 9px; border-radius:999px; border:1px solid var(--border,#d1d5db); text-transform:uppercase; }
+      .rule-pill-err { background:#fef2f2; color:#991b1b; border-color:#fecaca; }
+      .rule-pill-warn { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+      .rule-pill-info { background:#f0f9ff; color:#075985; border-color:#bae6fd; }
+      .rule-tags { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 18px; }
+      .rule-tag { font-size:0.78rem; padding:3px 9px; border-radius:6px; background:var(--bg,#f3f4f6); border:1px solid var(--border,#e5e7eb); color:var(--ink-muted,#374151); }
+      .pro-strip { border:1px solid var(--border,#d1d5db); border-radius:12px; padding:18px 20px; background:var(--surface,#fff); margin:24px 0; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+      .vs-table-wrap { overflow-x:auto; margin:18px 0 26px; }
+      .vs-table { width:100%; border-collapse:collapse; background:var(--surface,#fff); border:1px solid var(--border,#e5e7eb); font-size:0.9rem; }
+      .vs-table th, .vs-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--border,#e5e7eb); vertical-align:top; }
+      .vs-table th { background:var(--bg,#f3f4f6); font-weight:700; }
+      .neighbor-nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:24px 0; }
+      .neighbor-card { display:block; border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:12px 14px; background:var(--surface,#fff); text-decoration:none; color:inherit; }
+      .neighbor-card:hover { border-color:#141413; }
+      .faq-list { display:grid; gap:12px; margin:14px 0 26px; }
+      .faq-item { border:1px solid var(--border,#e5e7eb); border-radius:10px; padding:14px 16px; background:var(--surface,#fff); }
+      .faq-item h3 { margin:0 0 6px; font-size:1rem; }
+      .faq-item p { margin:0; font-size:0.93rem; color:var(--ink-muted,#374151); line-height:1.55; }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "StackGuard vs. Trivy & Hadolint (2026): Honest Container & AI Stack Comparison",
+      "description": "Factual 2026 comparison of StackGuard vs Trivy and Hadolint for Docker Compose, Dockerfile, MCP, n8n & Caddy/Traefik security.",
+      "url": "https://stackguard.oriancy.com/stackguard-vs-trivy-hadolint.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "StackGuard vs Trivy & Hadolint",
+          "item": "https://stackguard.oriancy.com/stackguard-vs-trivy-hadolint.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does StackGuard replace Trivy or Hadolint?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Trivy is best-in-class for container image OS/library CVE scanning and IaC sweeps, and Hadolint is purpose-built for Dockerfile AST + ShellCheck linting. StackGuard fills the missing layer: mcp.json, n8n workflow JSON, Docker Compose security hardening, and Caddy/Traefik reverse-proxy configs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run Hadolint, Trivy, and StackGuard in one GitHub Actions pipeline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Run Hadolint on Dockerfiles, Trivy on built container images and lockfiles, and StackGuard on docker-compose.yml, mcp.json, *.n8n.json, and Caddyfile/traefik.yml — all three emit SARIF 2.1.0 for GitHub Code Scanning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does StackGuard require network access or send files to an external server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. StackGuard runs 100% locally in your browser, VS Code/Cursor/Windsurf IDE, CLI, or CI runner with 0 bytes of file egress and zero telemetry."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan &amp; Trivy</a>
+          <a href="/mcp-security-scanner.html">MCP</a>
+          <a href="/n8n-workflow-security-audit.html">n8n</a>
+          <a href="/docker-compose-security-checker.html">Docker</a>
+          <a href="/caddy-traefik-hardening.html">Proxy</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </nav>
+        <a class="header-pro-cta" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro $29</a>
+      </div>
+    </header>
+    <main class="wrap" style="padding-top:28px;padding-bottom:48px;">
+      <nav aria-label="Breadcrumb" style="font-size:0.85rem;color:var(--ink-muted,#4b5563);margin-bottom:12px;">
+        <a href="/">Home</a> &rsaquo; <span>StackGuard vs Trivy &amp; Hadolint</span>
+      </nav>
+      
+    <p class="kicker">Factual Engineering Comparison · Updated December 2026</p>
+    <h1>StackGuard vs. Trivy &amp; Hadolint: Honest Container &amp; AI Stack Comparison</h1>
+    <div class="answer-capsule">
+      <strong>Executive Verdict:</strong> Use <strong>Hadolint</strong> to lint <code>Dockerfile</code> instructions with ShellCheck, use <strong>Trivy</strong> to scan built container images for OS/package CVEs, and use <strong>StackGuard</strong> to statically audit the runtime glue they do not deeply cover: <code>docker-compose.yml</code> hardening (18 rules), <code>mcp.json</code> (18 rules), n8n workflows (22 rules), and Caddy/Traefik reverse proxies (16 rules) with 0-upload local execution.
+    </div>
+
+    <div class="cta-row" style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px;">
+      <a class="btn btn-primary" href="/#scanner">Try 0-Upload Browser Scanner</a>
+      <a class="btn btn-secondary" href="/go/openvsx" rel="noopener">Open VSX Extension (Free)</a>
+      <a class="btn btn-secondary" href="/go/solo" rel="noopener">Pro Solo $29 (One-Time)</a>
+      <a class="btn btn-secondary" href="/go/quartet" rel="noopener">DevSecOps Quartet $111.20</a>
+    </div>
+
+    <h2>Side-by-Side Technical Matrix</h2>
+    <div class="vs-table-wrap">
+      <table class="vs-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>StackGuard (Oriancy)</th>
+            <th>Trivy (Aqua Security)</th>
+            <th>Hadolint (Haskell)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Primary Strength</strong></td><td>Self-hosted AI &amp; Compose stack config security (MCP, n8n, Compose, Caddy/Traefik)</td><td>Container image OS &amp; library CVEs, SBOMs, multi-cloud IaC &amp; secrets</td><td>Dockerfile AST linting + embedded ShellCheck for <code>RUN</code> commands</td></tr>
+          <tr><td><strong>Dockerfile Linting</strong></td><td>No (pair with Hadolint)</td><td>Yes (Docker misconfig checks)</td><td><strong>Best-in-class</strong> (DL + SC rules)</td></tr>
+          <tr><td><strong>Image OS / Library CVEs</strong></td><td>No (pair with Trivy)</td><td><strong>Best-in-class</strong> (daily CVE DB)</td><td>No</td></tr>
+          <tr><td><strong>Docker Compose Security</strong></td><td><strong>18 dedicated rules</strong> (<a href="/rules/dkr001.html">DKR001</a>–<a href="/rules/dkr018.html">DKR018</a>, incl. n8n encryption key &amp; UFW bypass)</td><td>Basic Compose checks</td><td>No</td></tr>
+          <tr><td><strong>MCP Config (<code>mcp.json</code>)</strong></td><td><strong>18 dedicated rules</strong> (<a href="/rules/mcp001.html">MCP001</a>–<a href="/rules/mcp018.html">MCP018</a>, tool poisoning, unpinned npx)</td><td>No</td><td>No</td></tr>
+          <tr><td><strong>n8n Workflow JSON</strong></td><td><strong>22 dedicated rules</strong> (<a href="/rules/n8n001.html">N8N001</a>–<a href="/rules/n8n022.html">N8N022</a>, SSRF, SQLi, webhook auth)</td><td>No</td><td>No</td></tr>
+          <tr><td><strong>Caddy / Traefik Hardening</strong></td><td><strong>16 dedicated rules</strong> (<a href="/rules/prx001.html">PRX001</a>–<a href="/rules/prx016.html">PRX016</a>)</td><td>No</td><td>No</td></tr>
+          <tr><td><strong>0-Upload Browser &amp; IDE UX</strong></td><td>Browser scanner + VS Code / Cursor / Windsurf (Open VSX) + CLI</td><td>CLI / CI (requires CVE DB downloads)</td><td>CLI / IDE plugins</td></tr>
+          <tr><td><strong>Client Audit Deliverables</strong></td><td>White-label HTML/PDF + SOC 2 / ISO 27001 / DORA mapping</td><td>JSON / SARIF / CycloneDX</td><td>TTY / JSON / SARIF</td></tr>
+          <tr><td><strong>Licensing &amp; Pricing</strong></td><td>MIT core (25 rules free); Pro Pack $29 Solo / $39.20 Team one-time</td><td>Apache 2.0 (OSS); Aqua Enterprise paid</td><td>GPL-3.0 (100% free)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Honest Guidance: When Each Tool Wins</h2>
+    <ul>
+      <li><strong>Choose Hadolint</strong> first for every <code>Dockerfile</code> in your repository — its ShellCheck integration catches subtle shell quoting and layer-caching bugs that generic YAML linters cannot see.</li>
+      <li><strong>Choose Trivy</strong> for container image CVE scanning, OS package vulnerabilities, and broad Kubernetes/Terraform misconfiguration sweeps.</li>
+      <li><strong>Add StackGuard</strong> when you deploy self-hosted AI stacks (<code>docker-compose.yml</code>, <code>mcp.json</code>, n8n workflows, Caddy/Traefik) and need deterministic, offline config checks plus auditor-ready HTML/PDF reports with zero SaaS subscription.</li>
+    </ul>
+
+    <h2>Recommended Combined CI Workflow (All Three Together)</h2>
+    <pre class="cli-box"><code># 1. Lint Dockerfiles (Hadolint)
+hadolint Dockerfile
+
+# 2. Scan built container images for OS/library CVEs (Trivy)
+trivy image --severity HIGH,CRITICAL ghcr.io/your-org/app:1.4.0
+
+# 3. Audit Docker Compose, MCP, n8n, and Caddy/Traefik configs locally (StackGuard)
+stackguard scan . --free --sarif-out stackguard.sarif</code></pre>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item"><h3>Does StackGuard replace Trivy or Hadolint?</h3><p>No. Trivy is best-in-class for container image OS/library CVE scanning and IaC sweeps, and Hadolint is purpose-built for Dockerfile AST + ShellCheck linting. StackGuard fills the missing layer: mcp.json, n8n workflow JSON, Docker Compose security hardening, and Caddy/Traefik reverse-proxy configs.</p></div>
+      <div class="faq-item"><h3>Can I run Hadolint, Trivy, and StackGuard in one GitHub Actions pipeline?</h3><p>Yes. Run Hadolint on Dockerfiles, Trivy on built container images and lockfiles, and StackGuard on docker-compose.yml, mcp.json, *.n8n.json, and Caddyfile/traefik.yml — all three emit SARIF 2.1.0 for GitHub Code Scanning.</p></div>
+      <div class="faq-item"><h3>Does StackGuard require network access or send files to an external server?</h3><p>Never. StackGuard runs 100% locally in your browser, VS Code/Cursor/Windsurf IDE, CLI, or CI runner with 0 bytes of file egress and zero telemetry.</p></div>
+    </div>
+
+    <div class="pro-strip">
+      <div>
+        <strong>Explore every rule behind this comparison</strong>
+        <p style="margin:4px 0 0;font-size:0.9rem;color:var(--ink-muted,#4b5563);">Inspect all 74 deterministic rules with vulnerable/fixed snippets or try the 0-upload browser scanner.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <a class="btn btn-primary" href="/rules.html">Browse 74 Rules</a>
+        <a class="btn btn-secondary" href="/rules/dkr001.html">DKR001: Exposed Ports</a>
+        <a class="btn btn-secondary" href="/rules/mcp001.html">MCP001: Hardcoded Secrets</a>
+        <a class="btn btn-secondary" href="/rules/n8n021.html">N8N021: SSRF / IMDS</a>
+      </div>
+    </div>
+  
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-row" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;">
+          <div>
+            © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> · <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+          </div>
+          <div class="footer-links">
+          <a href="/sample-audit-report.html">Sample PDF Report</a>
+            <a href="/rules.html">74 Rules Hub</a>
+            <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan &amp; Trivy</a>
+            <a href="/mcp-security-scanner.html">MCP Scanner</a>
+            <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+            <a href="/docker-compose-security-checker.html">Docker Linter</a>
+            <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
+            <a href="/privacy.html">Privacy</a>
+            <a href="/support.html">Support</a>
+            <a href="/rss.xml">RSS</a>
+            <a href="/llms.txt">llms.txt</a>
+          </div>
+        </div>
+
+      <div class="oriancy-suite-bridge" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border,#e5e7eb);font-size:0.86rem;color:var(--ink-muted,#4b5563);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;">
+        <strong>Oriancy Suite:</strong>
+        <a href="https://oriancy.com/">Oriancy Hub</a>
+        <a href="https://stackguard.oriancy.com/">StackGuard</a>
+        <a href="https://complyproof.oriancy.com/">ComplyProof</a>
+        <a href="https://runnerproof.oriancy.com/">RunnerProof</a>
+        <a href="https://leastproof.oriancy.com/">LeastProof</a>
+        <a href="https://freshguard.oriancy.com/">FreshGuard (Confluence)</a>
+        <a href="https://dutyproof.oriancy.com/">DutyProof (Jira SoD)</a>
+        <a href="https://incidentproof.oriancy.com/">IncidentProof (JSM DORA)</a>
+        <a href="https://stackblueprint.oriancy.com/">StackBlueprint (n8n)</a>
+        <a href="https://ledgerandlaw.oriancy.com/">Ledger &amp; Law</a>
+      </div>
+      </div>
+    </footer>
+  </body>
+</html>

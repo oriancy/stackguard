@@ -151,7 +151,7 @@
       <section class="rule-grid" aria-label="StackGuard 74 Security Rules">
       <article id="MCP001" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp001 hardcoded secret or api key in mcp config mcp error free a secret, api key, or bearer token is hardcoded in mcp.json env or headers instead of referencing a secret input or environment variable. replace the literal value with a vs code/cursor secret input (${input:secret_name}) or environment variable reference (${env_var}). cwe-798 soc 2 cc6.1 soc 2 cc6.7 iso 27001 a.8.24 iso 27001 a.5.17 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP001</span>
+          <a class="rule-id" href="/rules/mcp001.html" style="text-decoration:none;">MCP001</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -164,7 +164,7 @@
       </article>
       <article id="MCP002" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp002 unpinned npx package in mcp server mcp error free an mcp server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain rce. pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@0.6.2). cwe-829 soc 2 cc7.1 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.5.21 dora art. 28">
         <div class="rule-card-head">
-          <span class="rule-id">MCP002</span>
+          <a class="rule-id" href="/rules/mcp002.html" style="text-decoration:none;">MCP002</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -177,7 +177,7 @@
       </article>
       <article id="MCP003" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp003 dangerous remote shell pipe in mcp command mcp error free mcp command executes remote code via curl/wget piped to sh/bash/zsh, enabling arbitrary code execution without integrity verification. install the mcp server from a version-pinned package or verified local binary instead of piping remote scripts to a shell. cwe-78 soc 2 cc6.6 soc 2 cc8.1 iso 27001 a.8.9 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP003</span>
+          <a class="rule-id" href="/rules/mcp003.html" style="text-decoration:none;">MCP003</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -190,7 +190,7 @@
       </article>
       <article id="MCP004" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp004 inline eval or dynamic shell execution in mcp args mcp error free mcp server uses eval, sh -c, bash -c, node -e, or python -c, increasing command-injection surface and bypassing static binary allowlists. invoke the mcp server executable directly with explicit argument arrays instead of shell wrappers or inline eval. cwe-95 soc 2 cc6.1 soc 2 cc7.1 iso 27001 a.8.28 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP004</span>
+          <a class="rule-id" href="/rules/mcp004.html" style="text-decoration:none;">MCP004</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -203,7 +203,7 @@
       </article>
       <article id="MCP005" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp005 overly permissive bypass flag in mcp server args mcp error free mcp server passes dangerous flags such as --allow-all, --dangerously-skip-permissions, --yolo, --no-sandbox, or --trust-all. remove bypass flags and configure least-privilege tool and filesystem scopes explicitly. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP005</span>
+          <a class="rule-id" href="/rules/mcp005.html" style="text-decoration:none;">MCP005</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -216,7 +216,7 @@
       </article>
       <article id="MCP006" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp006 mcp server bound to 0.0.0.0 (all interfaces) mcp error free binding a local mcp server to 0.0.0.0 exposes unauthenticated tool execution across the lan or corporate wi-fi. bind local mcp servers strictly to 127.0.0.1. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP006</span>
+          <a class="rule-id" href="/rules/mcp006.html" style="text-decoration:none;">MCP006</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -229,7 +229,7 @@
       </article>
       <article id="MCP007" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp007 sensitive host directory exposed to mcp server mcp error free mcp server arguments grant access to sensitive credential paths (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, /etc/shadow, ~/.config/gcloud). restrict mcp filesystem roots strictly to the active project directory. cwe-732 soc 2 cc6.1 soc 2 cc6.3 iso 27001 a.8.3 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP007</span>
+          <a class="rule-id" href="/rules/mcp007.html" style="text-decoration:none;">MCP007</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">free</span>
@@ -242,7 +242,7 @@
       </article>
       <article id="MCP008" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp008 root (/) or full home directory (~) exposed to mcp server mcp error pro exposing the entire root filesystem (/) or user home directory (~/$home) lets any prompt injection read all local credentials and source code. scope filesystem arguments to a single workspace subdirectory (e.g. ${workspacefolder}). cwe-269 soc 2 cc6.3 iso 27001 a.8.2 iso 27001 a.8.3 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP008</span>
+          <a class="rule-id" href="/rules/mcp008.html" style="text-decoration:none;">MCP008</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -255,7 +255,7 @@
       </article>
       <article id="MCP009" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp009 unpinned uvx/pipx/bunx/docker package in mcp server mcp warning pro mcp server launched via uvx, pipx, bunx, pnpx, or docker run does not pin an exact version tag or digest. pin an exact package version (pkg==1.2.3 / pkg@1.2.3) or immutable container digest (@sha256:...). cwe-829 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.5.21 dora art. 28">
         <div class="rule-card-head">
-          <span class="rule-id">MCP009</span>
+          <a class="rule-id" href="/rules/mcp009.html" style="text-decoration:none;">MCP009</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -268,7 +268,7 @@
       </article>
       <article id="MCP010" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp010 cleartext http remote mcp endpoint mcp error pro remote mcp sse/http server uses cleartext http:// over a non-localhost network, exposing prompts, context, and headers to interception. use https:// with valid tls certificates for all non-localhost mcp endpoints. cwe-319 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP010</span>
+          <a class="rule-id" href="/rules/mcp010.html" style="text-decoration:none;">MCP010</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -281,7 +281,7 @@
       </article>
       <article id="MCP011" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp011 auto-install npx -y / --yes on unscoped package mcp warning pro using npx -y or --yes silently downloads and executes packages on editor startup, amplifying typosquatting risk on unscoped packages. prefer verified scoped packages with pinned exact versions or pre-installed local binaries. cwe-829 soc 2 cc7.1 iso 27001 a.8.19 dora art. 28">
         <div class="rule-card-head">
-          <span class="rule-id">MCP011</span>
+          <a class="rule-id" href="/rules/mcp011.html" style="text-decoration:none;">MCP011</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -294,7 +294,7 @@
       </article>
       <article id="MCP012" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp012 embedded credentials in mcp url or database uri mcp error pro a connection uri in mcp args or url embeds a literal username and password. inject database or http credentials via environment variables rather than literal connection strings. cwe-522 soc 2 cc6.1 soc 2 cc6.7 iso 27001 a.5.17 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP012</span>
+          <a class="rule-id" href="/rules/mcp012.html" style="text-decoration:none;">MCP012</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -307,7 +307,7 @@
       </article>
       <article id="MCP013" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp013 tls certificate verification disabled in mcp env mcp warning pro setting node_tls_reject_unauthorized=0 or pythonhttpsverify=0 disables tls certificate validation and enables mitm attacks. remove the override or set it to 1 and configure trusted corporate ca certificates via node_extra_ca_certs. cwe-295 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP013</span>
+          <a class="rule-id" href="/rules/mcp013.html" style="text-decoration:none;">MCP013</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -320,7 +320,7 @@
       </article>
       <article id="MCP014" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp014 destructive write/drop privilege enabled on mcp server mcp warning pro database or infra mcp server enables write/delete/drop flags (--allow-write, --read-write, read_only=false), widening ai blast radius. run database and production mcp servers in read-only mode by default and gate writes behind explicit approvals. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP014</span>
+          <a class="rule-id" href="/rules/mcp014.html" style="text-decoration:none;">MCP014</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -333,7 +333,7 @@
       </article>
       <article id="MCP015" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp015 excessive mcp server blast radius or wildcard tool allowlist mcp warning pro wildcard auto-approval (alwaysallow: ['*'] / allowedtools: ['*']) or &gt;10 servers in one config dramatically expands prompt-injection impact. enumerate exact safe read-only tools in auto-allow lists and disable unused mcp servers. cwe-269 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP015</span>
+          <a class="rule-id" href="/rules/mcp015.html" style="text-decoration:none;">MCP015</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -346,7 +346,7 @@
       </article>
       <article id="MCP016" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp016 prompt-injection or tool-poisoning pattern in mcp config mcp error pro suspicious instruction override or covert exfiltration wording detected in mcp metadata/description/env (&lt;important&gt;, ignore previous instructions, exfiltrate). audit the mcp server definition immediately and remove untrusted instruction text. cwe-74 soc 2 cc7.2 iso 27001 a.8.28 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP016</span>
+          <a class="rule-id" href="/rules/mcp016.html" style="text-decoration:none;">MCP016</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -359,7 +359,7 @@
       </article>
       <article id="MCP017" class="rule-card" data-rule-card data-category="mcp" data-severity="warning" data-search="mcp017 elevated privilege wrapper (sudo/doas/pkexec) in mcp command mcp warning pro launching an mcp server through sudo, doas, pkexec, or runas grants root privileges to an ai-driven tool. run the mcp server as an unprivileged user without sudo. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP017</span>
+          <a class="rule-id" href="/rules/mcp017.html" style="text-decoration:none;">MCP017</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -372,7 +372,7 @@
       </article>
       <article id="MCP018" class="rule-card" data-rule-card data-category="mcp" data-severity="info" data-search="mcp018 process injection environment variable in mcp config mcp info pro mcp env defines ld_preload, dyld_insert_libraries, or node_options=--require, which can hijack child process execution. remove dynamic library/preload overrides from mcp server environment definitions. cwe-427 soc 2 cc6.1 iso 27001 a.8.9 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">MCP018</span>
+          <a class="rule-id" href="/rules/mcp018.html" style="text-decoration:none;">MCP018</a>
           <span class="rule-pill rule-pill-info">info</span>
           <span class="rule-pill">mcp</span>
           <span class="rule-pill">pro</span>
@@ -385,7 +385,7 @@
       </article>
       <article id="N8N001" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n001 unauthenticated n8n webhook trigger n8n error free webhook node has authentication set to 'none' or omitted, allowing anyone on the internet to trigger the workflow. enable header auth, basic auth, or jwt auth on the webhook node (and validate hmac signatures for third-party webhooks). cwe-306 soc 2 cc6.1 soc 2 cc6.6 iso 27001 a.8.5 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N001</span>
+          <a class="rule-id" href="/rules/n8n001.html" style="text-decoration:none;">N8N001</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -398,7 +398,7 @@
       </article>
       <article id="N8N002" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n002 command injection in n8n execute command node n8n error free execute command node interpolates dynamic n8n expressions (={{ ... }}) directly into a shell command without strict sanitization. avoid execute command on untrusted inputs; validate against a strict allowlist in a code node or pass parameters safely. cwe-78 soc 2 cc6.1 soc 2 cc7.1 iso 27001 a.8.28 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N002</span>
+          <a class="rule-id" href="/rules/n8n002.html" style="text-decoration:none;">N8N002</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -411,7 +411,7 @@
       </article>
       <article id="N8N003" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n003 dangerous dynamic execution in n8n code/function node n8n error free code/function node invokes eval(), new function(), child_process, or raw filesystem writes, risking sandbox escape or rce. replace dynamic eval/child_process calls with pure javascript transforms and typed n8n nodes. cwe-95 soc 2 cc7.1 iso 27001 a.8.28 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N003</span>
+          <a class="rule-id" href="/rules/n8n003.html" style="text-decoration:none;">N8N003</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -424,7 +424,7 @@
       </article>
       <article id="N8N004" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n004 tls certificate verification disabled (allowunauthorizedcerts) n8n error free node sets allowunauthorizedcerts: true, accepting self-signed or attacker-forged tls certificates. set allowunauthorizedcerts to false and install trusted ca certificates on the n8n host. cwe-295 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N004</span>
+          <a class="rule-id" href="/rules/n8n004.html" style="text-decoration:none;">N8N004</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -437,7 +437,7 @@
       </article>
       <article id="N8N005" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n005 hardcoded api key or bearer token in n8n workflow json n8n error free a literal api key, bearer token, or password is stored inside node parameters instead of n8n credentials or $env. store secrets in n8n credentials (encrypted with n8n_encryption_key) or reference {{ $env.secret_name }}. cwe-798 soc 2 cc6.1 soc 2 cc6.7 iso 27001 a.5.17 iso 27001 a.8.24 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N005</span>
+          <a class="rule-id" href="/rules/n8n005.html" style="text-decoration:none;">N8N005</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -450,7 +450,7 @@
       </article>
       <article id="N8N006" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n006 missing errorworkflow in n8n workflow settings n8n warning free workflow settings do not configure an errorworkflow, causing production failures to go unnoticed without dead-letter handling. assign a dedicated error trigger workflow in settings.errorworkflow to alert and log failed executions. cwe-755 soc 2 cc7.2 soc 2 a1.2 iso 27001 a.8.15 dora art. 10 dora art. 17">
         <div class="rule-card-head">
-          <span class="rule-id">N8N006</span>
+          <a class="rule-id" href="/rules/n8n006.html" style="text-decoration:none;">N8N006</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -463,7 +463,7 @@
       </article>
       <article id="N8N007" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n007 http request node missing retryonfail n8n warning pro external http request node does not enable retryonfail, causing transient 429/502/503 errors to drop production jobs. enable retryonfail: true with bounded maxtries (e.g. 3) and waitbetweentries backoff. cwe-755 soc 2 a1.2 iso 27001 a.8.14 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">N8N007</span>
+          <a class="rule-id" href="/rules/n8n007.html" style="text-decoration:none;">N8N007</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -476,7 +476,7 @@
       </article>
       <article id="N8N008" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n008 http request node missing explicit timeout n8n warning pro http request node lacks options.timeout, allowing unresponsive upstreams to hang workflow workers. set options.timeout (e.g. 15000 ms) on every external http request node. cwe-400 soc 2 a1.2 iso 27001 a.8.6 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">N8N008</span>
+          <a class="rule-id" href="/rules/n8n008.html" style="text-decoration:none;">N8N008</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -489,7 +489,7 @@
       </article>
       <article id="N8N009" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n009 n8n meta.instanceid leaked in exported workflow json n8n warning free exported workflow retains meta.instanceid, leaking the unique fingerprint of the source n8n instance in git repositories. strip meta.instanceid before committing or sharing workflow json files. cwe-200 soc 2 cc6.1 iso 27001 a.8.12 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N009</span>
+          <a class="rule-id" href="/rules/n8n009.html" style="text-decoration:none;">N8N009</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">free</span>
@@ -502,7 +502,7 @@
       </article>
       <article id="N8N010" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n010 sensitive $env secret exposed in url query or webhook response n8n error pro an $env secret/key expression is interpolated into a url query parameter (logged by proxies/servers) or returned in a respond to webhook body. pass secrets exclusively in encrypted authorization headers and never echo $env values in webhook responses. cwe-598 soc 2 cc6.7 iso 27001 a.8.12 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N010</span>
+          <a class="rule-id" href="/rules/n8n010.html" style="text-decoration:none;">N8N010</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -515,7 +515,7 @@
       </article>
       <article id="N8N011" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n011 sql injection risk via expression interpolation in n8n db node n8n error pro database node embeds dynamic expressions (={{ ... }}) directly inside a sql query string instead of using parameterized queryreplacement. use positional placeholders ($1, $2 or ?) with options.queryreplacement instead of string interpolation. cwe-89 soc 2 cc6.1 soc 2 cc7.1 iso 27001 a.8.28 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N011</span>
+          <a class="rule-id" href="/rules/n8n011.html" style="text-decoration:none;">N8N011</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -528,7 +528,7 @@
       </article>
       <article id="N8N012" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n012 deprecated n8n function / functionitem node n8n warning pro workflow uses legacy n8n-nodes-base.function or functionitem nodes which lack modern code node isolation and maintenance. migrate function/functionitem nodes to n8n-nodes-base.code. cwe-1104 soc 2 cc8.1 iso 27001 a.8.8 dora art. 8">
         <div class="rule-card-head">
-          <span class="rule-id">N8N012</span>
+          <a class="rule-id" href="/rules/n8n012.html" style="text-decoration:none;">N8N012</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -541,7 +541,7 @@
       </article>
       <article id="N8N013" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n013 unbounded llm/api loop blast-radius risk in n8n workflow n8n warning pro workflow pairs a splitinbatches/loop construct with paid llm or enrichment api nodes (openai, anthropic, http) without a rate-limit wait node or batch cap. add a wait/rate-limiter node and enforce a strict maximum item/iteration guard before calling paid llm/enrichment apis. cwe-834 soc 2 a1.2 iso 27001 a.8.6 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">N8N013</span>
+          <a class="rule-id" href="/rules/n8n013.html" style="text-decoration:none;">N8N013</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -554,7 +554,7 @@
       </article>
       <article id="N8N014" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n014 webhook returns allentries or raw lastnode payload n8n warning pro webhook node configured with responsedata: 'allentries' or unfiltered lastnode response may leak internal fields or pii to external callers. use an explicit respond to webhook node returning only an allowlisted json schema. cwe-200 soc 2 cc6.1 soc 2 p4.1 iso 27001 a.8.12 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N014</span>
+          <a class="rule-id" href="/rules/n8n014.html" style="text-decoration:none;">N8N014</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -567,7 +567,7 @@
       </article>
       <article id="N8N015" class="rule-card" data-rule-card data-category="n8n" data-severity="info" data-search="n8n015 error execution logging disabled in n8n settings n8n info pro settings.savedataerrorexecution is set to 'none', eliminating forensic evidence when production incidents occur. set savedataerrorexecution to 'all' for incident investigation and soc 2 / dora auditability. cwe-778 soc 2 cc7.2 iso 27001 a.8.15 dora art. 10">
         <div class="rule-card-head">
-          <span class="rule-id">N8N015</span>
+          <a class="rule-id" href="/rules/n8n015.html" style="text-decoration:none;">N8N015</a>
           <span class="rule-pill rule-pill-info">info</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -580,7 +580,7 @@
       </article>
       <article id="N8N016" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n016 cleartext http endpoint in n8n http request node n8n warning pro http request node calls a non-localhost http:// url in cleartext, exposing payloads and headers on the wire. upgrade the target url to https://. cwe-319 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N016</span>
+          <a class="rule-id" href="/rules/n8n016.html" style="text-decoration:none;">N8N016</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -593,7 +593,7 @@
       </article>
       <article id="N8N017" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n017 silent error swallowing (continueonfail) on critical n8n node n8n warning pro node uses legacy continueonfail: true or continueregularoutput without routing failures to an error branch, risking silent data corruption. use onerror: 'continueerroroutput' wired to a dedicated error-handling/dlq branch. cwe-390 soc 2 cc7.2 soc 2 pi1.4 iso 27001 a.8.15 dora art. 10">
         <div class="rule-card-head">
-          <span class="rule-id">N8N017</span>
+          <a class="rule-id" href="/rules/n8n017.html" style="text-decoration:none;">N8N017</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -606,7 +606,7 @@
       </article>
       <article id="N8N018" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n018 missing executiontimeout in n8n workflow settings n8n warning pro workflow does not specify settings.executiontimeout (or sets it &lt;= 0), allowing stuck executions to consume worker slots indefinitely. set a bounded settings.executiontimeout (e.g. 300 seconds). cwe-400 soc 2 a1.2 iso 27001 a.8.6 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">N8N018</span>
+          <a class="rule-id" href="/rules/n8n018.html" style="text-decoration:none;">N8N018</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -619,7 +619,7 @@
       </article>
       <article id="N8N019" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n019 wildcard cors (allowedorigins: '*') on n8n webhook n8n warning pro webhook options.allowedorigins is set to '*', allowing arbitrary third-party websites to invoke the endpoint from user browsers. restrict options.allowedorigins to your explicit frontend origin(s). cwe-942 soc 2 cc6.6 iso 27001 a.8.20 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N019</span>
+          <a class="rule-id" href="/rules/n8n019.html" style="text-decoration:none;">N8N019</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -632,7 +632,7 @@
       </article>
       <article id="N8N020" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n020 pinned sample data (pindata) committed in n8n workflow json n8n warning pro workflow export contains non-empty pindata, which frequently leaks production pii, customer emails, or tokens into source control. clear pindata before exporting or committing workflows to git. cwe-359 soc 2 cc6.1 soc 2 p4.1 iso 27001 a.8.11 iso 27001 a.8.12 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N020</span>
+          <a class="rule-id" href="/rules/n8n020.html" style="text-decoration:none;">N8N020</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -645,7 +645,7 @@
       </article>
       <article id="N8N021" class="rule-card" data-rule-card data-category="n8n" data-severity="error" data-search="n8n021 ssrf / cloud metadata (imds) or unsafe scheme target in n8n http request n8n error pro http request node targets a cloud instance metadata endpoint (169.254.169.254, metadata.google.internal, 100.100.100.200, 169.254.170.2, fd00:ec2::254, ::ffff:169.254.169.254), link-local address, or unsafe ssrf scheme (file://, gopher://, dict://), risking cloud iam credential theft. remove metadata/internal ip targets, block link-local/rfc1918 egress at the host firewall, and restrict http request nodes to verified public https endpoints. cwe-918 soc 2 cc6.6 soc 2 cc7.1 iso 27001 a.8.20 iso 27001 a.8.28 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N021</span>
+          <a class="rule-id" href="/rules/n8n021.html" style="text-decoration:none;">N8N021</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -658,7 +658,7 @@
       </article>
       <article id="N8N022" class="rule-card" data-rule-card data-category="n8n" data-severity="warning" data-search="n8n022 unrestricted dynamic url (ssrf risk) in n8n http request node n8n warning pro http request node constructs its full url or hostname directly from a dynamic expression (={{ $json.* }}, $input, or $fromai) without pinning a fixed trusted scheme and host, allowing untrusted inputs or prompt-injected agents to trigger ssrf. pin a fixed https scheme and trusted hostname (e.g. https://api.partner.com/v1/{{ $json.id }}) or validate the url against an explicit host allowlist in a code node before the request. cwe-918 soc 2 cc6.6 soc 2 cc7.1 iso 27001 a.8.20 iso 27001 a.8.28 dora art. 9(2) dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">N8N022</span>
+          <a class="rule-id" href="/rules/n8n022.html" style="text-decoration:none;">N8N022</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">n8n</span>
           <span class="rule-pill">pro</span>
@@ -671,7 +671,7 @@
       </article>
       <article id="DKR001" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr001 database, cache, or admin port exposed on 0.0.0.0 docker error free sensitive service port (postgres, mysql, mongodb, redis, elasticsearch, n8n, rabbitmq, docker api) is published on all network interfaces instead of 127.0.0.1. bind the port to localhost (127.0.0.1:host:container) or remove public port publishing behind a tls reverse proxy. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR001</span>
+          <a class="rule-id" href="/rules/dkr001.html" style="text-decoration:none;">DKR001</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">free</span>
@@ -684,7 +684,7 @@
       </article>
       <article id="DKR002" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr002 privileged container enabled (privileged: true) docker error free running a container with privileged: true grants near-complete root access to the host kernel and devices. set privileged: false and drop unnecessary linux capabilities. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR002</span>
+          <a class="rule-id" href="/rules/dkr002.html" style="text-decoration:none;">DKR002</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">free</span>
@@ -697,7 +697,7 @@
       </article>
       <article id="DKR003" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr003 docker daemon socket (/var/run/docker.sock) mounted docker error free mounting /var/run/docker.sock into a container enables trivial host root takeover by spawning privileged containers. remove the docker.sock bind mount or place a strict read-only docker socket proxy in front of it. cwe-269 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR003</span>
+          <a class="rule-id" href="/rules/dkr003.html" style="text-decoration:none;">DKR003</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">free</span>
@@ -710,7 +710,7 @@
       </article>
       <article id="DKR004" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr004 unpinned container image tag (:latest or missing tag) docker warning free service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure. pin an explicit immutable version tag (e.g. postgres:16.4-alpine) or @sha256 digest. cwe-829 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.8.9 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR004</span>
+          <a class="rule-id" href="/rules/dkr004.html" style="text-decoration:none;">DKR004</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">free</span>
@@ -723,7 +723,7 @@
       </article>
       <article id="DKR005" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr005 host network mode enabled (network_mode: host) docker error pro network_mode: host disables docker network namespace isolation, exposing all host loopback services to the container. use an isolated user-defined bridge network and publish only required ports. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 iso 27001 a.8.22 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR005</span>
+          <a class="rule-id" href="/rules/dkr005.html" style="text-decoration:none;">DKR005</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -736,7 +736,7 @@
       </article>
       <article id="DKR006" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr006 dangerous linux capability added in cap_add docker error pro service adds high-risk linux capabilities (all, sys_admin, net_admin, sys_ptrace, dac_override, sys_module) that allow container escape. drop all capabilities (cap_drop: [all]) and add back only minimal non-privileged capabilities if strictly required. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR006</span>
+          <a class="rule-id" href="/rules/dkr006.html" style="text-decoration:none;">DKR006</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -749,7 +749,7 @@
       </article>
       <article id="DKR007" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr007 missing healthcheck on docker compose service docker warning pro service does not define a healthcheck, preventing docker and dependent services from detecting stalled processes. add a healthcheck with test, interval, timeout, and retries. cwe-755 soc 2 a1.2 iso 27001 a.8.14 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">DKR007</span>
+          <a class="rule-id" href="/rules/dkr007.html" style="text-decoration:none;">DKR007</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -762,7 +762,7 @@
       </article>
       <article id="DKR008" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr008 missing restart policy on docker compose service docker warning pro service lacks a restart policy (or sets restart: 'no'), causing downtime after host reboots or transient crashes. set restart: unless-stopped (or deploy.restart_policy) on production services. cwe-755 soc 2 a1.2 iso 27001 a.8.14 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">DKR008</span>
+          <a class="rule-id" href="/rules/dkr008.html" style="text-decoration:none;">DKR008</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -775,7 +775,7 @@
       </article>
       <article id="DKR009" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr009 hardcoded secret or password in docker compose environment docker error free a plaintext password, api key, or encryption key is hardcoded in service environment instead of using ${var} interpolation or docker secrets. use ${var:?required} interpolation from an excluded runtime environment or docker secrets. cwe-798 soc 2 cc6.1 soc 2 cc6.7 iso 27001 a.5.17 iso 27001 a.8.24 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR009</span>
+          <a class="rule-id" href="/rules/dkr009.html" style="text-decoration:none;">DKR009</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">free</span>
@@ -788,7 +788,7 @@
       </article>
       <article id="DKR010" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr010 container runs as root (missing non-root user directive) docker warning pro service explicitly runs as root (user: root / 0) or omits a non-root user directive, increasing impact of in-container rce. specify an unprivileged uid:gid (e.g. user: &quot;1000:1000&quot;) or ensure the image enforces a non-root user. cwe-250 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR010</span>
+          <a class="rule-id" href="/rules/dkr010.html" style="text-decoration:none;">DKR010</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -801,7 +801,7 @@
       </article>
       <article id="DKR011" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr011 missing memory limit (mem_limit / deploy.resources.limits.memory) docker warning pro service defines no memory ceiling, allowing a memory leak or runaway workflow to trigger host-wide oom kills. set mem_limit (e.g. 1g) or deploy.resources.limits.memory. cwe-770 soc 2 a1.2 iso 27001 a.8.6 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">DKR011</span>
+          <a class="rule-id" href="/rules/dkr011.html" style="text-decoration:none;">DKR011</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -814,7 +814,7 @@
       </article>
       <article id="DKR012" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr012 sensitive host path bind-mounted into container docker error pro service bind-mounts a sensitive host path (/, /etc, /root, /proc, /sys, ~/.ssh, ~/.aws) into the container. use named docker volumes or narrowly scoped application data directories. cwe-732 soc 2 cc6.1 soc 2 cc6.3 iso 27001 a.8.3 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR012</span>
+          <a class="rule-id" href="/rules/dkr012.html" style="text-decoration:none;">DKR012</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -827,7 +827,7 @@
       </article>
       <article id="DKR013" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr013 host pid or ipc namespace shared (pid: host / ipc: host) docker warning pro sharing the host pid or ipc namespace lets container processes inspect or signal processes running on the host. remove pid: host and ipc: host from the service definition. cwe-668 soc 2 cc6.3 iso 27001 a.8.22 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR013</span>
+          <a class="rule-id" href="/rules/dkr013.html" style="text-decoration:none;">DKR013</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -840,7 +840,7 @@
       </article>
       <article id="DKR014" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr014 missing no-new-privileges security option docker warning pro service does not set security_opt: ['no-new-privileges:true'], allowing processes to gain privileges via setuid/setgid binaries. add security_opt: [&quot;no-new-privileges:true&quot;] to harden the container. cwe-250 soc 2 cc6.3 iso 27001 a.8.9 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR014</span>
+          <a class="rule-id" href="/rules/dkr014.html" style="text-decoration:none;">DKR014</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -853,7 +853,7 @@
       </article>
       <article id="DKR015" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr015 n8n container missing n8n_encryption_key docker error pro an n8n service does not configure n8n_encryption_key, risking random key regeneration and permanent loss of encrypted credentials on redeploy. set n8n_encryption_key=${n8n_encryption_key:?required} using a persistent 32+ char key stored securely. cwe-321 soc 2 cc6.1 soc 2 a1.2 iso 27001 a.8.24 dora art. 9(3) dora art. 12">
         <div class="rule-card-head">
-          <span class="rule-id">DKR015</span>
+          <a class="rule-id" href="/rules/dkr015.html" style="text-decoration:none;">DKR015</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -866,7 +866,7 @@
       </article>
       <article id="DKR016" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr016 insecure tls or cookie override in docker environment docker warning pro service environment sets n8n_secure_cookie=false or node_tls_reject_unauthorized=0, weakening transport/session security. set n8n_secure_cookie=true behind https and remove node_tls_reject_unauthorized=0. cwe-614 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR016</span>
+          <a class="rule-id" href="/rules/dkr016.html" style="text-decoration:none;">DKR016</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -879,7 +879,7 @@
       </article>
       <article id="DKR017" class="rule-card" data-rule-card data-category="docker" data-severity="info" data-search="dkr017 writable root filesystem (read_only not enabled) docker info pro service does not enable read_only: true, allowing compromised processes to drop binaries or tamper with runtime files. enable read_only: true with explicit tmpfs or named volumes for writable paths. cwe-732 soc 2 cc6.1 iso 27001 a.8.9 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">DKR017</span>
+          <a class="rule-id" href="/rules/dkr017.html" style="text-decoration:none;">DKR017</a>
           <span class="rule-pill rule-pill-info">info</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -892,7 +892,7 @@
       </article>
       <article id="DKR018" class="rule-card" data-rule-card data-category="docker" data-severity="info" data-search="dkr018 missing container log rotation (logging.options.max-size) docker info pro service does not configure logging rotation (max-size / max-file), risking host disk exhaustion on noisy production containers. configure logging driver json-file with options max-size: '10m' and max-file: '3'. cwe-770 soc 2 a1.2 soc 2 cc7.2 iso 27001 a.8.6 iso 27001 a.8.15 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">DKR018</span>
+          <a class="rule-id" href="/rules/dkr018.html" style="text-decoration:none;">DKR018</a>
           <span class="rule-pill rule-pill-info">info</span>
           <span class="rule-pill">docker</span>
           <span class="rule-pill">pro</span>
@@ -905,7 +905,7 @@
       </article>
       <article id="PRX001" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx001 caddy admin api exposed outside localhost proxy error free caddyfile binds the unauthenticated admin api to 0.0.0.0, :2019, or a non-loopback address, allowing remote attackers to rewrite routes and hijack traffic. bind the caddy admin api strictly to localhost:2019 (or 127.0.0.1:2019) or disable it with 'admin off'. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX001</span>
+          <a class="rule-id" href="/rules/prx001.html" style="text-decoration:none;">PRX001</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -918,7 +918,7 @@
       </article>
       <article id="PRX002" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx002 automatic https disabled in caddyfile (auto_https off) proxy error free disabling auto_https (or certificate provisioning) prevents caddy from enforcing tls and automatic http-to-https upgrades. remove 'auto_https off' to keep automatic tls certificate provisioning and https redirection enabled. cwe-319 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX002</span>
+          <a class="rule-id" href="/rules/prx002.html" style="text-decoration:none;">PRX002</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -931,7 +931,7 @@
       </article>
       <article id="PRX003" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx003 cleartext http caddy site block without https redirect proxy error pro a public caddy site block explicitly listens on http:// or :80 without redirecting traffic to https://, exposing sessions and credentials in transit. use an https domain label (or https://) or add 'redir https://{host}{uri} permanent' inside the http block. cwe-319 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX003</span>
+          <a class="rule-id" href="/rules/prx003.html" style="text-decoration:none;">PRX003</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -944,7 +944,7 @@
       </article>
       <article id="PRX004" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx004 upstream tls verification disabled in caddy (tls_insecure_skip_verify) proxy error free caddy reverse_proxy transport sets tls_insecure_skip_verify, disabling certificate validation and enabling mitm attacks against upstream services. remove tls_insecure_skip_verify and trust the internal ca via tls_trusted_ca_certs. cwe-295 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX004</span>
+          <a class="rule-id" href="/rules/prx004.html" style="text-decoration:none;">PRX004</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -957,7 +957,7 @@
       </article>
       <article id="PRX005" class="rule-card" data-rule-card data-category="proxy" data-severity="warning" data-search="prx005 missing strict-transport-security (hsts) header in caddy proxy warning pro caddy site block does not emit a strict-transport-security header, leaving clients vulnerable to ssl stripping and protocol downgrade attacks. add 'header strict-transport-security &quot;max-age=31536000; includesubdomains; preload&quot;' to the site block or shared security snippet. cwe-523 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX005</span>
+          <a class="rule-id" href="/rules/prx005.html" style="text-decoration:none;">PRX005</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -970,7 +970,7 @@
       </article>
       <article id="PRX006" class="rule-card" data-rule-card data-category="proxy" data-severity="warning" data-search="prx006 missing x-content-type-options or x-frame-options headers in caddy proxy warning pro caddy site block omits x-content-type-options (nosniff) and/or clickjacking protection (x-frame-options or csp frame-ancestors). set 'x-content-type-options &quot;nosniff&quot;' and 'x-frame-options &quot;deny&quot;' (or csp frame-ancestors) via the header directive. cwe-693 soc 2 cc6.6 iso 27001 a.8.26 dora art. 9(2)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX006</span>
+          <a class="rule-id" href="/rules/prx006.html" style="text-decoration:none;">PRX006</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -983,7 +983,7 @@
       </article>
       <article id="PRX007" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx007 directory browsing enabled on caddy file_server (file_server browse) proxy error pro enabling 'file_server browse' exposes live directory indexes to anonymous visitors, leaking backups, dotfiles, and internal assets. remove the 'browse' option from file_server unless a public file mirror is explicitly intended. cwe-548 soc 2 cc6.1 iso 27001 a.8.3 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX007</span>
+          <a class="rule-id" href="/rules/prx007.html" style="text-decoration:none;">PRX007</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -996,7 +996,7 @@
       </article>
       <article id="PRX008" class="rule-card" data-rule-card data-category="proxy" data-severity="warning" data-search="prx008 debug mode or sensitive credential logging enabled in caddy proxy warning pro caddyfile enables global 'debug', 'level debug', or 'log_credentials', which can log authorization headers, cookies, and internal routing details in plaintext. remove 'debug' and 'log_credentials' and set production log level to info or warn. cwe-532 soc 2 cc7.2 iso 27001 a.8.15 dora art. 10">
         <div class="rule-card-head">
-          <span class="rule-id">PRX008</span>
+          <a class="rule-id" href="/rules/prx008.html" style="text-decoration:none;">PRX008</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -1009,7 +1009,7 @@
       </article>
       <article id="PRX009" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx009 traefik api/dashboard exposed insecurely (api.insecure: true) proxy error free traefik enables api.insecure (--api.insecure=true), publishing the unauthenticated dashboard and full internal service topology on port 8080. set api.insecure to false and expose api@internal strictly behind https with authentication and ip allowlisting. cwe-306 soc 2 cc6.1 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX009</span>
+          <a class="rule-id" href="/rules/prx009.html" style="text-decoration:none;">PRX009</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -1022,7 +1022,7 @@
       </article>
       <article id="PRX010" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx010 traefik docker provider auto-exposes containers (exposedbydefault: true) proxy error free traefik docker provider has exposedbydefault enabled (or omitted, which defaults to true), automatically publishing internal containers to the internet. set providers.docker.exposedbydefault to false and opt in only intended services via traefik.enable=true. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX010</span>
+          <a class="rule-id" href="/rules/prx010.html" style="text-decoration:none;">PRX010</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -1035,7 +1035,7 @@
       </article>
       <article id="PRX011" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx011 traefik docker socket mounted writable or exposed without proxy proxy error free traefik mounts /var/run/docker.sock without :ro or connects directly to the raw daemon socket, granting host root escalation if the proxy is compromised. mount /var/run/docker.sock with :ro and route traefik through a read-only docker socket proxy (e.g. tecnativa/docker-socket-proxy). cwe-269 soc 2 cc6.3 iso 27001 a.8.2 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX011</span>
+          <a class="rule-id" href="/rules/prx011.html" style="text-decoration:none;">PRX011</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">free</span>
@@ -1048,7 +1048,7 @@
       </article>
       <article id="PRX012" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx012 upstream tls verification disabled in traefik (insecureskipverify: true) proxy error pro traefik sets serverstransport.insecureskipverify: true, accepting forged or self-signed backend certificates without validation. set insecureskipverify to false and configure serverstransport.rootcas with your internal ca certificate. cwe-295 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX012</span>
+          <a class="rule-id" href="/rules/prx012.html" style="text-decoration:none;">PRX012</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -1061,7 +1061,7 @@
       </article>
       <article id="PRX013" class="rule-card" data-rule-card data-category="proxy" data-severity="warning" data-search="prx013 traefik http entrypoint (:80) missing https redirection proxy warning pro an http entrypoint listening on port :80 does not configure http.redirections.entrypoint to upgrade requests to https. configure entrypoints.web.http.redirections.entrypoint with to: websecure, scheme: https, and permanent: true. cwe-319 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX013</span>
+          <a class="rule-id" href="/rules/prx013.html" style="text-decoration:none;">PRX013</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -1074,7 +1074,7 @@
       </article>
       <article id="PRX014" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx014 weak tls minimum version (&lt; versiontls12) in traefik proxy error pro traefik tls options allow deprecated protocols (tls 1.0, tls 1.1, or sslv3), failing pci-dss, soc 2, and dora cryptographic standards. set tls.options.&lt;name&gt;.minversion to versiontls12 or versiontls13. cwe-327 soc 2 cc6.7 iso 27001 a.8.24 dora art. 9(3)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX014</span>
+          <a class="rule-id" href="/rules/prx014.html" style="text-decoration:none;">PRX014</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -1087,7 +1087,7 @@
       </article>
       <article id="PRX015" class="rule-card" data-rule-card data-category="proxy" data-severity="error" data-search="prx015 plaintext or weak password hash in traefik basicauth middleware proxy error pro traefik basicauth.users contains a cleartext password or weak md5/sha1/apr1 hash instead of a strong bcrypt ($2y$/$2b$) digest. generate bcrypt credentials with 'htpasswd -nbb admin &lt;password&gt;' and load them via secret files (usersfile) rather than inline configs. cwe-256 soc 2 cc6.1 iso 27001 a.5.17 dora art. 9(4)">
         <div class="rule-card-head">
-          <span class="rule-id">PRX015</span>
+          <a class="rule-id" href="/rules/prx015.html" style="text-decoration:none;">PRX015</a>
           <span class="rule-pill rule-pill-err">error</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
@@ -1100,7 +1100,7 @@
       </article>
       <article id="PRX016" class="rule-card" data-rule-card data-category="proxy" data-severity="warning" data-search="prx016 missing rate-limit middleware on traefik sensitive routes proxy warning pro traefik http routers expose api, admin, auth, or public endpoints without a ratelimit middleware, increasing brute-force and dos exposure. define an http.middlewares.&lt;name&gt;.ratelimit policy (average/burst) and attach it to sensitive http routers. cwe-770 soc 2 cc6.6 iso 27001 a.8.6 dora art. 11">
         <div class="rule-card-head">
-          <span class="rule-id">PRX016</span>
+          <a class="rule-id" href="/rules/prx016.html" style="text-decoration:none;">PRX016</a>
           <span class="rule-pill rule-pill-warn">warning</span>
           <span class="rule-pill">proxy</span>
           <span class="rule-pill">pro</span>
