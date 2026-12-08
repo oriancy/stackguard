@@ -38,9 +38,9 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Security Linter",
       "operatingSystem": "Windows, macOS, Linux, Web",
-      "softwareVersion": "0.2.2",
+      "softwareVersion": "0.3.0",
       "url": "https://stackguard.oriancy.com/",
-      "downloadUrl": "https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard",
       "description": "100% local, zero-telemetry security auditor for MCP configs (mcp.json), n8n workflows, Docker Compose, Caddyfile, and Traefik with 72 static rules, 1-click Quick Fixes, SARIF 2.1.0, and SOC 2 / ISO 27001 / DORA reports.",
       "publisher": {
         "@type": "Organization",
@@ -68,11 +68,11 @@
         },
         {
           "@type": "Offer",
-          "name": "StackGuard Pro — Team License (10 seats)",
-          "price": "49",
+          "name": "StackGuard Pro — Team License (10 seats · Founding -20%, reg. $49)",
+          "price": "39.20",
           "priceCurrency": "USD",
           "availability": "https://schema.org/InStock",
-          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF"
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
         }
       ]
     },
@@ -92,15 +92,15 @@
           "name": "Which editors and CI pipelines does StackGuard support?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "StackGuard installs in 1 click from the Microsoft VS Code Marketplace or Open VSX (Cursor, Windsurf, VSCodium), and runs in GitHub Actions, GitLab CI, or local terminals via stackguard-cli with native SARIF 2.1.0 output."
+            "text": "StackGuard v0.3.0 installs in 1 click from Open VSX (Cursor, Windsurf, VSCodium) or via direct .vsix release for VS Code, via Homebrew (brew install oriancy/tap/stackguard), and runs in GitHub Actions or GitLab CI with native SARIF 2.1.0 output."
           }
         },
         {
           "@type": "Question",
-          "name": "What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?",
+          "name": "What is included in StackGuard Pro ($39.20 Founding Team / $29 Solo) vs Free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports."
+            "text": "Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, client-ready print-PDF HTML/Markdown SOC 2 / ISO 27001 / DORA reports, and 4 production hardening playbooks."
           }
         },
         {
@@ -127,20 +127,20 @@
         </a>
         <nav class="top-nav" aria-label="Primary">
           <a href="#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
           <a href="#rules">72 Rules</a>
           <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
           <a href="#pricing">Pricing</a>
-          <a href="https://github.com/sebastienborne42/stackguard" target="_blank" rel="noopener">GitHub (MIT Core)</a>
-          <a href="/privacy.html">Privacy</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT Core)</a>
           <a href="/support.html">Support</a>
         </nav>
         <a
           class="header-pro-cta"
-          href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
           rel="noopener"
-          data-cta="nav-pro-29"
+          data-cta="nav-pro-team-founding"
         >
-          Pro $29
+          Team $39.20 (-20%)
         </a>
       </div>
     </header>
@@ -150,29 +150,28 @@
         <strong>Thank you for purchasing StackGuard Pro.</strong> Your Polar.sh license key (<code>STKG-...</code>) has been sent by email and is available in your Polar Customer Portal. Run <code>StackGuard: Activate Pro License Key</code> in VS Code, Cursor, or Windsurf.
       </div>
 
-      <span class="kicker">Browser Scanner · VS Code · Cursor · Windsurf · CI CLI</span>
+      <span class="kicker">v0.3.0 · Browser Scanner · Open VSX · Homebrew CLI · CI SARIF</span>
       <h1>Audit <code>mcp.json</code>, n8n, Docker Compose &amp; Caddy/Traefik before secrets or RCE hit production.</h1>
       <p class="lead">
-        StackGuard is a <strong>100% local, zero-telemetry static analyzer</strong> built for engineering teams shipping AI agents, automation stacks, and self-hosted reverse proxies. Test all 72 AST rules directly in your browser below—with <strong>0 bytes uploaded</strong>—inspect the open-source <a href="https://github.com/sebastienborne42/stackguard" target="_blank" rel="noopener">GitHub (MIT Core)</a>, or install the IDE extension and CI CLI.
+        StackGuard is a <strong>100% local, zero-telemetry static analyzer</strong> built for AI agencies and engineering teams shipping MCP agents, n8n stacks, Docker Compose, and reverse proxies. Test all 72 AST rules directly in your browser below—with <strong>0 bytes uploaded</strong>—inspect the open-source <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT Core)</a>, or preview an executive <a href="/sample-audit-report.html">print-PDF sample audit report</a> in 1 click.
       </p>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="#scanner" data-cta="hero-free-scan">Try Free Browser Scanner (0 Upload)</a>
+        <a class="btn btn-primary" href="#scanner" data-cta="hero-free-scan">Scan in Browser (0 Upload)</a>
         <a
           class="btn btn-green"
-          href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
           rel="noopener"
-          data-cta="hero-pro-29"
+          data-cta="hero-pro-team-founding"
         >
-          Pro Pack — $29 One-Time &rarr;
+          Pro Team — $39.20 Founding (-20%) &rarr;
         </a>
         <a
           class="btn btn-secondary"
-          href="https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard"
-          target="_blank"
-          rel="noopener"
+          href="/sample-audit-report.html"
+          data-cta="hero-sample-report"
         >
-          Install on VS Code Marketplace
+          Sample HTML/PDF Report
         </a>
         <a
           class="btn btn-secondary"
@@ -180,11 +179,19 @@
           target="_blank"
           rel="noopener"
         >
-          Open VSX (Cursor / Windsurf / VSCodium)
+          Open VSX v0.3.0 (Cursor / Windsurf)
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://github.com/oriancy/stackguard/releases/latest"
+          target="_blank"
+          rel="noopener"
+        >
+          Download .vsix (VS Code)
         </a>
       </div>
       <p class="store-line">
-        <strong>185+ Open VSX &amp; VS Marketplace installs</strong> · Live 1-click install · Free MIT Core · Pro (<a href="#pricing">$29 Solo / $39.20 Founding Team</a>) via Polar.sh — instant MoR VAT invoice &amp; <strong>14-day money-back guarantee</strong> (no subscription).
+        <strong>173+ Open VSX installs</strong> · v0.3.0 live · Free MIT Core · <strong>Pro Team $39.20 Founding</strong> (reg. $49, first 25 · 10 seats) or <a href="#pricing">Solo $29</a> via Polar.sh — instant MoR VAT invoice &amp; <strong>14-day no-questions-asked refund</strong> (no subscription).
       </p>
 
       <div class="facts-bar">
@@ -222,7 +229,7 @@
           <div class="demo-progress-fill"></div>
         </div>
         <ol class="demo-lines" id="sg-demo-lines">
-          <li class="demo-line demo-line-cmd" data-show-step="1"><span class="demo-prompt">$</span> npx @oriancy/stackguard-cli scan .</li>
+          <li class="demo-line demo-line-cmd" data-show-step="1"><span class="demo-prompt">$</span> brew install oriancy/tap/stackguard &amp;&amp; stackguard scan .</li>
           <li class="demo-line demo-line-muted" data-show-step="2">Scanning 4 local configs with 72 AST rules (0 network calls)...</li>
           <li class="demo-line demo-line-err" data-show-step="3"><span class="demo-sev">ERROR</span> <span class="demo-rule">MCP001</span> .cursor/mcp.json:7 — Hardcoded secret or API key in MCP config (CWE-798)</li>
           <li class="demo-line demo-line-err" data-show-step="4"><span class="demo-sev">ERROR</span> <span class="demo-rule">N8N001</span> workflows/intake.n8n.json:14 — Unauthenticated n8n Webhook trigger (CWE-306)</li>
@@ -234,13 +241,22 @@
           <span class="demo-note">Deterministic AST output · 0 telemetry · Inspect every rule in MIT source</span>
           <div class="demo-cta-row">
             <a class="btn btn-primary btn-sm" href="#scanner" data-cta="demo-live-scanner">Open Live Scanner &darr;</a>
+            <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html" data-cta="demo-sample-report">Sample PDF Report</a>
             <a
               class="btn btn-green btn-sm"
+              href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+              rel="noopener"
+              data-cta="demo-pro-team-founding"
+            >
+              Pro Team — $39.20 Founding &rarr;
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
               href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
               rel="noopener"
               data-cta="demo-pro-29"
             >
-              Pro Solo — $29 One-Time &rarr;
+              Solo $29
             </a>
           </div>
         </div>
@@ -254,7 +270,7 @@
         </div>
         <div class="trust-b-item">
           <span class="trust-b-kicker">License</span>
-          <strong><a href="https://github.com/sebastienborne42/stackguard" target="_blank" rel="noopener">MIT Open-Core</a></strong>
+          <strong><a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">MIT Open-Core</a></strong>
           <span>Inspect AST engine &amp; rules directly on GitHub</span>
         </div>
         <div class="trust-b-item">
@@ -269,8 +285,8 @@
         </div>
         <div class="trust-b-item">
           <span class="trust-b-kicker">Adoption</span>
-          <strong>185+ Installs</strong>
-          <span>Open VSX &amp; VS Code Marketplace</span>
+          <strong>173+ Open VSX Installs</strong>
+          <span>Cursor, Windsurf, VSCodium &amp; VS Code .vsix</span>
         </div>
       </section>
 
@@ -338,21 +354,24 @@
 
         <div class="upsell-strip">
           <div class="upsell-copy">
-            <strong>Ship this in CI/CD &amp; audit dossiers? Unlock StackGuard Pro Pack v0.2.2 once (no subscription).</strong>
-            Includes all 72 rules in IDE &amp; CLI, GitHub Code Scanning SARIF 2.1.0, client-ready HTML/Markdown SOC 2 / ISO 27001 / DORA reports, and hardened MCP/n8n/Docker/Proxy playbooks. Instant VAT/Sales Tax invoice via Polar.sh (MoR) · 14-day money-back guarantee.
+            <strong>Ship this in CI/CD &amp; client audit dossiers? Unlock StackGuard Pro Pack v0.3.0 once (no subscription).</strong>
+            Includes all 72 rules in IDE &amp; CLI, GitHub Code Scanning SARIF 2.1.0, white-label print-PDF HTML/Markdown SOC 2 / ISO 27001 / DORA reports, and 4 production hardening playbooks. Instant VAT/Sales Tax invoice via Polar.sh (MoR) · <strong>14-day no-questions-asked refund</strong>.
           </div>
           <div class="upsell-actions">
-            <a class="btn btn-secondary btn-sm" href="https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard" target="_blank" rel="noopener">
-              VS Code Marketplace
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+              Pro Team — $39.20 Founding (-20%)
+            </a>
+            <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">
+              Pro Solo ($29)
+            </a>
+            <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html">
+              View Sample PDF Report
             </a>
             <a class="btn btn-secondary btn-sm" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">
-              Open VSX (Cursor / Windsurf)
+              Open VSX v0.3.0
             </a>
-            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">
-              Unlock Pro Solo ($29)
-            </a>
-            <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
-              Pro Team — $39.20 Founding (-20%)
+            <a class="btn btn-secondary btn-sm" href="https://github.com/oriancy/stackguard/releases/latest" target="_blank" rel="noopener">
+              Download .vsix
             </a>
           </div>
         </div>
@@ -364,7 +383,7 @@
             <span class="sample-audit-kicker">INSPECT BEFORE YOU BUY · ZERO EMAIL REQUIRED</span>
             <h2>Sample Audit Output (SARIF 2.1.0 + Executive Fix Plan)</h2>
             <p class="sample-audit-sub">
-              Exact deterministic output generated locally by <code>stackguard-cli v0.2.2</code> on a 4-file AI stack (<code>.cursor/mcp.json</code>, <code>intake.n8n.json</code>, <code>docker-compose.yml</code>, <code>Caddyfile</code>).
+              Exact deterministic output generated locally by <code>stackguard-cli v0.3.0</code> on a 4-file AI stack (<code>.cursor/mcp.json</code>, <code>intake.n8n.json</code>, <code>docker-compose.yml</code>, <code>Caddyfile</code>). Also inspect the full <a href="/sample-audit-report.html">print-PDF executive HTML audit report</a> (zero email required).
             </p>
           </div>
           <div class="sample-audit-tabs" role="tablist" aria-label="Sample audit output formats">
@@ -378,7 +397,7 @@
   "version": "2.1.0",
   "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
   "runs": [{
-    "tool": { "driver": { "name": "StackGuard", "version": "0.2.2", "informationUri": "https://stackguard.oriancy.com/rules.html" } },
+    "tool": { "driver": { "name": "StackGuard", "version": "0.3.0", "informationUri": "https://stackguard.oriancy.com/rules.html" } },
     "results": [
       {
         "ruleId": "MCP001",
@@ -408,7 +427,7 @@
 
         <div id="sa-panel-plan" role="tabpanel" aria-labelledby="sa-tab-plan" class="sample-audit-panel" hidden>
           <pre class="sample-audit-pre"><code># StackGuard Executive Fix Plan — demo-ai-stack
-- Tool: StackGuard v0.2.2 (100% local · 0 bytes uploaded) · Integrity SHA-256: 8f91c2a7d04e...
+- Tool: StackGuard v0.3.0 (100% local · 0 bytes uploaded) · Integrity SHA-256: 8f91c2a7d04e...
 - Risk Score: 42/100 (HIGH RISK) · 3 Critical/Error · 2 Warning · 72 rules evaluated in 0.38s
 
 | Priority | Rule | File:Line | Control Mapping | 1-Step Remediation |
@@ -424,6 +443,9 @@
             <strong>Founding Batch (-20%, first 25 licenses, auto-applied)</strong> · Instant Polar.sh MoR VAT invoice · <strong>14-day no-questions-asked refund</strong>.
           </p>
           <div class="sample-audit-actions">
+            <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html">
+              Open Full Print-PDF Sample Report &rarr;
+            </a>
             <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
               Get Pro Team — $39.20 Founding (reg. $49) &rarr;
             </a>
@@ -526,24 +548,74 @@
         <strong>Zero-backend licensing via Polar.sh:</strong> When you activate a Pro key, StackGuard validates it directly against Polar's public Customer Portal endpoint (<code>POST https://api.polar.sh/v1/customer-portal/license-keys/validate</code>) and caches the activation in VS Code <code>SecretStorage</code> with a 14-day offline grace period. Your code never leaves your machine.
       </div>
 
+      <section id="agencies" class="agency-roi-band" aria-label="Built for AI Agencies and Self-Hosted Teams">
+        <div class="agency-roi-head">
+          <div>
+            <span class="agency-roi-kicker">BUILT FOR AI AGENCIES, N8N CONSULTANTS &amp; SELF-HOSTED TEAMS</span>
+            <h2>Deliver a client-ready AI stack security audit in 30 seconds — pay $39.20 once, never $500/mo.</h2>
+            <p class="agency-roi-sub">
+              Shipping self-hosted n8n, Docker Compose, Caddy/Traefik, and MCP servers for SMB clients? Hand over a verifiable, zero-upload HTML/PDF security dossier and hardened remediation playbook at deployment sign-off.
+            </p>
+          </div>
+        </div>
+        <div class="agency-roi-grid">
+          <div class="agency-roi-card">
+            <div class="agency-roi-num">30 sec</div>
+            <strong>1-Command Client Audit</strong>
+            <p>Run <code>stackguard scan .</code> locally with zero code uploaded. Catch Docker UFW bypasses, unauth webhooks, and MCP leaks before handover.</p>
+          </div>
+          <div class="agency-roi-card">
+            <div class="agency-roi-num">Print-PDF</div>
+            <strong>Executive Client Deliverable</strong>
+            <p>Export a clean, brandable HTML print-PDF report mapped to CWE, SOC 2, ISO 27001 &amp; DORA with SHA-256 tamper-evident seal.</p>
+          </div>
+          <div class="agency-roi-card">
+            <div class="agency-roi-num">$39.20 once</div>
+            <strong>10 Seats · Zero SaaS Tax</strong>
+            <p>Founding Batch (-20% off $49, first 25 licenses): covers your agency workstations + client CI runners permanently. Instant Polar VAT invoice.</p>
+          </div>
+        </div>
+        <div class="agency-roi-footer">
+          <p class="agency-roi-note">
+            <strong>Zero risk:</strong> Inspect the live report sample first (no email required) · <strong>14-day no-questions-asked refund</strong> via Polar.sh MoR.
+          </p>
+          <div class="agency-roi-actions">
+            <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html">Inspect Sample HTML/PDF Report</a>
+            <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+              Get Pro Team — $39.20 Founding (-20%) &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
       <h2 id="pricing">Simple One-Time Pricing (No Recurring Subscription)</h2>
       <div class="pricing-grid">
-        <div class="price-card">
+        <div class="price-card featured">
           <div>
-            <span class="price-badge price-badge-muted">MIT Core</span>
-            <h3>Free (MIT)</h3>
-            <div class="price-tag">$0</div>
-            <div class="price-sub">Free forever · No account required</div>
+            <span class="price-badge">Recommended · AI Agencies &amp; Teams · Founding -20%</span>
+            <h3>Pro — Team License</h3>
+            <div class="price-tag">$39.20 <s class="price-strike">$49</s></div>
+            <div class="price-sub">Founding Batch (first 25 licenses · -20% auto-applied) · Perpetual · 10 seats</div>
             <ul>
-              <li>All 72 rules in the 0-upload browser scanner above</li>
-              <li>25 critical rules in VS Code / Cursor / Windsurf</li>
-              <li>Real-time Problems panel &amp; 1-click Quick Fixes</li>
-              <li>100% offline &amp; zero telemetry</li>
+              <li>All <strong>72 rules</strong> across <strong>10 workstation &amp; CI runner seats</strong></li>
+              <li><strong>Client-ready print-PDF HTML &amp; Markdown</strong> SOC 2 / ISO 27001 / DORA reports (<a href="/sample-audit-report.html">preview sample</a>)</li>
+              <li>Drop-in <strong>GitHub Actions &amp; GitLab CI SARIF 2.1.0 PR Gates</strong></li>
+              <li><strong>4 complete production playbooks</strong> (MCP, n8n, Docker Compose, Caddy/Traefik) + team rulesets</li>
+              <li><strong>Instant VAT / Sales Tax invoice</strong> via Polar.sh (MoR) &amp; self-service seats</li>
             </ul>
           </div>
           <div>
-            <a class="btn btn-secondary" style="width:100%;" href="https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard" target="_blank" rel="noopener">Install Free on VS Code Marketplace</a>
-            <p class="price-guarantee">Also on <a href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX</a> (Cursor / Windsurf) · Zero account · MIT core</p>
+            <a class="btn btn-primary" style="width:100%;" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+              Buy Pro Team — $39.20 Founding (-20% Auto-Applied)
+            </a>
+            <a
+              class="btn btn-secondary expense-email-btn"
+              style="width:100%;margin-top:8px;"
+              href="mailto:?subject=Expense%20Request%3A%20StackGuard%20Pro%20Team%20(%2439.20%20Founding%20one-time%2C%2010%20seats)&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20expense%20StackGuard%20Pro%20Team%20(%2439.20%20Founding%20one-time%2C%20regular%20%2449%2C%20no%20subscription%2C%2010%20workstation%2FCI%20activations)%20to%20automate%20local%20security%20%26%20SOC%202%2FISO%2FDORA%20SARIF%20gates%20for%20our%20MCP%2C%20n8n%2C%20Docker%20Compose%2C%20and%20proxy%20configs.%0A%0A-%20100%25%20local%20%26%20zero-upload%20(no%20code%20or%20secrets%20leave%20our%20machines%2FCI)%0A-%20Instant%20VAT%2FSales%20Tax%20invoice%20via%20Polar.sh%20(Merchant%20of%20Record)%20%2B%2014-day%20refund%20guarantee%0A-%20Link%3A%20https%3A%2F%2Fstackguard.oriancy.com%2F%23pricing%0A%0AThanks!"
+            >
+              Expense Email (Manager Approval)
+            </a>
+            <p class="price-guarantee">14-day no-questions-asked refund · Instant MoR VAT invoice · 0 subscription</p>
           </div>
         </div>
 
@@ -558,55 +630,45 @@
               <li>Full 1-click Quick Fix suite &amp; multi-repo workspace audit</li>
               <li><strong>SARIF 2.1.0</strong> export (GitHub Code Scanning)</li>
               <li><strong>SOC 2 / ISO 27001 / DORA</strong> HTML + Markdown reports (SHA-256)</li>
-              <li>Pro Pack v0.2.2 CI templates, rulesets &amp; hardening playbooks</li>
+              <li>Pro Pack v0.3.0 CI templates, rulesets &amp; 4 hardening playbooks</li>
             </ul>
           </div>
           <div>
-            <a class="btn btn-secondary" style="width:100%;" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">
+            <a class="btn btn-secondary" style="width:100%;" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">
               Buy Solo License ($29 One-Time)
             </a>
-            <p class="price-guarantee">Instant MoR VAT invoice (Polar) · 14-day no-questions-asked refund</p>
+            <p class="price-guarantee">14-day no-questions-asked refund · Instant MoR VAT invoice (Polar)</p>
           </div>
         </div>
 
-        <div class="price-card featured">
+        <div class="price-card">
           <div>
-            <span class="price-badge">Best for Teams · Expense-Ready · Founding -20%</span>
-            <h3>Pro — Team License</h3>
-            <div class="price-tag">$39.20 <s class="price-strike">$49</s></div>
-            <div class="price-sub">Founding Batch (first 25 · -20% auto-applied) · Perpetual · 10 activations</div>
+            <span class="price-badge price-badge-muted">MIT Core</span>
+            <h3>Free (MIT)</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-sub">Free forever · No account required</div>
             <ul>
-              <li>Everything in Pro Solo + <strong>10 machine &amp; CI runner activations</strong></li>
-              <li>Drop-in <strong>GitHub Actions &amp; GitLab CI SARIF PR Gates</strong></li>
-              <li>Client-ready <strong>SOC 2 / ISO 27001 / DORA</strong> HTML &amp; Markdown generator</li>
-              <li>Self-service seat management via Polar Customer Portal</li>
-              <li><strong>Instant VAT / Sales Tax invoice</strong> via Polar (Merchant of Record)</li>
+              <li>All 72 rules in the 0-upload browser scanner above</li>
+              <li>25 critical rules in Cursor / Windsurf / VSCodium / VS Code</li>
+              <li>Real-time Problems panel &amp; 1-click Quick Fixes</li>
+              <li>Homebrew CLI (<code>brew install oriancy/tap/stackguard</code>) · 100% offline</li>
             </ul>
           </div>
           <div>
-            <a class="btn btn-primary" style="width:100%;" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING">
-              Buy Team License — $39.20 Founding (-20% Auto-Applied)
-            </a>
-            <a
-              class="btn btn-secondary expense-email-btn"
-              style="width:100%;margin-top:8px;"
-              href="mailto:?subject=Expense%20Request%3A%20StackGuard%20Pro%20Team%20(%2439.20%20Founding%20one-time%2C%2010%20seats)&amp;body=Hi%2C%0A%0AI%27d%20like%20to%20expense%20StackGuard%20Pro%20Team%20(%2439.20%20Founding%20one-time%2C%20regular%20%2449%2C%20no%20subscription%2C%2010%20workstation%2FCI%20activations)%20to%20automate%20local%20security%20%26%20SOC%202%2FISO%2FDORA%20SARIF%20gates%20for%20our%20MCP%2C%20n8n%2C%20Docker%20Compose%2C%20and%20proxy%20configs.%0A%0A-%20100%25%20local%20%26%20zero-upload%20(no%20code%20or%20secrets%20leave%20our%20machines%2FCI)%0A-%20Instant%20VAT%2FSales%20Tax%20invoice%20via%20Polar.sh%20(Merchant%20of%20Record)%20%2B%2014-day%20refund%20guarantee%0A-%20Link%3A%20https%3A%2F%2Fstackguard.oriancy.com%2F%23pricing%0A%0AThanks!"
-            >
-              Expense Email (Manager Approval)
-            </a>
-            <p class="price-guarantee">Expense-ready MoR invoice · 14-day no-questions-asked refund · 0 subscription</p>
+            <a class="btn btn-secondary" style="width:100%;" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Install Free on Open VSX (v0.3.0)</a>
+            <p class="price-guarantee">VS Code? <a href="https://github.com/oriancy/stackguard/releases/latest" target="_blank" rel="noopener">Download .vsix (GitHub Release)</a> · Zero account · MIT core</p>
           </div>
         </div>
       </div>
 
-      <section class="pack-manifest" aria-label="StackGuard Pro Pack v0.2.2 Contents">
-        <h3>What's inside StackGuard Pro Pack v0.2.2 (<code>stackguard-pro-pack-v0.2.2.zip</code> + Polar Key)</h3>
+      <section class="pack-manifest" aria-label="StackGuard Pro Pack v0.3.0 Contents">
+        <h3>What's inside StackGuard Pro Pack v0.3.0 (<code>stackguard-pro-pack-v0.3.0.zip</code> + Polar Key)</h3>
         <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
-          Built deterministically for air-gapped teams and CI/CD pipelines — zero telemetry, zero SaaS lock-in, perpetual commercial license.
+          Built deterministically for air-gapped teams, AI agencies, and CI/CD pipelines — zero telemetry, zero SaaS lock-in, perpetual commercial license. <a href="/sample-audit-report.html">Inspect the generated HTML/PDF client report sample &rarr;</a>
         </p>
         <div class="pack-manifest-grid">
           <div class="pack-manifest-item">
-            <strong>ide/stackguard-0.2.2.vsix</strong>
+            <strong>ide/stackguard-0.3.0.vsix</strong>
             Offline IDE extension for VS Code, Cursor, Windsurf &amp; VSCodium (all 72 rules + Quick Fixes).
           </div>
           <div class="pack-manifest-item">
@@ -688,13 +750,13 @@
         <div class="faq-item">
           <h3>Which editors and CI pipelines does StackGuard support?</h3>
           <p>
-            StackGuard installs in 1 click from the <a href="https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard" target="_blank" rel="noopener">Microsoft VS Code Marketplace</a> or <a href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX</a> (Cursor, Windsurf, VSCodium), and runs in GitHub Actions, GitLab CI, or local terminals via <code>stackguard-cli</code> with native SARIF 2.1.0 output.
+            StackGuard v0.3.0 installs in 1 click from <a href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX</a> (Cursor, Windsurf, VSCodium) or via direct <a href="https://github.com/oriancy/stackguard/releases/latest" target="_blank" rel="noopener">.vsix release for VS Code</a>, via Homebrew (<code>brew install oriancy/tap/stackguard</code>), and runs in GitHub Actions or GitLab CI with native SARIF 2.1.0 output.
           </p>
         </div>
         <div class="faq-item">
-          <h3>What is included in StackGuard Pro ($29 Solo / $49 Team) vs Free?</h3>
+          <h3>What is included in StackGuard Pro ($39.20 Founding Team / $29 Solo) vs Free?</h3>
           <p>
-            Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, and SHA-256 sealed SOC 2 / ISO 27001 / DORA compliance reports.
+            Free includes 25 critical IDE rules and 1-click Quick Fixes with zero telemetry. Pro is a one-time payment (no subscription) that unlocks all 72 rules in IDE and CLI, multi-repo workspace audits, SARIF 2.1.0 export for GitHub Code Scanning, client-ready print-PDF HTML/Markdown SOC 2 / ISO 27001 / DORA reports (<a href="/sample-audit-report.html">view live sample</a>), and 4 complete hardening playbooks.
           </p>
         </div>
         <div class="faq-item">
@@ -706,8 +768,13 @@
       </div>
 
       <div class="cross-links">
-        <strong>Step-by-Step Remediation Guides (Before/After Diffs + Embedded 0-Upload Scanner)</strong>
+        <strong>Step-by-Step Remediation Guides, Comparisons &amp; 2026 Security Checklists</strong>
         <div class="cross-links-row">
+          <a href="/sample-audit-report.html">Sample Print-PDF Client Audit Report</a>
+          <a href="/stackguard-vs-gitleaks-trufflehog.html">StackGuard vs Gitleaks &amp; TruffleHog</a>
+          <a href="/stackguard-vs-checkov-semgrep.html">StackGuard vs Checkov &amp; Semgrep</a>
+          <a href="/n8n-security-audit-checklist.html">n8n Security Audit Checklist (2026)</a>
+          <a href="/mcp-owasp-agentic-checklist.html">MCP &amp; OWASP Agentic Security Checklist</a>
           <a href="/fix-mcp-json-hardcoded-secrets.html">Fix mcp.json Hardcoded Secrets (MCP001–MCP006)</a>
           <a href="/fix-n8n-unauthenticated-webhooks.html">Fix n8n Unauthenticated Webhooks &amp; RCE (N8N001–N8N006)</a>
           <a href="/fix-docker-compose-exposed-ports.html">Fix Docker Compose Exposed Ports &amp; docker.sock (DKR001–DKR006)</a>
@@ -800,8 +867,13 @@
           <a href="mailto:support@oriancy.com">support@oriancy.com</a>
         </div>
         <div class="footer-links">
+          <a href="/sample-audit-report.html">Sample PDF Report</a>
           <a href="/rules.html">72 Rules Hub</a>
-          <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan & Trivy</a>
+          <a href="/stackguard-vs-mcp-scan-trivy.html">vs mcp-scan &amp; Trivy</a>
+          <a href="/stackguard-vs-gitleaks-trufflehog.html">vs Gitleaks &amp; TruffleHog</a>
+          <a href="/stackguard-vs-checkov-semgrep.html">vs Checkov &amp; Semgrep</a>
+          <a href="/n8n-security-audit-checklist.html">n8n Audit Checklist</a>
+          <a href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>
           <a href="/llms-full.txt">llms-full.txt</a>
           <a href="/rss.xml">RSS</a>
           <a href="/mcp-security-scanner.html">MCP Scanner</a>

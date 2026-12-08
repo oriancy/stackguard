@@ -5,8 +5,43 @@
     <link>https://stackguard.oriancy.com/</link>
     <description>72 local static security rules (MCP001–PRX016), remediation guides, and comparisons for self-hosted AI stacks.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 19:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 12:00:00 +0000</lastBuildDate>
     <atom:link href="https://stackguard.oriancy.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sample Security Audit Report (Print-PDF) | StackGuard v0.3.0</title>
+      <link>https://stackguard.oriancy.com/sample-audit-report.html</link>
+      <guid isPermaLink="true">https://stackguard.oriancy.com/sample-audit-report.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Inspect a real executive print-PDF HTML security audit dossier generated locally by StackGuard Pro v0.3.0 for n8n, Docker Compose, MCP, and Caddyfile stacks (zero email required).</description>
+    </item>
+    <item>
+      <title>StackGuard vs Gitleaks &amp; TruffleHog (2026) | StackGuard</title>
+      <link>https://stackguard.oriancy.com/stackguard-vs-gitleaks-trufflehog.html</link>
+      <guid isPermaLink="true">https://stackguard.oriancy.com/stackguard-vs-gitleaks-trufflehog.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Honest 2026 comparison of StackGuard vs Gitleaks and TruffleHog across Git secret history, live token verification, n8n, MCP, Docker Compose UFW bypass, and print-PDF client reports.</description>
+    </item>
+    <item>
+      <title>StackGuard vs Checkov &amp; Semgrep (2026) | StackGuard</title>
+      <link>https://stackguard.oriancy.com/stackguard-vs-checkov-semgrep.html</link>
+      <guid isPermaLink="true">https://stackguard.oriancy.com/stackguard-vs-checkov-semgrep.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Compare StackGuard vs Checkov and Semgrep: Terraform and enterprise SAST vs 0-upload 50 ms local AST auditing for Docker Compose, n8n, MCP, and Caddy/Traefik.</description>
+    </item>
+    <item>
+      <title>n8n Security Audit Checklist (2026 Production) | StackGuard</title>
+      <link>https://stackguard.oriancy.com/n8n-security-audit-checklist.html</link>
+      <guid isPermaLink="true">https://stackguard.oriancy.com/n8n-security-audit-checklist.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Complete 2026 self-hosted n8n security checklist covering Docker UFW port 5678 bypass, N8N_ENCRYPTION_KEY, SSRF/IMDS, SQLite locks, webhook auth, and encrypted age+R2 backups.</description>
+    </item>
+    <item>
+      <title>MCP &amp; OWASP Agentic Security Checklist (2026) | StackGuard</title>
+      <link>https://stackguard.oriancy.com/mcp-owasp-agentic-checklist.html</link>
+      <guid isPermaLink="true">https://stackguard.oriancy.com/mcp-owasp-agentic-checklist.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Practical 2026 MCP server and OWASP Agentic Top 10 checklist for tool poisoning, command injection, exposed stdio/SSE listeners, unpinned npx packages, and env secrets.</description>
+    </item>
     <item>
       <title>Free Caddyfile &amp; Traefik Security Linter — 16 Automated Hardening Checks, 0 Upload | StackGuard</title>
       <link>https://stackguard.oriancy.com/caddy-traefik-hardening.html</link>

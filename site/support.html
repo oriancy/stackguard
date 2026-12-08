@@ -62,44 +62,45 @@
         Quickstart for VS Code, Cursor, Windsurf, and CI pipelines—plus license seat management and direct engineering support.
       </p>
 
-      <h2 id="install">1. Installation (VS Code, Cursor, Windsurf)</h2>
+      <h2 id="install">1. Installation (Open VSX, VS Code .vsix &amp; Homebrew CLI — v0.3.0)</h2>
       <p>
-        Install from Open VSX (Cursor, Windsurf, VSCodium, Gitpod) or grab the signed <code>.vsix</code> from GitHub Release <code>v0.2.1</code> for VS Code (VS Code Marketplace verification in progress). Air-gapped machine? Download the local <code>.vsix</code> (232 KB, zero telemetry) and verify its checksum below.
+        Install <strong>StackGuard v0.3.0</strong> in 1 click from Open VSX (Cursor, Windsurf, VSCodium, Gitpod), download the latest signed <code>.vsix</code> directly from GitHub Releases for VS Code, or install the standalone local CLI via Homebrew.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX v0.2.1 (Cursor / Windsurf / VSCodium)</a>
-        <a class="btn btn-secondary" href="https://github.com/sebastienborne42/stackguard/releases/latest" target="_blank" rel="noopener">VS Code .vsix (Release v0.2.1)</a>
-        <a class="btn btn-secondary" href="/downloads/stackguard-0.2.1.vsix" download="stackguard-0.2.1.vsix">Download stackguard-0.2.1.vsix</a>
+        <a class="btn btn-primary" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Open VSX v0.3.0 (Cursor / Windsurf / VSCodium)</a>
+        <a class="btn btn-secondary" href="https://github.com/oriancy/stackguard/releases/latest" target="_blank" rel="noopener">Download .vsix (GitHub Release v0.3.0)</a>
+        <a class="btn btn-secondary" href="/sample-audit-report.html">Inspect Sample HTML/PDF Report</a>
       </div>
-      <pre class="code-block"># Open VSX (Cursor / Windsurf / VSCodium)
+      <pre class="code-block"># Homebrew CLI (macOS / Linux)
+brew install oriancy/tap/stackguard
+stackguard scan .
+
+# Open VSX (Cursor / Windsurf / VSCodium)
 cursor --install-extension oriancy.stackguard
 
-# VS Code / Offline .vsix — verify checksum (optional)
-shasum -a 256 stackguard-0.2.1.vsix
-# Expected: d3d794354555d1817369f6c53229ed784d91fd22407c9758f358606fd729db3e
-
-code --install-extension stackguard-0.2.1.vsix
+# VS Code / Air-gapped .vsix install (from GitHub Releases v0.3.0)
+code --install-extension stackguard-0.3.0.vsix
 # Or for Cursor / Windsurf:
-cursor --install-extension stackguard-0.2.1.vsix
-windsurf --install-extension stackguard-0.2.1.vsix</pre>
+cursor --install-extension stackguard-0.3.0.vsix
+windsurf --install-extension stackguard-0.3.0.vsix</pre>
 
       <h2>2. Activating a Pro License Key</h2>
       <ol>
-        <li>Purchase a <a href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe">Solo ($29)</a> or <a href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF">Team ($49)</a> license via Polar.sh.</li>
+        <li>Purchase a <a href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team ($39.20 Founding -20%, reg. $49 · 10 seats)</a> or <a href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29 · 3 seats)</a> license via Polar.sh (14-day no-questions-asked refund, instant VAT invoice).</li>
         <li>Copy your <code>STKG-...</code> license key from the confirmation email or Polar Customer Portal.</li>
         <li>Open the Command Palette (<code>Cmd+Shift+P</code> / <code>Ctrl+Shift+P</code>) and run <strong>StackGuard: Activate Pro License Key (Polar.sh)</strong>.</li>
         <li>To revoke or free an old machine seat, manage activations directly inside your Polar Customer Portal or run <strong>StackGuard: Remove Stored Pro License</strong>.</li>
       </ol>
 
-      <h2>3. Headless CI / GitHub Code Scanning (<code>stackguard-cli</code>)</h2>
+      <h2>3. Headless CI / GitHub Code Scanning (<code>stackguard</code>)</h2>
       <pre class="code-block"># Export SARIF 2.1.0 for GitHub Code Scanning (Pro license)
-STACKGUARD_LICENSE_KEY="STKG-..." stackguard-cli . --format sarif --out stackguard.sarif
+STACKGUARD_LICENSE_KEY="STKG-..." stackguard scan . --format sarif --out stackguard.sarif
 
-# Export SOC 2 / ISO 27001 / DORA Markdown report with SHA-256 seal
-STACKGUARD_LICENSE_KEY="STKG-..." stackguard-cli . --format markdown --out audit-report.md
+# Export SOC 2 / ISO 27001 / DORA Markdown &amp; client HTML report with SHA-256 seal
+STACKGUARD_LICENSE_KEY="STKG-..." stackguard scan . --format markdown --out audit-report.md
 
 # Free offline check (25 critical rules)
-stackguard-cli . --free --fail-on error</pre>
+stackguard scan . --free --fail-on error</pre>
 
       <h2>4. Contact &amp; Refunds</h2>
       <div class="card">

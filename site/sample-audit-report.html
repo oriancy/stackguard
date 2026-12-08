@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample Security Audit Report (Print-PDF) | StackGuard</title>
+    <meta
+      name="description"
+      content="Inspect a real print-PDF HTML security audit dossier generated locally by StackGuard Pro v0.3.0 for n8n, Docker Compose, MCP &amp; Caddyfile stacks. Zero email."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/sample-audit-report.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/sample-audit-report.html" />
+    <meta property="og:title" content="Sample Security Audit Report (Print-PDF) | StackGuard" />
+    <meta
+      property="og:description"
+      content="Real client-ready HTML print-PDF security audit dossier generated locally by StackGuard Pro v0.3.0 for MCP, n8n, Docker Compose &amp; Caddy."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sample Security Audit Report (Print-PDF) | StackGuard" />
+    <meta
+      name="twitter:description"
+      content="Inspect an executive HTML print-PDF security audit report for n8n, Docker Compose, MCP &amp; Caddy generated locally with 0 bytes uploaded."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .report-toolbar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin: 22px 0 20px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 16px;
+      }
+      .report-toolbar-meta {
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+      .report-toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .report-sheet {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 32px 34px;
+        margin-bottom: 36px;
+      }
+      .report-doc-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px 24px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--ink);
+        margin-bottom: 22px;
+      }
+      .report-doc-kicker {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--navy);
+        margin-bottom: 6px;
+        display: block;
+      }
+      .report-doc-head h1 {
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+      .report-doc-meta {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+        line-height: 1.6;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 10px 14px;
+        min-width: 260px;
+      }
+      .report-kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .report-kpi {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 14px 16px;
+      }
+      .report-kpi-val {
+        font-family: var(--mono);
+        font-size: 1.38rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.2;
+      }
+      .report-kpi-val.is-crit { color: var(--crimson); }
+      .report-kpi-val.is-warn { color: var(--amber); }
+      .report-kpi-val.is-ok { color: var(--green); }
+      .report-kpi-lbl {
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+        margin-top: 4px;
+      }
+      .report-section-title {
+        font-size: 1.15rem;
+        margin: 26px 0 12px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      .report-finding {
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--crimson);
+        border-radius: 5px;
+        padding: 16px 18px;
+        margin-bottom: 16px;
+        background: var(--surface);
+        break-inside: avoid;
+      }
+      .report-finding.is-high {
+        border-left-color: var(--amber);
+      }
+      .report-finding-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 10px;
+        margin-bottom: 8px;
+      }
+      .report-rule-id {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        font-weight: 700;
+        background: var(--ink);
+        color: #f7f5f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+      }
+      .report-sev-pill {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      .report-sev-crit { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+      .report-sev-high { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+      .report-loc {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--ink-muted);
+      }
+      .report-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .report-tag {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        padding: 2px 7px;
+        border-radius: 4px;
+      }
+      .report-diff-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 10px;
+      }
+      .report-diff-box {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .report-diff-head {
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--border);
+      }
+      .report-diff-head.is-bad { background: #fef2f2; color: #991b1b; }
+      .report-diff-head.is-good { background: #ecfdf5; color: #166534; }
+      .report-diff-pre {
+        margin: 0;
+        padding: 10px 12px;
+        background: #0f172a;
+        color: #e2e8f0;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.48;
+        overflow-x: auto;
+      }
+      .report-seal-box {
+        margin-top: 24px;
+        padding: 14px 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .report-disclaimer {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+        line-height: 1.55;
+      }
+      .status-pill-pass {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: #ecfdf5;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      .status-pill-fail {
+        display: inline-block;
+        font-family: var(--mono);
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: #fef2f2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+      @media (max-width: 780px) {
+        .report-sheet { padding: 18px 16px; }
+        .report-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .report-diff-grid { grid-template-columns: 1fr; }
+        .report-tags { margin-left: 0; }
+      }
+      @media print {
+        @page { margin: 14mm; }
+        html, body { background: #ffffff; color: #111827; font-size: 11pt; }
+        .site-header, .site-footer, .report-toolbar, .pro-strip, .no-print { display: none !important; }
+        .wrap { max-width: 100%; padding: 0; }
+        .report-sheet { border: 0; padding: 0; margin: 0; }
+        .report-diff-pre { background: #f8fafc; color: #0f172a; border-top: 1px solid #cbd5e1; white-space: pre-wrap; word-break: break-word; }
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "StackGuard Pro v0.3.0 — Sample Client Security Audit Report (Print-PDF)",
+      "description": "Realistic client-ready HTML print-PDF security audit dossier generated locally by StackGuard Pro v0.3.0 across MCP, n8n, Docker Compose, and Caddyfile.",
+      "url": "https://stackguard.oriancy.com/sample-audit-report.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sample Security Audit Report",
+          "item": "https://stackguard.oriancy.com/sample-audit-report.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html" aria-current="page">Sample Report</a>
+          <a href="/rules.html">72 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="report-toolbar no-print" role="region" aria-label="Sample report controls">
+        <div class="report-toolbar-meta">
+          <strong>Live Deliverable Preview (No Email Required)</strong> · Click <strong>Print / Save PDF</strong> to test the print layout generated by <code>stackguard-cli v0.3.0</code>.
+        </div>
+        <div class="report-toolbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="print-report">
+            Print / Save PDF
+          </button>
+          <a class="btn btn-green btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+            Unlock Pro Team — $39.20 Founding (-20%)
+          </a>
+          <a class="btn btn-secondary btn-sm" href="/#scanner">
+            Run Live Scanner
+          </a>
+        </div>
+      </div>
+
+      <article class="report-sheet" aria-label="Executive Security Audit Report">
+        <div class="report-doc-head">
+          <div>
+            <span class="report-doc-kicker">EXECUTIVE SECURITY AUDIT DOSSIER · STATIC AST REPORT</span>
+            <h1>Self-Hosted AI &amp; Automation Stack Audit</h1>
+            <p class="lead" style="margin:0;max-width:58ch;">
+              Client: <strong>Acme Logistics GmbH (Staging Automation Stack)</strong><br />
+              Prepared by: <strong>Northstar AI Agency</strong> · Generated 100% locally (0 bytes uploaded)
+            </p>
+          </div>
+          <div class="report-doc-meta">
+            <div><strong>Engine:</strong> StackGuard Pro v0.3.0</div>
+            <div><strong>Audit Date:</strong> 2026-12-08 09:42 UTC</div>
+            <div><strong>Scope:</strong> 4 files (MCP, n8n, Docker, Caddy)</div>
+            <div><strong>Rules Evaluated:</strong> 72 deterministic AST rules</div>
+            <div><strong>Scan Time / Egress:</strong> 0.38 s · 0 bytes uploaded</div>
+          </div>
+        </div>
+
+        <div class="report-kpi-grid">
+          <div class="report-kpi">
+            <div class="report-kpi-val is-crit">42 / 100</div>
+            <div class="report-kpi-lbl">Overall Health Score (HIGH RISK)</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-val is-crit">4 Critical</div>
+            <div class="report-kpi-lbl">Blocking errors (Exit code 1)</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-val is-warn">2 High/Warn</div>
+            <div class="report-kpi-lbl">Hardening gaps before go-live</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-val is-ok">0 bytes</div>
+            <div class="report-kpi-lbl">External network egress during audit</div>
+          </div>
+        </div>
+
+        <h2 class="report-section-title">1. Executive Risk Summary by Stack Layer</h2>
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Layer &amp; File</th>
+                <th>Score</th>
+                <th>Blocking Errors</th>
+                <th>Warnings</th>
+                <th>Primary Exposure</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Docker Compose</strong> (<code>docker-compose.yml</code>)</td>
+                <td><strong>30 / 100</strong></td>
+                <td>2 (<code>DKR001</code>, <code>DKR015</code>)</td>
+                <td>0</td>
+                <td>Postgres <code>5432</code> &amp; n8n <code>5678</code> bound to <code>0.0.0.0</code> (bypasses UFW); missing <code>N8N_ENCRYPTION_KEY</code></td>
+              </tr>
+              <tr>
+                <td><strong>n8n Workflow</strong> (<code>workflows/customer-intake.n8n.json</code>)</td>
+                <td><strong>35 / 100</strong></td>
+                <td>1 (<code>N8N001</code>)</td>
+                <td>1 (<code>N8N019</code>)</td>
+                <td>Public Webhook trigger with <code>authentication: "none"</code> and wildcard CORS <code>*</code></td>
+              </tr>
+              <tr>
+                <td><strong>MCP Agent Config</strong> (<code>.cursor/mcp.json</code>)</td>
+                <td><strong>45 / 100</strong></td>
+                <td>2 (<code>MCP001</code>, <code>MCP002</code>)</td>
+                <td>0</td>
+                <td>Hardcoded <code>OPENAI_API_KEY</code> and unpinned <code>npx -y</code> filesystem server</td>
+              </tr>
+              <tr>
+                <td><strong>Reverse Proxy</strong> (<code>Caddyfile</code>)</td>
+                <td><strong>65 / 100</strong></td>
+                <td>0</td>
+                <td>1 (<code>PRX001</code> / <code>PRX005</code>)</td>
+                <td>Admin API exposed on <code>0.0.0.0:2019</code> and missing HSTS / hardening headers</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="report-section-title">2. Compliance Control Mapping (SOC 2 · ISO 27001 · EU DORA · OWASP Agentic)</h2>
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Framework Control</th>
+                <th>Control Objective</th>
+                <th>Status</th>
+                <th>Triggered Rule IDs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SOC 2 CC6.1</strong></td>
+                <td>Logical access &amp; credential protection</td>
+                <td><span class="status-pill-fail">FAIL</span></td>
+                <td><code>MCP001</code>, <code>N8N001</code>, <code>DKR015</code></td>
+              </tr>
+              <tr>
+                <td><strong>SOC 2 CC6.6</strong></td>
+                <td>Network boundary &amp; host perimeter hardening</td>
+                <td><span class="status-pill-fail">FAIL</span></td>
+                <td><code>DKR001</code>, <code>PRX001</code></td>
+              </tr>
+              <tr>
+                <td><strong>ISO 27001 A.8.24</strong></td>
+                <td>Use of cryptography &amp; key management</td>
+                <td><span class="status-pill-fail">FAIL</span></td>
+                <td><code>DKR015</code>, <code>MCP001</code></td>
+              </tr>
+              <tr>
+                <td><strong>EU DORA Art. 9</strong></td>
+                <td>ICT protection, prevention &amp; network segmentation</td>
+                <td><span class="status-pill-fail">FAIL</span></td>
+                <td><code>DKR001</code>, <code>N8N001</code>, <code>PRX001</code></td>
+              </tr>
+              <tr>
+                <td><strong>OWASP Agentic ASI02/ASI05</strong></td>
+                <td>Supply-chain pinning &amp; least-privilege agent execution</td>
+                <td><span class="status-pill-fail">FAIL</span></td>
+                <td><code>MCP002</code></td>
+              </tr>
+              <tr>
+                <td><strong>TLS Transport Integrity</strong></td>
+                <td>Automatic HTTPS &amp; verified upstream certificates</td>
+                <td><span class="status-pill-pass">PASS</span></td>
+                <td>0 violations (<code>PRX002</code>, <code>PRX004</code>, <code>N8N004</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 class="report-section-title">3. Detailed Findings &amp; Verified Remediation Diffs</h2>
+
+        <section class="report-finding">
+          <div class="report-finding-head">
+            <span class="report-rule-id">DKR001</span>
+            <span class="report-sev-pill report-sev-crit">CRITICAL / ERROR</span>
+            <span class="report-loc">docker-compose.yml:19</span>
+            <div class="report-tags">
+              <span class="report-tag">CWE-668</span>
+              <span class="report-tag">SOC 2 CC6.6</span>
+              <span class="report-tag">DORA Art. 9</span>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;">
+            <strong>Database port <code>5432:5432</code> and n8n port <code>5678:5678</code> are published on <code>0.0.0.0</code>.</strong> On Linux VPS hosts, Docker writes directly to <code>iptables</code> and silently bypasses UFW rules, exposing Postgres and the n8n UI directly to the public Internet.
+          </p>
+          <div class="report-diff-grid">
+            <div class="report-diff-box">
+              <div class="report-diff-head is-bad">Before (Vulnerable)</div>
+              <pre class="report-diff-pre">services:
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+  n8n:
+    image: n8nio/n8n:1.72.1
+    ports:
+      - "5678:5678"</pre>
+            </div>
+            <div class="report-diff-box">
+              <div class="report-diff-head is-good">After (Hardened Fix)</div>
+              <pre class="report-diff-pre">services:
+  postgres:
+    image: postgres:16-alpine
+    networks: [internal]
+  n8n:
+    image: n8nio/n8n:1.72.1
+    ports:
+      - "127.0.0.1:5678:5678"
+    networks: [internal]</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-finding">
+          <div class="report-finding-head">
+            <span class="report-rule-id">DKR015</span>
+            <span class="report-sev-pill report-sev-crit">CRITICAL / ERROR</span>
+            <span class="report-loc">docker-compose.yml:26</span>
+            <div class="report-tags">
+              <span class="report-tag">CWE-321</span>
+              <span class="report-tag">SOC 2 CC6.1</span>
+              <span class="report-tag">ISO A.8.24</span>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;">
+            <strong>n8n service is missing an explicit <code>N8N_ENCRYPTION_KEY</code>.</strong> Without a pinned secret injected from the host environment or secrets store, credential vaults cannot be reliably restored across backups or container rebuilds.
+          </p>
+          <div class="report-diff-grid">
+            <div class="report-diff-box">
+              <div class="report-diff-head is-bad">Before (Vulnerable)</div>
+              <pre class="report-diff-pre">  n8n:
+    environment:
+      - DB_TYPE=postgresdb
+      - N8N_HOST=n8n.acme-logistics.example</pre>
+            </div>
+            <div class="report-diff-box">
+              <div class="report-diff-head is-good">After (Hardened Fix)</div>
+              <pre class="report-diff-pre">  n8n:
+    environment:
+      - DB_TYPE=postgresdb
+      - N8N_HOST=n8n.acme-logistics.example
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:?required}</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-finding">
+          <div class="report-finding-head">
+            <span class="report-rule-id">N8N001</span>
+            <span class="report-sev-pill report-sev-crit">CRITICAL / ERROR</span>
+            <span class="report-loc">workflows/customer-intake.n8n.json:14</span>
+            <div class="report-tags">
+              <span class="report-tag">CWE-306</span>
+              <span class="report-tag">SOC 2 CC6.1</span>
+              <span class="report-tag">ISO A.8.5</span>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;">
+            <strong>Unauthenticated n8n Webhook trigger (<code>authentication: "none"</code>) paired with wildcard CORS (<code>N8N019</code>).</strong> Any external caller can trigger downstream CRM and billing workflows without authentication.
+          </p>
+          <div class="report-diff-grid">
+            <div class="report-diff-box">
+              <div class="report-diff-head is-bad">Before (Vulnerable)</div>
+              <pre class="report-diff-pre">{
+  "type": "n8n-nodes-base.webhook",
+  "parameters": {
+    "path": "customer-intake",
+    "authentication": "none",
+    "options": { "allowedOrigins": "*" }
+  }
+}</pre>
+            </div>
+            <div class="report-diff-box">
+              <div class="report-diff-head is-good">After (Hardened Fix)</div>
+              <pre class="report-diff-pre">{
+  "type": "n8n-nodes-base.webhook",
+  "parameters": {
+    "path": "customer-intake",
+    "authentication": "headerAuth",
+    "options": { "allowedOrigins": "https://app.acme-logistics.example" }
+  }
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-finding">
+          <div class="report-finding-head">
+            <span class="report-rule-id">MCP001</span>
+            <span class="report-rule-id">MCP002</span>
+            <span class="report-sev-pill report-sev-crit">CRITICAL / ERROR</span>
+            <span class="report-loc">.cursor/mcp.json:7</span>
+            <div class="report-tags">
+              <span class="report-tag">CWE-798</span>
+              <span class="report-tag">CWE-829</span>
+              <span class="report-tag">OWASP ASI02</span>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;">
+            <strong>Hardcoded API credential in <code>env.OPENAI_API_KEY</code> and unpinned <code>npx -y</code> MCP server package.</strong> Committing plaintext keys leaks billing/data access, while floating <code>npx -y</code> pulls unreviewed upstream releases at agent startup.
+          </p>
+          <div class="report-diff-grid">
+            <div class="report-diff-box">
+              <div class="report-diff-head is-bad">Before (Vulnerable)</div>
+              <pre class="report-diff-pre">{
+  "command": "npx",
+  "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"],
+  "env": { "OPENAI_API_KEY": "demo_hardcoded_key_redacted" }
+}</pre>
+            </div>
+            <div class="report-diff-box">
+              <div class="report-diff-head is-good">After (Hardened Fix)</div>
+              <pre class="report-diff-pre">{
+  "command": "npx",
+  "args": ["@modelcontextprotocol/server-filesystem@0.6.2", "./workspace"],
+  "env": { "OPENAI_API_KEY": "${input:OPENAI_API_KEY}" }
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <section class="report-finding is-high">
+          <div class="report-finding-head">
+            <span class="report-rule-id">PRX001</span>
+            <span class="report-rule-id">PRX005</span>
+            <span class="report-sev-pill report-sev-high">HIGH / WARNING</span>
+            <span class="report-loc">Caddyfile:2</span>
+            <div class="report-tags">
+              <span class="report-tag">CWE-668</span>
+              <span class="report-tag">CWE-523</span>
+              <span class="report-tag">ISO A.8.20</span>
+            </div>
+          </div>
+          <p style="margin:0 0 8px;">
+            <strong>Caddy admin endpoint exposed on <code>0.0.0.0:2019</code> and missing HSTS / hardening headers.</strong> Anyone reaching port 2019 can hot-reload proxy routes; add <code>admin off</code> and explicit transport security headers.
+          </p>
+          <div class="report-diff-grid">
+            <div class="report-diff-box">
+              <div class="report-diff-head is-bad">Before (Vulnerable)</div>
+              <pre class="report-diff-pre">{
+  admin 0.0.0.0:2019
+}
+n8n.acme-logistics.example {
+  reverse_proxy 127.0.0.1:5678
+}</pre>
+            </div>
+            <div class="report-diff-box">
+              <div class="report-diff-head is-good">After (Hardened Fix)</div>
+              <pre class="report-diff-pre">{
+  admin off
+}
+n8n.acme-logistics.example {
+  header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  header X-Content-Type-Options "nosniff"
+  header X-Frame-Options "DENY"
+  reverse_proxy 127.0.0.1:5678
+}</pre>
+            </div>
+          </div>
+        </section>
+
+        <h2 class="report-section-title">4. Verification Commands &amp; Integrity Seal</h2>
+        <pre class="code-block"># Re-run locally after applying remediations (target: 0 blocking errors, exit code 0)
+stackguard scan . --fail-on error
+
+# Verify zero public listeners on Postgres (5432) and Caddy Admin (2019)
+ss -tulpn | grep -E ":(5432|5678|2019)\b"</pre>
+
+        <div class="report-seal-box">
+          <div>
+            <strong>SHA-256 Tamper-Evident Seal:</strong><br />
+            <code>8f91c2a7d04e6b13c4f9a8e2715d02bc901e7f43a56d8c9b412e30a7f6c1d84e</code>
+          </div>
+          <div class="no-print" style="display:flex;align-items:center;gap:8px;">
+            <button type="button" id="sg-copy-seal" class="btn btn-secondary btn-sm" data-seal="8f91c2a7d04e6b13c4f9a8e2715d02bc901e7f43a56d8c9b412e30a7f6c1d84e">Copy SHA-256</button>
+            <span id="sg-seal-status" aria-live="polite" style="font-family:var(--sans);font-size:0.8rem;color:var(--ink-muted);"></span>
+          </div>
+        </div>
+
+        <div class="report-disclaimer">
+          <strong>Scope &amp; Methodology Disclaimer:</strong> This sample dossier demonstrates the deterministic output of StackGuard Pro v0.3.0 static AST configuration auditing (72 rules across MCP, n8n, Docker Compose, and Caddy/Traefik). All hostnames, company names, and redacted tokens above are synthetic demonstration fixtures. Static config analysis complements—and does not replace—OS container CVE scanning (e.g., Trivy), runtime secret verification, or full penetration testing.
+        </div>
+      </article>
+
+      <section class="pro-strip no-print" aria-label="Generate this report for your own stack or clients">
+        <div>
+          <strong>Generate white-label HTML/PDF client audit dossiers in 30 seconds.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            StackGuard Pro Team Founding (-20% off $49, first 25 licenses): 10 seats, 72 rules, SARIF 2.1.0 CI gate, 4 hardened playbooks · Instant Polar.sh MoR VAT invoice · <strong>14-day no-questions-asked refund</strong>.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+            Buy Pro Team — $39.20 Founding (-20%) &rarr;
+          </a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">
+            Pro Solo ($29 One-Time)
+          </a>
+          <a class="btn btn-secondary btn-sm" href="/#scanner">
+            Test Your Config Free
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/">Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/rules.html">72 Rules</a>
+          <a href="/stackguard-vs-gitleaks-trufflehog.html">vs Gitleaks</a>
+          <a href="/stackguard-vs-checkov-semgrep.html">vs Checkov &amp; Semgrep</a>
+          <a href="/n8n-security-audit-checklist.html">n8n Checklist</a>
+          <a href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/report-ui.js"></script>
+    <script defer src="/scanner-ui.js"></script>
+  </body>
+</html>

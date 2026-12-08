@@ -246,7 +246,7 @@
           tool: {
             driver: {
               name: "StackGuard",
-              version: "0.2.1",
+              version: "0.3.0",
               informationUri: "https://stackguard.oriancy.com/"
             }
           },
@@ -263,7 +263,7 @@
 
   var PREVIEW_LINE_LIMIT = 3;
   var POLAR_SOLO_URL = "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe";
-  var POLAR_TEAM_URL = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+  var POLAR_TEAM_URL = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING";
 
   function slicePreviewLines(fullText, maxLines) {
     var allLines = String(fullText || "").split("\n");
@@ -296,7 +296,7 @@
     }
     var lines = [
       "# StackGuard Compliance & Security Audit Report — " + report.virtualFile + " (" + String(report.targetType).toUpperCase() + ")",
-      "- Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings + " | Engine: StackGuard Pro v0.2.1 (0 bytes egress)",
+      "- Health Score: " + report.score + " / 100 | Blocking Errors: " + errors + " | Warnings: " + warnings + " | Engine: StackGuard Pro v0.3.0 (0 bytes egress)",
       "- Controls Mapped: SOC 2 (" + (Object.keys(soc2Set).sort().join(", ") || "PASS") + ") · ISO 27001 (" + (Object.keys(isoSet).sort().join(", ") || "PASS") + ") · DORA (" + (Object.keys(doraSet).sort().join(", ") || "PASS") + ")",
       "",
       "## Findings & Remediation",
@@ -323,7 +323,7 @@
 
   function buildCiGatePreview() {
     return [
-      "# Included in StackGuard Pro Pack v0.2.1: ci/github-actions-stackguard-sarif.yml",
+      "# Included in StackGuard Pro Pack v0.3.0: ci/github-actions-stackguard-sarif.yml",
       "# 100% SHA-pinned · RunnerProof 100/100 (0 findings) · 1 single Polar validation per run",
       "name: StackGuard Security Gate (SARIF 2.1.0)",
       "on:",
@@ -437,17 +437,22 @@
     gateBox.appendChild(gateMeta);
 
     var actions = el("div", "pro-gate-actions");
-    var soloLink = el("a", "btn btn-primary btn-sm", "Unlock Full SARIF & Compliance Pack — $29");
+    var teamLink = el("a", "btn btn-primary btn-sm", "Pro Team (10 seats) — $39.20 Founding (-20% · reg. $49)");
+    teamLink.href = appendDiscountCode(POLAR_TEAM_URL, activeDiscountCode || "FOUNDING");
+    teamLink.rel = "noopener";
+    teamLink.setAttribute("data-cta", "scanner-unlock-pro-team-founding");
+    actions.appendChild(teamLink);
+
+    var soloLink = el("a", "btn btn-secondary btn-sm", "Unlock Full SARIF & Compliance Pack — $29");
     soloLink.href = appendDiscountCode(POLAR_SOLO_URL, activeDiscountCode);
     soloLink.rel = "noopener";
     soloLink.setAttribute("data-cta", "scanner-unlock-pro-29");
     actions.appendChild(soloLink);
 
-    var teamLink = el("a", "btn btn-secondary btn-sm", "Pro Team (10 seats) — $49");
-    teamLink.href = appendDiscountCode(POLAR_TEAM_URL, activeDiscountCode);
-    teamLink.rel = "noopener";
-    teamLink.setAttribute("data-cta", "scanner-unlock-pro-49");
-    actions.appendChild(teamLink);
+    var sampleReportLink = el("a", "btn btn-secondary btn-sm", "Inspect Sample HTML/PDF Audit Report");
+    sampleReportLink.href = "/sample-audit-report.html";
+    sampleReportLink.setAttribute("data-cta", "scanner-sample-report");
+    actions.appendChild(sampleReportLink);
     gateBox.appendChild(actions);
 
     gateBox.appendChild(
