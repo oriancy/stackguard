@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StackGuard vs Snyk IaC (2026) | StackGuard</title>
+    <meta
+      name="description"
+      content="Compare StackGuard v0.3.1 vs Snyk IaC: 100% offline local CLI + one-time Polar.sh license vs cloud-authenticated SaaS billed per developer seat."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/vs/snyk-iac.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/vs/snyk-iac.html" />
+    <meta property="og:title" content="StackGuard vs Snyk IaC (2026): Offline Local CLI vs Per-Seat Cloud SaaS" />
+    <meta
+      property="og:description"
+      content="Technical comparison of Snyk IaC and StackGuard v0.3.1: offline 0-egress MCP, n8n, Docker Compose &amp; Caddy/Traefik auditing with one-time licensing vs cloud SaaS."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StackGuard vs Snyk IaC (2026): Offline Local CLI vs Per-Seat Cloud SaaS" />
+    <meta
+      name="twitter:description"
+      content="100% offline local CLI + one-time Polar.sh license for MCP, n8n, Docker &amp; Caddy/Traefik vs cloud-connected per-seat IaC SaaS."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "StackGuard vs Snyk IaC (2026): 100% Offline Local CLI & One-Time License vs Per-Seat Cloud SaaS",
+      "description": "Verifiable comparison of Snyk IaC and StackGuard v0.3.1 covering offline air-gapped operation, MCP/n8n/Docker Compose/Proxy coverage, account requirements, and one-time vs recurring SaaS pricing.",
+      "url": "https://stackguard.oriancy.com/vs/snyk-iac.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "StackGuard vs Snyk IaC",
+          "item": "https://stackguard.oriancy.com/vs/snyk-iac.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does StackGuard require a cloud account or API token like Snyk CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Snyk CLI requires authenticating via snyk auth against a Snyk cloud organization to run scans and enforce seat limits. StackGuard runs 100% offline with zero login, zero API token, and zero outbound requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should a team choose Snyk IaC instead of StackGuard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Snyk IaC when your organization already standardizes on the Snyk Developer Security Platform for Terraform, CloudFormation, Kubernetes, ARM templates, and centralized cloud drift dashboards across enterprise AWS/GCP/Azure estates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does StackGuard Pro one-time licensing work for agencies and teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard Pro is sold as a perpetual one-time purchase via Polar.sh—$29 Solo (3 seats) or $39.20 Founding Team (-20%, regular $49 for 10 seats)—with zero recurring seat subscription, instant MoR VAT invoice, and a 14-day refund policy."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/stackguard-vs-checkov-semgrep.html">Comparisons</a> &rsaquo; <span>StackGuard vs Snyk IaC</span>
+      </nav>
+      <p class="kicker">BOFU Architecture Comparison · StackGuard v0.3.1 · December 2026</p>
+      <h1>StackGuard vs Snyk IaC: 100% Offline Local CLI &amp; One-Time License vs Cloud SaaS</h1>
+      <p class="lead">
+        Snyk IaC connects Terraform, CloudFormation, Kubernetes, and ARM scans into Snyk's cloud platform with per-developer SaaS pricing. StackGuard v0.3.1 runs 100% offline with zero login to audit MCP configs, n8n workflows, Docker Compose, and Caddy/Traefik proxies—with a perpetual one-time Polar.sh license.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#scanner">Scan Locally in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="/sample-audit-report.html">View Sample PDF Report</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+          Pro Team — $39.20 Founding (-20%)
+        </a>
+      </div>
+
+      <h2>Direct Verdict</h2>
+      <div class="answer-capsule">
+        Choose <strong>Snyk IaC</strong> if your enterprise already pays for the Snyk platform to manage Terraform, CloudFormation, Kubernetes, and live cloud drift in one hosted SaaS dashboard. Choose <strong>StackGuard v0.3.1</strong> if you operate self-hosted Docker Compose, n8n, MCP, and Caddy/Traefik stacks, require strict <strong>air-gapped / 0-egress scanning</strong> without a cloud login, and prefer a one-time license over recurring per-developer SaaS seat fees.
+      </div>
+
+      <h2>Factual Technical Matrix</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Technical Dimension</th>
+              <th>Snyk IaC (Developer Security Platform)</th>
+              <th>StackGuard v0.3.1 (Oriancy)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Authentication &amp; Air-Gap</strong></td>
+              <td>Requires <code>snyk auth</code> &amp; cloud org token; sends metadata/test events to Snyk cloud</td>
+              <td><strong>Zero account, zero token, 100% offline</strong> (CLI, Open VSX/VS Code <code>.vsix</code>, and client-side browser scanner)</td>
+            </tr>
+            <tr>
+              <td><strong>Target Formats</strong></td>
+              <td>Terraform, CloudFormation, Kubernetes, Helm, ARM/Bicep, cloud drift</td>
+              <td><strong>74 AST rules</strong>: MCP (<code>MCP001–MCP018</code>), n8n (<code>N8N001–N8N022</code>), Docker Compose (<code>DKR001–DKR018</code>), Caddy/Traefik (<code>PRX001–PRX016</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>AI Agent &amp; Automation Security</strong></td>
+              <td>No native rules for Cursor/Claude <code>mcp.json</code> or <code>*.n8n.json</code> workflow graphs</td>
+              <td><strong>40 dedicated MCP + n8n rules</strong> covering hardcoded secrets, unpinned <code>npx</code>, prompt/tool poisoning, unauth webhooks, RCE, and IMDS SSRF</td>
+            </tr>
+            <tr>
+              <td><strong>Client Audit Deliverables</strong></td>
+              <td>Hosted Snyk dashboard (requires paid plan &amp; org access)</td>
+              <td><strong>Offline print-PDF HTML + Markdown + SARIF 2.1.0</strong> with SOC 2 / ISO 27001 / DORA control mapping and SHA-256 integrity seal</td>
+            </tr>
+            <tr>
+              <td><strong>Pricing Structure</strong></td>
+              <td>Free tier (limited tests/month) → Paid Team / Enterprise SaaS billed per contributing developer/month</td>
+              <td>MIT Core (unlimited local scans) + <strong>one-time Polar.sh Pro Pack</strong>: $29 Solo (3 seats) or <strong>$39.20 Founding Team</strong> (reg. $49, 10 seats)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Run Offline Immediately (Zero Login)</h2>
+      <pre class="code-block"># No snyk auth, no API token, no upload
+npx @oriancy/stackguard@0.3.1 scan . --fail-on error
+
+# Produce a self-contained HTML/PDF compliance dossier for client handover
+npx @oriancy/stackguard@0.3.1 scan . --html-out client-audit.html --client "Client Name" --agency "Your Agency"</pre>
+
+      <h2>Where Snyk IaC Still Wins (Honest Boundaries)</h2>
+      <ul>
+        <li><strong>Enterprise cloud estate &amp; drift management:</strong> Snyk IaC maps Terraform and CloudFormation definitions against live AWS, Azure, and GCP accounts. StackGuard is strictly static, local, and non-cloud-IaC.</li>
+        <li><strong>Unified SCA + Container CVE + SAST suite:</strong> If you want dependency CVE scanning and cloud IaC consolidated under one enterprise vendor contract, Snyk covers those layers.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does StackGuard require a cloud account or API token like Snyk CLI?</h3>
+          <p>No. StackGuard runs 100% offline with zero login, zero API token, and zero outbound network requests during scans.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When should a team choose Snyk IaC instead of StackGuard?</h3>
+          <p>Choose Snyk IaC when your organization needs Terraform, CloudFormation, Kubernetes, ARM template scanning, and centralized cloud drift dashboards across enterprise AWS/GCP/Azure estates.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does StackGuard Pro one-time licensing work for agencies and teams?</h3>
+          <p>StackGuard Pro is a perpetual one-time purchase via Polar.sh—$29 Solo (3 seats) or $39.20 Founding Team (-20%, regular $49 for 10 seats)—with zero recurring seat subscription, instant MoR VAT invoice, and a 14-day no-questions-asked refund.</p>
+        </div>
+      </div>
+
+      <section class="pro-strip">
+        <div>
+          <strong>100% offline CLI · Zero per-seat subscription · Instant Polar.sh VAT invoice.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            Pro Team $39.20 Founding (-20%, regular $49, 10 seats) or Pro Solo $29 (3 seats) · 14-day no-questions-asked refund.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team — $39.20 Founding</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29)</a>
+          <a class="btn btn-secondary btn-sm" href="/rules.html">Browse 74 Rules</a>
+        </div>
+      </section>
+
+      <div class="cross-links">
+        <strong>More Comparisons &amp; Hardening Guides</strong>
+        <div class="cross-links-row">
+          <a href="/vs/checkov.html">StackGuard vs Checkov</a>
+          <a href="/vs/semgrep.html">StackGuard vs Semgrep</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor mcp.json Security Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude Desktop MCP Hardening</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Self-Hosted Security Checklist</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/vs/checkov.html">vs Checkov</a>
+          <a href="/vs/semgrep.html">vs Semgrep</a>
+          <a href="/vs/snyk-iac.html">vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor MCP Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude MCP Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Security Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

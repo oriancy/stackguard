@@ -291,3 +291,37 @@ test("Wave 4 remediation guide pages have TechArticle + FAQPage JSON-LD, Polar/Q
     assert.ok(llms.includes(canonical), `llms.txt missing ${canonical}`);
   }
 });
+
+test("BOFU /vs/* and /guides/* pages have TechArticle + FAQPage JSON-LD, exact canonical, real rules, npx CLI snippet, sitemap & index links", () => {
+  const bofuPages = [
+    { rel: "vs/checkov.html", rules: ["MCP001", "N8N001", "DKR001", "PRX001"] },
+    { rel: "vs/semgrep.html", rules: ["MCP001", "N8N001", "PRX001"] },
+    { rel: "vs/snyk-iac.html", rules: ["MCP001", "N8N001", "DKR001", "PRX001"] },
+    { rel: "guides/cursor-mcp-security.html", rules: ["MCP001", "MCP002", "MCP006", "MCP008", "MCP010", "MCP012", "MCP016"] },
+    { rel: "guides/claude-desktop-mcp-hardening.html", rules: ["MCP001", "MCP002", "MCP007", "MCP008", "MCP009", "MCP013", "MCP016"] },
+    { rel: "guides/n8n-self-hosted-security-checklist.html", rules: ["DKR001", "DKR015", "PRX001", "N8N001", "N8N021"] },
+  ];
+
+  const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+  const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+
+  for (const page of bofuPages) {
+    const html = fs.readFileSync(path.join(SITE_DIR, page.rel), "utf8");
+    const canonical = `https://stackguard.oriancy.com/${page.rel}`;
+    assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${page.rel} canonical mismatch`);
+    assert.ok(html.includes("npx @oriancy/stackguard@0.3.1"), `${page.rel} missing npx @oriancy/stackguard@0.3.1 snippet`);
+    assert.ok(html.includes(POLAR_SOLO), `${page.rel} missing Polar Solo link`);
+    assert.ok(html.includes(POLAR_TEAM), `${page.rel} missing Polar Team link`);
+    assert.ok(html.includes('content="https://stackguard.oriancy.com/og.png"'), `${page.rel} missing og:image`);
+    for (const r of page.rules) {
+      assert.ok(html.includes(r), `${page.rel} missing verified rule ${r}`);
+    }
+    const ld = extractJsonLd(html, page.rel);
+    assert.equal(ld["@context"], "https://schema.org");
+    const types = new Set(ld["@graph"].map((n) => n["@type"]));
+    assert.ok(types.has("TechArticle"), `${page.rel} JSON-LD missing TechArticle`);
+    assert.ok(types.has("FAQPage"), `${page.rel} JSON-LD missing FAQPage`);
+    assert.ok(indexHtml.includes(`href="/${page.rel}"`), `index.html missing link to /${page.rel}`);
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `sitemap.xml missing ${canonical}`);
+  }
+});

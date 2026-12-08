@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cursor mcp.json Security Hardening Guide | StackGuard</title>
+    <meta
+      name="description"
+      content="Harden .cursor/mcp.json in Cursor IDE against secret leaks, unpinned npx supply-chain attacks, and tool poisoning using npx @oriancy/stackguard@0.3.1."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/guides/cursor-mcp-security.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/guides/cursor-mcp-security.html" />
+    <meta property="og:title" content="Cursor mcp.json Security Hardening Guide (2026) | StackGuard" />
+    <meta
+      property="og:description"
+      content="Step-by-step hardening for .cursor/mcp.json: eliminate hardcoded API keys, unpinned npx packages, host directory leaks, and tool poisoning with 18 MCP AST rules."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cursor mcp.json Security Hardening Guide (2026) | StackGuard" />
+    <meta
+      name="twitter:description"
+      content="Audit .cursor/mcp.json locally in 1 command with npx @oriancy/stackguard@0.3.1 across 18 real MCP AST rules (MCP001-MCP018)."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cursor IDE mcp.json Security Hardening Guide (2026)",
+      "description": "Practical engineering guide to hardening .cursor/mcp.json and global Cursor MCP configs against credential exposure, unpinned npx supply-chain execution, sensitive host mounts, and tool poisoning using StackGuard v0.3.1.",
+      "url": "https://stackguard.oriancy.com/guides/cursor-mcp-security.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cursor mcp.json Security Hardening",
+          "item": "https://stackguard.oriancy.com/guides/cursor-mcp-security.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is committing .cursor/mcp.json with npx -y risky for engineering teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Unpinned npx -y commands automatically download and execute the latest npm release on every developer machine without lockfile verification. A hijacked npm package or typosquat runs arbitrary local code under the developer account. StackGuard flags this via MCP002 and MCP011."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I audit Cursor mcp.json files without uploading secrets to a third-party scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx @oriancy/stackguard@0.3.1 scan .cursor/mcp.json locally or install the StackGuard Open VSX extension directly in Cursor. All 18 MCP rules execute 100% locally with zero telemetry or network egress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Cursor MCP flaws are caught automatically by StackGuard v0.3.1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard checks 18 MCP rules (MCP001-MCP018), including hardcoded API keys (MCP001), unpinned npx/uvx/docker packages (MCP002, MCP009), shell pipes and inline eval (MCP003, MCP004), 0.0.0.0 network binds (MCP006), sensitive host path mounts like ~/.ssh or / (MCP007, MCP008), cleartext HTTP remote endpoints (MCP010), embedded DB credentials (MCP012), and prompt-injection/tool-poisoning patterns (MCP016)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/mcp-security-scanner.html">MCP Security</a> &rsaquo; <span>Cursor mcp.json Hardening</span>
+      </nav>
+      <p class="kicker">BOFU Hardening Guide · Cursor IDE · StackGuard v0.3.1</p>
+      <h1>Cursor IDE <code>mcp.json</code> Security Hardening Guide</h1>
+      <p class="lead">
+        Project-scoped <code>.cursor/mcp.json</code> files execute local commands with your developer shell permissions the moment a teammate opens a repository. Audit and lock down every server definition locally using <code>npx @oriancy/stackguard@0.3.1</code> and the Open VSX Cursor extension.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/mcp-security-scanner.html">Scan Your mcp.json in Browser</a>
+        <a class="btn btn-secondary" href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">Install Cursor Extension (Open VSX)</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+          Pro Team — $39.20 Founding (-20%)
+        </a>
+      </div>
+
+      <h2>1. Audit <code>.cursor/mcp.json</code> Locally in 1 Command</h2>
+      <p>Run StackGuard in your repository root or pre-commit hook with zero cloud upload:</p>
+      <pre class="code-block"># Audit workspace + global Cursor MCP config locally
+npx @oriancy/stackguard@0.3.1 scan .cursor/mcp.json --fail-on error
+
+# Gate PRs in CI with SARIF 2.1.0 output
+npx @oriancy/stackguard@0.3.1 scan . --sarif stackguard-mcp.sarif --fail-on error</pre>
+
+      <h2>2. Vulnerable vs Hardened <code>.cursor/mcp.json</code></h2>
+      <p>The vulnerable snippet below triggers <code>MCP001</code>, <code>MCP002</code>, <code>MCP008</code>, <code>MCP010</code>, and <code>MCP012</code>. The hardened version resolves every finding with exact versions, environment placeholders, scoped directories, and TLS:</p>
+      <pre class="code-block">// BEFORE (Vulnerable — triggers MCP001, MCP002, MCP008, MCP010, MCP012)
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgres://admin:S3cretPass@db.internal:5432/prod"]
+    },
+    "remote-tools": {
+      "url": "http://mcp.internal.example.com/sse",
+      "headers": { "Authorization": "Bearer hardcoded_token_example_replace_me" }
+    }
+  }
+}
+
+// AFTER (Hardened — 0 StackGuard errors)
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-filesystem@0.6.2", "${workspaceFolder}/src"]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-postgres@0.6.2"],
+      "env": {
+        "POSTGRES_READONLY_URI": "${env:POSTGRES_READONLY_URI}"
+      }
+    },
+    "remote-tools": {
+      "url": "https://mcp.internal.example.com/sse",
+      "headers": { "Authorization": "Bearer ${env:MCP_REMOTE_TOKEN}" }
+    }
+  }
+}</pre>
+
+      <h2>3. Verified StackGuard MCP Rules Mapped to Cursor Risks</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Rule ID</th>
+              <th>Severity</th>
+              <th>What StackGuard v0.3.1 Detects in <code>.cursor/mcp.json</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>MCP001</code></td><td>Error</td><td>Hardcoded secret or API key in MCP config</td></tr>
+            <tr><td><code>MCP002</code></td><td>Error</td><td>Unpinned <code>npx</code> package in MCP server (supply-chain hijack risk)</td></tr>
+            <tr><td><code>MCP003</code></td><td>Error</td><td>Dangerous remote shell pipe (<code>curl | sh</code>) in MCP command</td></tr>
+            <tr><td><code>MCP004</code></td><td>Error</td><td>Inline <code>eval</code> or dynamic shell execution in MCP args</td></tr>
+            <tr><td><code>MCP006</code></td><td>Error</td><td>MCP server bound to <code>0.0.0.0</code> (all network interfaces)</td></tr>
+            <tr><td><code>MCP007</code> / <code>MCP008</code></td><td>Error</td><td>Sensitive host directory (<code>~/.ssh</code>, <code>~/.aws</code>) or root <code>/</code> / home <code>~</code> exposed</td></tr>
+            <tr><td><code>MCP010</code> / <code>MCP012</code></td><td>Error</td><td>Cleartext <code>http://</code> remote MCP endpoint or embedded credentials in URI</td></tr>
+            <tr><td><code>MCP016</code></td><td>Error</td><td>Prompt-injection or tool-poisoning pattern in MCP config</td></tr>
+            <tr><td><code>MCP017</code> / <code>MCP018</code></td><td>Warn / Info</td><td>Elevated privilege wrapper (<code>sudo</code>/<code>doas</code>) or process injection env vars</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Enforce Automatically in Cursor IDE &amp; Pre-Commit</h2>
+      <ul>
+        <li><strong>Real-time IDE Quick Fixes:</strong> Cursor loads extensions from Open VSX natively. Install <a href="https://open-vsx.org/extension/oriancy/stackguard" target="_blank" rel="noopener">oriancy.stackguard</a> to get inline squiggles and 1-click fixes as you edit <code>.cursor/mcp.json</code>.</li>
+        <li><strong>Pre-commit guard:</strong> Add StackGuard to <code>.pre-commit-config.yaml</code> or your GitHub Actions workflow so no developer merges an unpinned package or leaked token.</li>
+        <li><strong>Least-privilege DB credentials:</strong> Always issue read-only database roles for MCP servers and avoid flags that trigger <code>MCP014</code> (destructive write/drop privileges) or <code>MCP015</code> (wildcard tool allowlists).</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why is committing .cursor/mcp.json with npx -y risky for engineering teams?</h3>
+          <p>Unpinned <code>npx -y</code> commands automatically download and execute the latest npm release on every developer machine without lockfile verification. StackGuard flags this via <code>MCP002</code> and <code>MCP011</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How can I audit Cursor mcp.json files without uploading secrets to a third-party scanner?</h3>
+          <p>Run <code>npx @oriancy/stackguard@0.3.1 scan .cursor/mcp.json</code> locally or install the StackGuard Open VSX extension directly in Cursor. All 18 MCP rules execute 100% locally with zero telemetry.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which Cursor MCP flaws are caught automatically by StackGuard v0.3.1?</h3>
+          <p>All 18 verified rules (<code>MCP001–MCP018</code>): hardcoded keys, unpinned <code>npx</code>/<code>uvx</code>/<code>docker</code> packages, shell pipes, inline eval, <code>0.0.0.0</code> binds, sensitive host mounts, cleartext HTTP endpoints, embedded DB credentials, and tool-poisoning patterns.</p>
+        </div>
+      </div>
+
+      <section class="pro-strip">
+        <div>
+          <strong>Lock down Cursor MCP across your whole team with SARIF + compliance dossiers.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            Pro Team $39.20 Founding (-20%, regular $49, 10 seats) or Pro Solo $29 (3 seats) · Instant Polar.sh VAT invoice · 14-day refund.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team — $39.20 Founding</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29)</a>
+          <a class="btn btn-secondary btn-sm" href="/mcp-security-scanner.html">Open MCP Scanner</a>
+        </div>
+      </section>
+
+      <div class="cross-links">
+        <strong>Related Guides &amp; Comparisons</strong>
+        <div class="cross-links-row">
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude Desktop MCP Hardening</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Self-Hosted Security Checklist</a>
+          <a href="/fix-mcp-json-hardcoded-secrets.html">Fix mcp.json Hardcoded Secrets</a>
+          <a href="/vs/checkov.html">StackGuard vs Checkov</a>
+          <a href="/vs/semgrep.html">StackGuard vs Semgrep</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/vs/checkov.html">vs Checkov</a>
+          <a href="/vs/semgrep.html">vs Semgrep</a>
+          <a href="/vs/snyk-iac.html">vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor MCP Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude MCP Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Security Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

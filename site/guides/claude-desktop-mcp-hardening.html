@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Desktop MCP Hardening Guide | StackGuard</title>
+    <meta
+      name="description"
+      content="Secure claude_desktop_config.json and local MCP servers on macOS &amp; Windows: block host path leaks, unpinned uvx/npx, and secret exposure with StackGuard."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/guides/claude-desktop-mcp-hardening.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/guides/claude-desktop-mcp-hardening.html" />
+    <meta property="og:title" content="Claude Desktop claude_desktop_config.json Hardening Guide | StackGuard" />
+    <meta
+      property="og:description"
+      content="Audit claude_desktop_config.json offline with npx @oriancy/stackguard@0.3.1 to prevent secret leaks, full-home filesystem mounts, and unpinned MCP packages."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Claude Desktop claude_desktop_config.json Hardening Guide | StackGuard" />
+    <meta
+      name="twitter:description"
+      content="Harden claude_desktop_config.json locally with 18 MCP AST rules (MCP001-MCP018) and zero cloud uploads."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Hardening claude_desktop_config.json & Local MCP Servers (2026)",
+      "description": "Step-by-step security runbook for auditing Claude Desktop claude_desktop_config.json files on macOS and Windows using StackGuard v0.3.1 local AST checks.",
+      "url": "https://stackguard.oriancy.com/guides/claude-desktop-mcp-hardening.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Claude Desktop MCP Hardening",
+          "item": "https://stackguard.oriancy.com/guides/claude-desktop-mcp-hardening.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where is claude_desktop_config.json stored on macOS and Windows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On macOS, Claude Desktop reads ~/Library/Application Support/Claude/claude_desktop_config.json. On Windows, it reads %APPDATA%\\Claude\\claude_desktop_config.json. Both paths can be scanned directly offline with npx @oriancy/stackguard@0.3.1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is exposing your home directory (~) to a Claude Desktop filesystem MCP server dangerous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your home directory contains ~/.ssh keys, ~/.aws credentials, browser profiles, and .env files. If a prompt injection hijacks tool calls, the MCP server can read and exfiltrate any file under ~. StackGuard blocks this with MCP007 and MCP008."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I pin Python uvx or Docker-based MCP servers in Claude Desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pin exact package versions (for example mcp-server-fetch==0.6.2) or immutable Docker image digests (image@sha256:...) instead of floating latest tags. StackGuard detects unpinned uvx, pipx, bunx, and docker invocations with MCP009."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/mcp-security-scanner.html">MCP Security</a> &rsaquo; <span>Claude Desktop MCP Hardening</span>
+      </nav>
+      <p class="kicker">BOFU Hardening Guide · Claude Desktop · StackGuard v0.3.1</p>
+      <h1>Hardening <code>claude_desktop_config.json</code> &amp; Local MCP Servers</h1>
+      <p class="lead">
+        Claude Desktop launches every server in <code>claude_desktop_config.json</code> directly on your workstation as a local subprocess. One unpinned <code>uvx</code>/<code>npx</code> package, an overly broad home-directory mount, or a TLS override exposes local credentials without warning. Audit your config locally in 1 second with zero uploads.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/mcp-security-scanner.html">Audit Config in Browser (0 Upload)</a>
+        <a class="btn btn-secondary" href="/sample-audit-report.html">View Sample PDF Report</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+          Pro Team — $39.20 Founding (-20%)
+        </a>
+      </div>
+
+      <h2>1. Scan Your Local <code>claude_desktop_config.json</code> Offline</h2>
+      <pre class="code-block"># macOS
+npx @oriancy/stackguard@0.3.1 scan "$HOME/Library/Application Support/Claude/claude_desktop_config.json"
+
+# Windows PowerShell
+npx @oriancy/stackguard@0.3.1 scan "$env:APPDATA\Claude\claude_desktop_config.json"
+
+# Export an executive HTML/PDF report for endpoint compliance reviews
+npx @oriancy/stackguard@0.3.1 scan "$HOME/Library/Application Support/Claude/claude_desktop_config.json" \
+  --html-out claude-mcp-audit.html</pre>
+
+      <h2>2. Top 6 Local MCP Misconfigurations &amp; Exact Fixes</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Misconfiguration in <code>claude_desktop_config.json</code></th>
+              <th>Hardened Pattern</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>MCP007</code> / <code>MCP008</code></td>
+              <td>Passing <code>/</code>, <code>~</code>, <code>~/.ssh</code>, or <code>~/.aws</code> to a filesystem MCP server</td>
+              <td>Mount a single dedicated scratch directory such as <code>~/Documents/claude-workspace</code></td>
+            </tr>
+            <tr>
+              <td><code>MCP002</code> / <code>MCP009</code></td>
+              <td>Floating <code>npx -y pkg</code>, <code>uvx mcp-server-git</code>, or <code>docker run img:latest</code></td>
+              <td>Pin exact versions (<code>@pkg@1.2.3</code>, <code>pkg==0.6.2</code>) or immutable SHA-256 Docker digests</td>
+            </tr>
+            <tr>
+              <td><code>MCP001</code> / <code>MCP012</code></td>
+              <td>Plaintext API tokens in <code>env</code> or credentials inside database URIs</td>
+              <td>Inject secrets via OS keychain wrapper or scoped read-only credentials with strict file mode <code>0600</code></td>
+            </tr>
+            <tr>
+              <td><code>MCP013</code></td>
+              <td><code>NODE_TLS_REJECT_UNAUTHORIZED=0</code> or <code>SSL_VERIFY=false</code> in server <code>env</code></td>
+              <td>Remove TLS bypass variables and trust your corporate CA via <code>NODE_EXTRA_CA_CERTS</code></td>
+            </tr>
+            <tr>
+              <td><code>MCP005</code> / <code>MCP014</code></td>
+              <td>Permissive bypass flags (<code>--dangerously-skip-permissions</code>) or write/drop DB flags</td>
+              <td>Enforce read-only modes and require interactive confirmation for destructive tool actions</td>
+            </tr>
+            <tr>
+              <td><code>MCP016</code></td>
+              <td>Untrusted descriptions or injected instructions inside copied MCP JSON blocks</td>
+              <td>Inspect every third-party MCP JSON snippet with StackGuard before pasting into Claude Desktop</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Hardened <code>claude_desktop_config.json</code> Template</h2>
+      <pre class="code-block">{
+  "mcpServers": {
+    "workspace-files": {
+      "command": "npx",
+      "args": [
+        "@modelcontextprotocol/server-filesystem@0.6.2",
+        "/Users/alice/Documents/claude-sandbox"
+      ]
+    },
+    "fetch-pinned": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch==0.6.2"]
+    }
+  }
+}</pre>
+      <p>Lock down filesystem permissions on macOS/Linux so other local processes cannot silently inject malicious servers into your config:</p>
+      <pre class="code-block">chmod 600 "$HOME/Library/Application Support/Claude/claude_desktop_config.json"</pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Where is claude_desktop_config.json stored on macOS and Windows?</h3>
+          <p>On macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code>. On Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code>. Scan either file offline with <code>npx @oriancy/stackguard@0.3.1</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why is exposing your home directory (~) to a Claude Desktop filesystem MCP server dangerous?</h3>
+          <p>Your home directory contains SSH keys, cloud credentials, browser cookies, and <code>.env</code> secrets. If a prompt injection manipulates tool calls, an unrestricted filesystem server can read those files. StackGuard flags this via <code>MCP007</code> and <code>MCP008</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How should I pin Python uvx or Docker-based MCP servers in Claude Desktop?</h3>
+          <p>Pin exact package versions (e.g., <code>mcp-server-fetch==0.6.2</code>) or immutable Docker digests (<code>image@sha256:...</code>). StackGuard detects unpinned <code>uvx</code>, <code>pipx</code>, <code>bunx</code>, and <code>docker</code> commands via <code>MCP009</code>.</p>
+        </div>
+      </div>
+
+      <section class="pro-strip">
+        <div>
+          <strong>Roll out endpoint &amp; CI MCP auditing across your team — zero recurring SaaS fees.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            Pro Team $39.20 Founding (-20%, regular $49, 10 seats) or Pro Solo $29 (3 seats) · Instant Polar.sh VAT invoice · 14-day refund.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team — $39.20 Founding</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29)</a>
+          <a class="btn btn-secondary btn-sm" href="/mcp-owasp-agentic-checklist.html">MCP OWASP Checklist</a>
+        </div>
+      </section>
+
+      <div class="cross-links">
+        <strong>Related Guides &amp; Comparisons</strong>
+        <div class="cross-links-row">
+          <a href="/guides/cursor-mcp-security.html">Cursor mcp.json Security Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Self-Hosted Security Checklist</a>
+          <a href="/mcp-security-scanner.html">MCP Security Scanner (18 Rules)</a>
+          <a href="/vs/snyk-iac.html">StackGuard vs Snyk IaC</a>
+          <a href="/vs/checkov.html">StackGuard vs Checkov</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/vs/checkov.html">vs Checkov</a>
+          <a href="/vs/semgrep.html">vs Semgrep</a>
+          <a href="/vs/snyk-iac.html">vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor MCP Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude MCP Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Security Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

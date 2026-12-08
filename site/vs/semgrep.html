@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StackGuard vs Semgrep (2026) | StackGuard</title>
+    <meta
+      name="description"
+      content="Compare StackGuard v0.3.1 vs Semgrep: zero-cloud config, MCP, n8n &amp; Docker Compose auditing in under 1 s vs multi-language source-code SAST."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/vs/semgrep.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/vs/semgrep.html" />
+    <meta property="og:title" content="StackGuard vs Semgrep (2026): 0-Cloud Config &amp; MCP Audit vs SAST" />
+    <meta
+      property="og:description"
+      content="Factual technical comparison of Semgrep and StackGuard v0.3.1: source-code SAST across 30+ languages vs 74 turnkey offline AST rules for MCP, n8n, Docker &amp; Caddy/Traefik."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="StackGuard vs Semgrep (2026): 0-Cloud Config &amp; MCP Audit vs SAST" />
+    <meta
+      name="twitter:description"
+      content="Zero-cloud MCP, n8n, Docker Compose, and Caddy/Traefik auditing in under 1 second vs multi-language application SAST."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "StackGuard vs Semgrep (2026): Sub-Second Zero-Cloud AI Stack Config Audit vs Multi-Language SAST",
+      "description": "Objective engineering comparison of Semgrep and StackGuard v0.3.1 across target formats, rule maintenance, offline execution, IDE Quick Fixes, and licensing.",
+      "url": "https://stackguard.oriancy.com/vs/semgrep.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "StackGuard vs Semgrep",
+          "item": "https://stackguard.oriancy.com/vs/semgrep.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why not write custom Semgrep YAML rules for MCP configs, n8n JSON, and Caddyfile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Semgrep excels at source-code pattern matching across languages like Python, TypeScript, and Go, but Caddyfile has no native Semgrep parser and n8n workflow graphs require multi-node structural logic (such as checking whether a Webhook node sets authentication or whether HTTP Request nodes guard against SSRF and IMDS endpoints). StackGuard ships 74 tested AST rules out of the box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does StackGuard perform cross-file taint tracking on application source code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. StackGuard focuses exclusively on infrastructure, proxy, workflow, and MCP configuration files. For inter-procedural source-code SAST across Python, TypeScript, Go, or Java repositories, Semgrep is the right tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast does npx @oriancy/stackguard@0.3.1 run compared to Semgrep in CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "StackGuard runs locally with zero registry downloads and zero cloud login, finishing typical MCP, n8n, Docker Compose, and Caddy/Traefik repository scans in under 1 second (core AST engine under 50 ms)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/stackguard-vs-checkov-semgrep.html">Comparisons</a> &rsaquo; <span>StackGuard vs Semgrep</span>
+      </nav>
+      <p class="kicker">BOFU Architecture Comparison · StackGuard v0.3.1 · December 2026</p>
+      <h1>StackGuard vs Semgrep: Sub-Second Zero-Cloud AI Stack Audit vs Multi-Language SAST</h1>
+      <p class="lead">
+        Semgrep is an industry-standard SAST engine for application source code across 30+ languages. StackGuard v0.3.1 is a zero-cloud, sub-second configuration auditor engineered specifically for MCP configs, n8n workflows, Docker Compose, and Caddy/Traefik proxies.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#scanner">Try 0-Upload Browser Scanner</a>
+        <a class="btn btn-secondary" href="/sample-audit-report.html">Inspect Sample PDF Report</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+          Pro Team — $39.20 Founding (-20%)
+        </a>
+      </div>
+
+      <h2>Direct Verdict</h2>
+      <div class="answer-capsule">
+        Choose <strong>Semgrep</strong> for multi-language application source-code SAST (Python, TypeScript, Go, Java, Ruby) and inter-procedural taint analysis. Choose <strong>StackGuard v0.3.1</strong> when auditing operational AI &amp; automation configs—<code>mcp.json</code>, <code>claude_desktop_config.json</code>, <code>*.n8n.json</code>, <code>docker-compose.yml</code>, <code>Caddyfile</code>, and <code>traefik.yml</code>—in under 1 second with zero rule authoring, zero cloud login, and zero per-contributor SaaS fees.
+      </div>
+
+      <h2>Factual Technical Matrix</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Technical Dimension</th>
+              <th>Semgrep (OSS + AppSec Platform)</th>
+              <th>StackGuard v0.3.1 (MIT Core + Pro Pack)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Strength</strong></td>
+              <td>Application source-code SAST across 30+ languages, cross-file taint tracking (Pro)</td>
+              <td><strong>Turnkey AI/automation config AST</strong>: 18 MCP + 22 n8n + 18 Docker Compose + 16 Caddy/Traefik = <strong>74 rules</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Caddyfile &amp; Traefik v3</strong></td>
+              <td>No native Caddyfile grammar; generic YAML pattern matching only</td>
+              <td><strong>16 native proxy rules (<code>PRX001–PRX016</code>)</strong> covering Caddy admin API, <code>auto_https off</code>, HSTS, Traefik <code>api.insecure</code> &amp; <code>exposedByDefault</code></td>
+            </tr>
+            <tr>
+              <td><strong>n8n &amp; MCP Semantics</strong></td>
+              <td>Requires writing &amp; maintaining custom JSON/YAML patterns</td>
+              <td><strong>40 purpose-built rules</strong>: <code>MCP001–MCP018</code> (tool poisoning, host mounts, unpinned <code>npx</code>) &amp; <code>N8N001–N8N022</code> (unauth webhooks, SSRF/IMDS, <code>pinData</code>, SQLi)</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud Dependency</strong></td>
+              <td>OSS runs locally; Semgrep AppSec Platform &amp; Pro rules require cloud auth/sync</td>
+              <td><strong>Zero cloud login &amp; zero egress</strong> for CLI, VS Code / Cursor <code>.vsix</code>, browser scanner, SARIF, and HTML/PDF reports</td>
+            </tr>
+            <tr>
+              <td><strong>Execution Latency</strong></td>
+              <td>Rule download + multi-language AST parse (typically seconds to minutes on large repos)</td>
+              <td><strong>Sub-second CLI run</strong> (core AST scan &lt; 50 ms) via <code>npx @oriancy/stackguard@0.3.1</code></td>
+            </tr>
+            <tr>
+              <td><strong>Pricing Model</strong></td>
+              <td>LGPL OSS engine; Pro/AppSec billed per active contributor per month</td>
+              <td>MIT Core + <strong>one-time Polar.sh payment</strong> ($29 Solo 3 seats · $39.20 Founding Team 10 seats, reg. $49 · 14-day refund)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Zero-Config CLI Audit in 1 Command</h2>
+      <p>No YAML rule files to author, no account token, and no telemetry upload:</p>
+      <pre class="code-block"># Run all 74 rules locally across MCP, n8n, Docker Compose, Caddy &amp; Traefik
+npx @oriancy/stackguard@0.3.1 scan . --fail-on error
+
+# Export SARIF 2.1.0 for GitHub Code Scanning or local CI gates
+npx @oriancy/stackguard@0.3.1 scan . --sarif stackguard.sarif --fail-on warning</pre>
+
+      <h2>Where Semgrep Still Wins (Honest Boundaries)</h2>
+      <ul>
+        <li><strong>Application backend &amp; frontend SAST:</strong> StackGuard does not scan <code>.ts</code>, <code>.py</code>, <code>.go</code>, or <code>.java</code> business logic for XSS, CSRF, or cross-file dataflow taint. Use Semgrep for application code.</li>
+        <li><strong>Custom org-specific code conventions:</strong> Semgrep's generic pattern syntax is ideal when enforcing bespoke internal SDK usage rules across monorepos.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why not write custom Semgrep YAML rules for MCP configs, n8n JSON, and Caddyfile?</h3>
+          <p>Caddyfile has no native Semgrep parser, and n8n workflow graphs require multi-node structural inspection (for example <code>N8N001</code> webhook authentication, <code>N8N013</code> unbounded LLM loop blast radius, and <code>N8N021</code> IMDS SSRF checks). StackGuard ships 74 tested AST rules ready to run immediately.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does StackGuard perform cross-file taint tracking on application source code?</h3>
+          <p>No. StackGuard focuses strictly on MCP, n8n, Docker Compose, and Caddy/Traefik configuration security. Pair it with Semgrep when you also need multi-language application SAST.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How fast does npx @oriancy/stackguard@0.3.1 run compared to Semgrep in CI?</h3>
+          <p>StackGuard runs locally with zero registry downloads and zero cloud login, finishing typical config scans in under 1 second (core AST engine under 50 ms).</p>
+        </div>
+      </div>
+
+      <section class="pro-strip">
+        <div>
+          <strong>No per-contributor SaaS tax. 74 local AST rules + SARIF + white-label PDF reports.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            Pro Team $39.20 Founding (-20%, regular $49, 10 seats) or Pro Solo $29 (3 seats) · Instant Polar.sh VAT invoice · 14-day refund.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team — $39.20 Founding</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29)</a>
+          <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html">Sample PDF Report</a>
+        </div>
+      </section>
+
+      <div class="cross-links">
+        <strong>More Comparisons &amp; Hardening Guides</strong>
+        <div class="cross-links-row">
+          <a href="/vs/checkov.html">StackGuard vs Checkov</a>
+          <a href="/vs/snyk-iac.html">StackGuard vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor mcp.json Security Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude Desktop MCP Hardening</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Self-Hosted Security Checklist</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/vs/checkov.html">vs Checkov</a>
+          <a href="/vs/semgrep.html">vs Semgrep</a>
+          <a href="/vs/snyk-iac.html">vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor MCP Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude MCP Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Security Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

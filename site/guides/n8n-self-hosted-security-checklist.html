@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>n8n Self-Hosted Security Checklist (2026) | StackGuard</title>
+    <meta
+      name="description"
+      content="Production security checklist for self-hosted n8n: Docker UFW bypass, N8N_ENCRYPTION_KEY, Postgres/Redis isolation, Caddy TLS &amp; npx @oriancy/stackguard@0.3.1."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/guides/n8n-self-hosted-security-checklist.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/guides/n8n-self-hosted-security-checklist.html" />
+    <meta property="og:title" content="n8n Self-Hosted Security Checklist: Docker UFW, Reverse Proxy &amp; StackGuard" />
+    <meta
+      property="og:description"
+      content="Audit your self-hosted n8n VPS end-to-end across Docker Compose (DKR001-DKR018), Caddy/Traefik (PRX001-PRX016), and n8n workflows (N8N001-N8N022)."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="n8n Self-Hosted Security Checklist: Docker UFW, Reverse Proxy &amp; StackGuard" />
+    <meta
+      name="twitter:description"
+      content="Stop Docker UFW bypasses, unauthenticated webhooks, SSRF, and missing N8N_ENCRYPTION_KEY with one local npx @oriancy/stackguard@0.3.1 audit."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "n8n Self-Hosted Security Checklist: Docker UFW Bypass, Reverse Proxy & Automated StackGuard Audit",
+      "description": "End-to-end hardening checklist for self-hosted n8n on Docker Compose covering UFW iptables bypasses, N8N_ENCRYPTION_KEY persistence, Caddy/Traefik TLS headers, and workflow AST checks.",
+      "url": "https://stackguard.oriancy.com/guides/n8n-self-hosted-security-checklist.html",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "StackGuard",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/",
+      "downloadUrl": "https://open-vsx.org/extension/oriancy/stackguard"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "n8n Self-Hosted Security Checklist",
+          "item": "https://stackguard.oriancy.com/guides/n8n-self-hosted-security-checklist.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Docker bypass UFW rules on a self-hosted n8n VPS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Docker inserts DNAT rules into the iptables DOCKER chain before UFW's ufw-user-input chain. Publishing ports like 5432:5432 or 6379:6379 exposes PostgreSQL and Redis on 0.0.0.0 even when UFW denies those ports. Remove host port mappings for internal services or bind strictly to 127.0.0.1—caught automatically by StackGuard DKR001."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if N8N_ENCRYPTION_KEY is missing from Docker Compose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n generates a random key inside the container data directory. If you scale workers in Queue mode or restore PostgreSQL on a fresh host without the original N8N_ENCRYPTION_KEY, stored credentials cannot be decrypted. StackGuard flags missing keys with DKR015."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I audit my n8n Docker Compose, Caddyfile, and exported workflows in one pass?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx @oriancy/stackguard@0.3.1 scan . --fail-on error in the directory containing docker-compose.yml, Caddyfile or traefik.yml, and your exported *.n8n.json workflows. All 56 Docker, Proxy, and n8n rules execute locally with zero upload."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/#scanner">Live Scanner</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT)</a>
+          <a href="/support.html">Support</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap" style="padding-top:28px;padding-bottom:44px;">
+      <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="/">Home</a> &rsaquo; <a href="/n8n-workflow-security-audit.html">n8n Security</a> &rsaquo; <span>Self-Hosted Security Checklist</span>
+      </nav>
+      <p class="kicker">BOFU Hardening Runbook · n8n + Docker + UFW + Caddy · StackGuard v0.3.1</p>
+      <h1>n8n Self-Hosted Security Checklist: Docker UFW, Reverse Proxy &amp; StackGuard Audit</h1>
+      <p class="lead">
+        Most self-hosted n8n breaches happen across three seams: Docker bypassing UFW to expose Postgres/Redis, misconfigured Caddy/Traefik TLS headers, and unauthenticated or SSRF-vulnerable n8n workflows. Verify all three layers locally in one pass with <code>npx @oriancy/stackguard@0.3.1</code>.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/n8n-workflow-security-audit.html">Audit n8n Stack in Browser</a>
+        <a class="btn btn-secondary" href="https://stackblueprint.oriancy.com/blueprints/n8n-queue-mode-redis.html" rel="noopener">Production n8n Compose Blueprint</a>
+        <a class="btn btn-green" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">
+          Pro Team — $39.20 Founding (-20%)
+        </a>
+      </div>
+
+      <h2>1. One-Command Full-Stack Audit</h2>
+      <pre class="code-block"># Scan docker-compose.yml + Caddyfile/traefik.yml + exported *.n8n.json workflows locally
+npx @oriancy/stackguard@0.3.1 scan . --fail-on error
+
+# Generate client-ready SOC 2 / ISO 27001 / DORA print-PDF report
+npx @oriancy/stackguard@0.3.1 scan . --html-out n8n-security-audit.html --client "Production VPS"</pre>
+
+      <h2>2. Layer-by-Layer Security Checklist (Verified StackGuard Rules)</h2>
+      <div class="vs-table-wrap">
+        <table class="vs-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Rule IDs</th>
+              <th>Production Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Docker &amp; UFW Bypass</strong></td>
+              <td><code>DKR001</code>, <code>DKR002</code>, <code>DKR003</code>, <code>DKR005</code></td>
+              <td>Never publish <code>5432:5432</code> (Postgres) or <code>6379:6379</code> (Redis)—Docker bypasses UFW on <code>0.0.0.0</code>. Keep DB/Redis on an internal Docker network only, disallow <code>privileged: true</code>, <code>docker.sock</code> mounts, and <code>network_mode: host</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>n8n Container Hygiene</strong></td>
+              <td><code>DKR004</code>, <code>DKR007</code>, <code>DKR011</code>, <code>DKR015</code>, <code>DKR018</code></td>
+              <td>Pin exact image tags (no <code>:latest</code>), set an explicit <code>N8N_ENCRYPTION_KEY</code> in <code>.env</code> (backed up offline), configure <code>healthcheck</code>, <code>mem_limit</code>, and JSON log rotation (<code>max-size</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Caddy / Traefik TLS</strong></td>
+              <td><code>PRX001–PRX006</code>, <code>PRX009–PRX014</code></td>
+              <td>Bind Caddy admin API to localhost, keep <code>auto_https</code> enabled, enforce HSTS + <code>X-Content-Type-Options</code> + <code>X-Frame-Options</code>, never enable Traefik <code>api.insecure: true</code> or <code>exposedByDefault: true</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>n8n Webhooks &amp; RCE</strong></td>
+              <td><code>N8N001</code>, <code>N8N002</code>, <code>N8N003</code>, <code>N8N019</code></td>
+              <td>Require authentication (HMAC header or Header Auth) on every public Webhook trigger, eliminate shell interpolation in Execute Command nodes, avoid dynamic <code>eval</code> in Code nodes, and remove wildcard CORS (<code>*</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>SSRF, Secrets &amp; Blast Radius</strong></td>
+              <td><code>N8N004</code>, <code>N8N005</code>, <code>N8N010</code>, <code>N8N011</code>, <code>N8N013</code>, <code>N8N021</code>, <code>N8N022</code></td>
+              <td>Keep TLS verification enabled, store secrets in n8n Credentials (never hardcoded in JSON or leaked via <code>$env</code> in URLs), parameterize SQL queries, set <code>executionTimeout</code> (<code>N8N018</code>), and block cloud metadata IMDS / arbitrary dynamic SSRF targets.</td>
+            </tr>
+            <tr>
+              <td><strong>Resilience &amp; Hygiene</strong></td>
+              <td><code>N8N006</code>, <code>N8N007</code>, <code>N8N008</code>, <code>N8N009</code>, <code>N8N020</code></td>
+              <td>Attach an <code>errorWorkflow</code>, configure <code>retryOnFail</code> and explicit HTTP timeouts, and strip <code>meta.instanceId</code> and sample <code>pinData</code> before committing workflows to Git.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. Verify Zero Exposed DB Ports on Your Host</h2>
+      <pre class="code-block"># On the VPS: confirm only 22 (SSH), 80, and 443 listen on public interfaces
+ss -tulpn | grep -E ':(5432|6379|5678)\b'
+# Expected output: empty (or strictly 127.0.0.1 if tunnelled locally)
+
+# Pair with StackBlueprint's pinned Postgres 17 + Redis 7 + Caddy production starter
+git clone https://github.com/oriancy/n8n-production-starter.git &amp;&amp; npx @oriancy/stackguard@0.3.1 scan n8n-production-starter</pre>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Why does Docker bypass UFW rules on a self-hosted n8n VPS?</h3>
+          <p>Docker inserts DNAT rules into the iptables <code>DOCKER</code> chain before UFW's <code>ufw-user-input</code> chain. Publishing <code>5432:5432</code> or <code>6379:6379</code> exposes Postgres and Redis publicly even when UFW denies them. Remove host port mappings or bind to <code>127.0.0.1</code>—verified by <code>DKR001</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What happens if N8N_ENCRYPTION_KEY is missing from Docker Compose?</h3>
+          <p>n8n generates a random key inside container storage. Scaling Queue Mode workers or restoring PostgreSQL on a new VPS without the original key breaks decryption of every stored credential. StackGuard flags this via <code>DKR015</code>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I audit my n8n Docker Compose, Caddyfile, and exported workflows in one pass?</h3>
+          <p>Run <code>npx @oriancy/stackguard@0.3.1 scan . --fail-on error</code> in your deployment repo. All 56 Docker, Proxy, and n8n AST rules run locally in milliseconds with zero cloud upload.</p>
+        </div>
+      </div>
+
+      <section class="pro-strip">
+        <div>
+          <strong>Deliver signed security dossiers for every client n8n deployment.</strong>
+          <p style="margin:4px 0 0;color:var(--ink-muted);font-size:0.9rem;">
+            Pro Team $39.20 Founding (-20%, regular $49, 10 seats) or Pro Solo $29 (3 seats) · Instant Polar.sh VAT invoice · 14-day refund.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING" rel="noopener">Pro Team — $39.20 Founding</a>
+          <a class="btn btn-secondary btn-sm" href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe" rel="noopener">Pro Solo ($29)</a>
+          <a class="btn btn-secondary btn-sm" href="/sample-audit-report.html">Sample PDF Report</a>
+        </div>
+      </section>
+
+      <div class="cross-links">
+        <strong>Related Guides &amp; StackBlueprint Infrastructure</strong>
+        <div class="cross-links-row">
+          <a href="/n8n-workflow-security-audit.html">n8n Workflow Security Auditor (22 Rules)</a>
+          <a href="/docker-compose-security-checker.html">Docker Compose Security Checker (18 Rules)</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik Hardening (16 Rules)</a>
+          <a href="https://stackblueprint.oriancy.com/blueprints/n8n-postgres-tuning.html" rel="noopener">n8n Postgres Tuning &amp; R2 Backup Drill</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor mcp.json Security Guide</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/vs/checkov.html">vs Checkov</a>
+          <a href="/vs/semgrep.html">vs Semgrep</a>
+          <a href="/vs/snyk-iac.html">vs Snyk IaC</a>
+          <a href="/guides/cursor-mcp-security.html">Cursor MCP Guide</a>
+          <a href="/guides/claude-desktop-mcp-hardening.html">Claude MCP Guide</a>
+          <a href="/guides/n8n-self-hosted-security-checklist.html">n8n Security Checklist</a>
+          <a href="/support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
