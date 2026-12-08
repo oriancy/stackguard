@@ -1,6 +1,6 @@
-# StackGuard v0.2.0 — Marketplace Publish Checklist (2-Minute Runbook)
+# StackGuard v0.3.1 — Marketplace Publish Checklist (2-Minute Runbook)
 
-Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and **Open VSX Access Token** are created. The packaged artifact `stackguard-0.2.0.vsix` (72 rules: 18 MCP + 20 n8n + 18 Docker Compose + 16 Caddy/Traefik) is already built and verified alongside the 4th live browser scanner (`/caddy-traefik-hardening.html`).
+Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and **Open VSX Access Token** are created. The packaged artifact `stackguard-0.3.1.vsix` (74 rules: 18 MCP + 22 n8n + 18 Docker Compose + 16 Caddy/Traefik) is already built, verified, and published on Open VSX (`v0.3.1`) and GitHub Releases (`v0.3.1`).
 
 ---
 
@@ -10,21 +10,20 @@ Use this checklist as soon as the **Azure DevOps PAT** (VS Code Marketplace) and
 cd /Users/hermes/StackGuard
 npm run typecheck
 npm test
-shasum -a 256 stackguard-0.2.0.vsix site/downloads/stackguard-0.2.0.vsix
+shasum -a 256 stackguard-0.3.1.vsix
 ```
 
 Expected:
 - `npm run typecheck`: 0 errors
-- `npm test`: `108/108 PASS` (100% PASS, 72 rules: 18 MCP + 20 n8n + 18 Docker + 16 Caddy/Traefik)
-- `stackguard-0.2.0.vsix` present (~156 KB) with identical SHA-256 to `site/downloads/stackguard-0.2.0.vsix`
+- `npm test`: `129/129 PASS` (100% PASS, 74 rules: 18 MCP + 22 n8n + 18 Docker + 16 Caddy/Traefik)
+- `stackguard-0.3.1.vsix` present (~174 KB)
 - `publisher` in `package.json`: `"oriancy"`
-- Version in `package.json`: `"0.2.0"`
+- Version in `package.json`: `"0.3.1"`
 - 4th live scanner deployed & verified: `https://stackguard.oriancy.com/caddy-traefik-hardening.html`
 
-If `src/` changed since the last `.vsix` build, rebuild and sync the download copy:
+If `src/` changed since the last `.vsix` build, rebuild the package:
 ```bash
 npm run package
-cp stackguard-0.2.0.vsix site/downloads/stackguard-0.2.0.vsix
 ```
 
 ---
@@ -41,7 +40,7 @@ cp stackguard-0.2.0.vsix site/downloads/stackguard-0.2.0.vsix
 ### Publish Command
 ```bash
 cd /Users/hermes/StackGuard
-npx --yes @vscode/vsce publish --packagePath stackguard-0.2.0.vsix -p "$VSCE_PAT"
+npx --yes @vscode/vsce publish --packagePath stackguard-0.3.1.vsix -p "$VSCE_PAT"
 ```
 
 ### Verify Live
