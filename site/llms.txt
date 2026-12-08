@@ -136,7 +136,7 @@ Contact: support@oriancy.com
 - [Sample Print-PDF Client Audit Report](https://stackguard.oriancy.com/sample-audit-report.html): Real executive HTML/PDF audit dossier generated locally by StackGuard Pro v0.3.1
 - [StackGuard Complete Rules & Controls Hub](https://stackguard.oriancy.com/rules.html): Searchable catalog with exact IDs, remediation, and compliance mappings
 - [StackGuard vs Gitleaks & TruffleHog (2026)](https://stackguard.oriancy.com/stackguard-vs-gitleaks-trufflehog.html): Honest comparison of Git secret scanners vs 0-upload structural AST auditing for n8n, MCP & Docker UFW traps
-- [StackGuard vs Checkov & Semgrep (2026)](https://stackguard.oriancy.com/stackguard-vs-checkov-semgrep.html): Honest comparison of Terraform/enterprise SAST vs 50 ms local Docker Compose, n8n, MCP & Caddy/Traefik linting
+- [3-Way CI Security Matrix: Checkov vs Semgrep vs StackGuard (2026)](https://stackguard.oriancy.com/stackguard-vs-checkov-semgrep.html): Architecture decision hub mapping cloud IaC (Checkov), source SAST (Semgrep), and 50 ms local MCP/n8n/Docker/Caddy auditing (StackGuard)
 - [StackGuard vs Checkov (2026)](https://stackguard.oriancy.com/vs/checkov.html): Focused side-by-side comparison for Docker Compose, MCP & n8n coverage vs Checkov IaC
 - [StackGuard vs Semgrep (2026)](https://stackguard.oriancy.com/vs/semgrep.html): Focused side-by-side comparison of custom SAST rules vs deterministic MCP, n8n & Reverse-Proxy auditing
 - [StackGuard vs Snyk IaC (2026)](https://stackguard.oriancy.com/vs/snyk-iac.html): Zero-upload one-time local auditing vs cloud-connected seat subscriptions
