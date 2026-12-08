@@ -7,6 +7,7 @@ Contact: support@oriancy.com
 
 ## Free Zero-Upload Browser Scanners (All 74 Rules)
 
+- [Interactive MCP & Docker Compose Security Checker (0-Upload)](https://stackguard.oriancy.com/checker.html): Dedicated 100% browser-local interactive checker for `mcp.json` and `docker-compose.yml` with 3 one-click presets (vulnerable `mcp.json`, vulnerable `docker-compose.yml`, hardened config), live `/100` score, line-by-line findings linked directly to `/rules/<id>.html`, and copy-paste `npx @oriancy/stackguard@0.3.1` + GitHub Actions snippets.
 - [StackGuard All-in-One Browser Scanner](https://stackguard.oriancy.com/): Runs all 74 TypeScript AST rules locally in-browser (`scanner-bundle.js`) with auto-detection for `mcp.json`, `*.n8n.json`, `docker-compose.yml`, `Caddyfile`, `traefik.yml`, and `traefik.toml`; 0 bytes leave the device.
 - [MCP Security Scanner (18 Rules)](https://stackguard.oriancy.com/mcp-security-scanner.html): Dedicated zero-upload browser auditor for `mcp.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, and `claude_desktop_config.json` (`MCP001`–`MCP018`).
 - [n8n Workflow Security Auditor (22 Rules)](https://stackguard.oriancy.com/n8n-workflow-security-audit.html): Dedicated zero-upload browser auditor for `*.n8n.json` and `*workflow*.json` exports (`N8N001`–`N8N022`).

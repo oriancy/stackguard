@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive MCP &amp; Docker Compose Security Checker (0-Upload) | StackGuard</title>
+    <meta
+      name="description"
+      content="Free 100% browser-local security checker for mcp.json and docker-compose.yml. 0 egress, 0 login: catch hardcoded secrets, unpinned npx -y, 0.0.0.0 ports, privileged containers, docker.sock mounts, and :latest tags instantly."
+    />
+    <link rel="canonical" href="https://stackguard.oriancy.com/checker.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StackGuard" />
+    <meta property="og:url" content="https://stackguard.oriancy.com/checker.html" />
+    <meta
+      property="og:title"
+      content="Interactive MCP &amp; Docker Compose Security Checker (0-Upload) | StackGuard"
+    />
+    <meta
+      property="og:description"
+      content="Paste mcp.json or docker-compose.yml for an instant 100% client-side AST security score (/100). 0 bytes uploaded, line-by-line rule remediation, and CI/CD copy-paste snippets."
+    />
+    <meta property="og:image" content="https://stackguard.oriancy.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="StackGuard Interactive MCP & Docker Compose Security Checker — 0 bytes uploaded."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Interactive MCP &amp; Docker Compose Security Checker (0-Upload) | StackGuard"
+    />
+    <meta
+      name="twitter:description"
+      content="Instant 0-egress browser security checker for mcp.json and docker-compose.yml. Catch leaked keys, npx -y supply-chain risks, exposed DB ports, and docker.sock mounts locally."
+    />
+    <meta name="twitter:image" content="https://stackguard.oriancy.com/og.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      .checker-doc-link {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--navy);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .checker-doc-link:hover {
+        color: var(--navy-hover);
+        border-bottom-color: var(--navy-hover);
+      }
+      .copy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+      .copy-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 16px;
+      }
+      .copy-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .copy-head h3 {
+        margin: 0;
+        font-size: 0.98rem;
+      }
+      .copy-btn {
+        appearance: none;
+        background: var(--surface-alt);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        padding: 4px 10px;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background: #e5e0d4;
+      }
+      .copy-card pre.code-block {
+        margin: 0;
+      }
+      .pro-band {
+        margin-top: 28px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 22px;
+      }
+      .pro-band h2 {
+        margin: 0 0 8px;
+        padding: 0;
+        border: 0;
+        font-size: 1.25rem;
+      }
+      .pro-band p {
+        margin: 0 0 14px;
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+      }
+      .checker-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .checker-table th,
+      .checker-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        vertical-align: top;
+      }
+      .checker-table th {
+        background: var(--surface-alt);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ink-muted);
+      }
+      .checker-table tr:last-child td {
+        border-bottom: 0;
+      }
+    </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "StackGuard Interactive MCP & Docker Compose Security Checker",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Security Linter",
+      "operatingSystem": "Web, Windows, macOS, Linux",
+      "softwareVersion": "0.3.1",
+      "url": "https://stackguard.oriancy.com/checker.html",
+      "browserRequirements": "Modern browser with JavaScript enabled; runs 100% locally with zero network egress.",
+      "description": "Free 100% client-side security checker for mcp.json and docker-compose.yml configurations. Runs StackGuard's deterministic TypeScript AST engine directly in your browser with 0 bytes uploaded and instant line-by-line remediation links.",
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://oriancy.com/#organization",
+        "name": "Oriancy",
+        "url": "https://oriancy.com/",
+        "logo": "https://oriancy.com/og.png"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Interactive Browser Checker (Free, 0-Upload)",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://stackguard.oriancy.com/checker.html"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Solo License (3 seats)",
+          "price": "29",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+        },
+        {
+          "@type": "Offer",
+          "name": "StackGuard Pro — Team License (10 seats · Founding -20%, reg. $49)",
+          "price": "39.20",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does this MCP and Docker Compose security checker upload my config to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The StackGuard v0.3.1 AST engine runs 100% inside your browser tab via scanner-bundle.js. Zero bytes of your mcp.json or docker-compose.yml ever leave your device, and no login or API key is required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which critical vulnerabilities does the checker detect in mcp.json and docker-compose.yml?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It evaluates all 36 MCP and Docker Compose AST rules (part of StackGuard's 74-rule catalog), including hardcoded API keys and plaintext N8N_ENCRYPTION_KEY (MCP001, DKR009), unpinned npx -y supply-chain risks (MCP002, MCP011), 0.0.0.0 exposed MCP/Postgres/Redis/n8n ports (MCP006, DKR001), sensitive host directories (MCP007), embedded URI credentials (MCP012), privileged containers (DKR002), docker.sock mounts (DKR003), :latest image tags (DKR004), missing memory limits (DKR011), missing N8N_ENCRYPTION_KEY (DKR015), and writable root filesystems (DKR017)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I run the exact same checks in my local terminal or GitHub Actions CI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run npx @oriancy/stackguard@0.3.1 scan . locally in any repository, or add uses: oriancy/stackguard@v0.3.1 to your GitHub Actions workflow to block risky pull requests and upload SARIF 2.1.0 alerts to GitHub Code Scanning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between this free checker and StackGuard Pro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This browser checker is free with 0 upload for single-file audits. StackGuard Pro is a one-time payment ($29 Solo / $39.20 Team Founding -20%, no subscription) that unlocks all 74 rules across multi-repo workspaces in VS Code, Cursor, Windsurf, and headless CLI, plus SARIF 2.1.0 PR gates and SHA-256 sealed SOC 2 / ISO 27001 / DORA HTML/PDF audit dossiers."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="StackGuard RSS Feed"
+      href="https://stackguard.oriancy.com/rss.xml"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="StackGuard logo" width="28" height="28" />
+          <span>StackGuard</span>
+        </a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="/checker.html" aria-current="page">Interactive Checker</a>
+          <a href="/rules.html">74 Rules</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/sample-audit-report.html">Sample Report</a>
+          <a href="https://github.com/oriancy/stackguard" target="_blank" rel="noopener">GitHub (MIT Core)</a>
+        </nav>
+        <a
+          class="header-pro-cta"
+          href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+          rel="noopener"
+          data-cta="nav-pro-team-founding"
+        >
+          Team $39.20 (-20%)
+        </a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <span class="kicker">v0.3.1 · 100% Client-Side AST Checker · 0 Egress · 0 Login</span>
+      <h1>Interactive <code>mcp.json</code> &amp; <code>docker-compose.yml</code> Security Checker</h1>
+      <p class="lead">
+        Paste your Cursor / Claude Desktop <code>mcp.json</code> or production <code>docker-compose.yml</code> below to get an instant <strong>/100 security score</strong>, line-by-line findings, and direct remediation guides. Runs <strong>100% locally in your browser</strong> with <strong>0 bytes sent over the network</strong>.
+      </p>
+
+      <section class="scanner-shell" id="interactive-checker" aria-label="Interactive MCP and Docker Compose Security Checker">
+        <div class="scanner-top">
+          <h2>Instant Local Security Audit</h2>
+          <span class="privacy-pill">0 Egress · 100% Browser-Local · No Login</span>
+        </div>
+        <p class="scanner-sub">
+          Click a preset below or paste your own config. Every finding links directly to its verified StackGuard rule documentation (<code>/rules/&lt;id&gt;.html</code>).
+        </p>
+
+        <div class="sample-row" role="group" aria-label="One-click example configurations">
+          <button
+            type="button"
+            class="sample-btn is-active"
+            data-checker-sample="vulnMcp"
+            aria-pressed="true"
+          >
+            Load vulnerable <code>mcp.json</code>
+          </button>
+          <button
+            type="button"
+            class="sample-btn"
+            data-checker-sample="vulnDocker"
+            aria-pressed="false"
+          >
+            Load vulnerable <code>docker-compose.yml</code>
+          </button>
+          <button
+            type="button"
+            class="sample-btn"
+            data-checker-sample="hardened"
+            aria-pressed="false"
+          >
+            Load hardened config
+          </button>
+        </div>
+
+        <label class="sr-only" for="checker-input">Paste mcp.json or docker-compose.yml configuration</label>
+        <textarea
+          id="checker-input"
+          class="scanner-textarea"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="Paste mcp.json or docker-compose.yml configuration"
+          placeholder="Paste your .cursor/mcp.json, claude_desktop_config.json, or docker-compose.yml here..."
+        ></textarea>
+
+        <div class="scanner-toolbar">
+          <label class="scanner-mode-wrap" for="checker-mode">
+            <span>Format:</span>
+            <select id="checker-mode" class="scanner-select">
+              <option value="auto" selected>Auto-detect (mcp.json / docker-compose.yml / n8n / Proxy)</option>
+              <option value="mcp">MCP Config (mcp.json)</option>
+              <option value="docker">Docker Compose (docker-compose.yml)</option>
+            </select>
+          </label>
+          <div class="scanner-actions">
+            <button type="button" id="checker-run" class="btn btn-primary btn-sm">Run Local Audit</button>
+            <button type="button" id="checker-clear" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+        </div>
+
+        <div id="checker-summary" class="scanner-summary" aria-live="polite"></div>
+        <div id="checker-results" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="critical-rules-heading" style="margin-top: 36px;">
+        <h2 id="critical-rules-heading">14 High-Impact MCP &amp; Docker Compose Rules Checked Live</h2>
+        <p class="scanner-sub">
+          The checker runs StackGuard's full 74-rule AST engine (all 18 MCP rules + 18 Docker Compose rules + n8n &amp; Proxy). Below are the 14 critical production risks checked on every paste—click any rule ID for full before/after remediation docs.
+        </p>
+        <div class="table-wrap">
+          <table class="checker-table">
+            <thead>
+              <tr>
+                <th>Rule ID</th>
+                <th>Target</th>
+                <th>Vulnerability Detected</th>
+                <th>Live Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-check-rule="MCP001" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp001.html">MCP001</a></td>
+                <td><code>mcp.json</code></td>
+                <td>Hardcoded secret or API key in MCP config (CWE-798)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="MCP002" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp002.html">MCP002</a></td>
+                <td><code>mcp.json</code></td>
+                <td>Unpinned <code>npx</code> package in MCP server (CWE-829)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="MCP006" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp006.html">MCP006</a></td>
+                <td><code>mcp.json</code></td>
+                <td>MCP server bound to <code>0.0.0.0</code> across all interfaces (CWE-668)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="MCP007" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp007.html">MCP007</a></td>
+                <td><code>mcp.json</code></td>
+                <td>Sensitive host directory (<code>~/.ssh</code>, <code>~/.aws</code>) exposed to MCP (CWE-732)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="MCP011" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp011.html">MCP011</a></td>
+                <td><code>mcp.json</code></td>
+                <td>Auto-install <code>npx -y</code> / <code>--yes</code> on unscoped package (CWE-829)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="MCP012" data-check-cat="mcp">
+                <td><a class="rule-id" href="/rules/mcp012.html">MCP012</a></td>
+                <td><code>mcp.json</code></td>
+                <td>Embedded credentials in MCP URL or database URI (CWE-522)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR001" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr001.html">DKR001</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Database, Redis, or internal service port exposed on <code>0.0.0.0</code> (CWE-668)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR002" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr002.html">DKR002</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Privileged container enabled via <code>privileged: true</code> (CWE-250)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR003" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr003.html">DKR003</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Host Docker daemon socket (<code>/var/run/docker.sock</code>) mounted (CWE-250)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR004" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr004.html">DKR004</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Unpinned container image tag (<code>:latest</code> or floating tag) (CWE-829)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR009" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr009.html">DKR009</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Hardcoded secret, password, or plaintext <code>N8N_ENCRYPTION_KEY</code> (CWE-798)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR011" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr011.html">DKR011</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Missing memory limit (<code>mem_limit</code> / <code>deploy.resources.limits.memory</code>) (CWE-770)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR015" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr015.html">DKR015</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>n8n container missing required <code>N8N_ENCRYPTION_KEY</code> (CWE-321)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+              <tr data-check-rule="DKR017" data-check-cat="docker">
+                <td><a class="rule-id" href="/rules/dkr017.html">DKR017</a></td>
+                <td><code>docker-compose.yml</code></td>
+                <td>Writable root filesystem (missing <code>read_only: true</code>) (CWE-732)</td>
+                <td data-rule-status><span class="comp-tag">READY</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: var(--ink-muted);">
+          Browse all <a href="/rules.html">74 documented StackGuard rules</a> (18 MCP · 22 n8n · 18 Docker · 16 Caddy/Traefik).
+        </p>
+      </section>
+
+      <section aria-labelledby="ci-cli-heading" style="margin-top: 36px;">
+        <h2 id="ci-cli-heading">Automate This Check in Terminal &amp; GitHub Actions</h2>
+        <p class="scanner-sub">
+          Run the exact same zero-telemetry AST engine across your entire repository before every commit or pull request.
+        </p>
+        <div class="copy-grid">
+          <div class="copy-card">
+            <div class="copy-head">
+              <h3>1. Local CLI (npm / npx)</h3>
+              <button type="button" class="copy-btn" data-copy-target="snippet-npx">Copy</button>
+            </div>
+            <pre id="snippet-npx" class="code-block">npx @oriancy/stackguard@0.3.1 scan .</pre>
+          </div>
+
+          <div class="copy-card">
+            <div class="copy-head">
+              <h3>2. GitHub Actions PR Gate (SARIF 2.1.0)</h3>
+              <button type="button" class="copy-btn" data-copy-target="snippet-gha">Copy</button>
+            </div>
+            <pre id="snippet-gha" class="code-block">- uses: oriancy/stackguard@v0.3.1
+  with:
+    path: .
+    fail-on: error
+    sarif-file: stackguard.sarif</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="pro-band" aria-labelledby="pro-cta-heading">
+        <h2 id="pro-cta-heading">Need All 74 Rules in IDE, Multi-Repo CI &amp; Client PDF Dossiers?</h2>
+        <p>
+          <strong>StackGuard Pro</strong> is a one-time license (no recurring subscription, instant Polar.sh MoR VAT invoice, 14-day refund guarantee). Unlocks all 74 rules across VS Code, Cursor, Windsurf, and headless CLI, SARIF 2.1.0 PR gates, and SHA-256 sealed SOC 2 / ISO 27001 / DORA executive HTML/PDF reports.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-green"
+            href="https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"
+            rel="noopener"
+            data-cta="checker-pro-team-founding"
+          >
+            Get StackGuard Pro Team — $39.20 Founding (-20%) &rarr;
+          </a>
+          <a
+            class="btn btn-primary"
+            href="https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"
+            rel="noopener"
+            data-cta="checker-pro-solo"
+          >
+            Pro Solo — $29 One-Time (3 seats)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="https://open-vsx.org/extension/oriancy/stackguard"
+            target="_blank"
+            rel="noopener"
+          >
+            Install Free Extension (Open VSX)
+          </a>
+        </div>
+      </section>
+
+      <section class="faq-list" aria-labelledby="faq-heading" style="margin-top: 36px;">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <h3>Does this MCP and Docker Compose security checker upload my config to a server?</h3>
+          <p>
+            No. The StackGuard v0.3.1 AST engine runs 100% inside your browser tab via <code>scanner-bundle.js</code>. Zero bytes of your <code>mcp.json</code> or <code>docker-compose.yml</code> ever leave your device, and no login or API key is required.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Which critical vulnerabilities does the checker detect?</h3>
+          <p>
+            It runs all 36 MCP and Docker Compose rules from StackGuard's 74-rule catalog—including hardcoded API keys (<a href="/rules/mcp001.html">MCP001</a>, <a href="/rules/dkr009.html">DKR009</a>), unpinned <code>npx -y</code> supply-chain risks (<a href="/rules/mcp002.html">MCP002</a>, <a href="/rules/mcp011.html">MCP011</a>), <code>0.0.0.0</code> exposed MCP/Postgres/Redis/n8n ports (<a href="/rules/mcp006.html">MCP006</a>, <a href="/rules/dkr001.html">DKR001</a>), <code>privileged: true</code> (<a href="/rules/dkr002.html">DKR002</a>), <code>/var/run/docker.sock</code> mounts (<a href="/rules/dkr003.html">DKR003</a>), <code>:latest</code> tags (<a href="/rules/dkr004.html">DKR004</a>), missing memory limits (<a href="/rules/dkr011.html">DKR011</a>), missing <code>N8N_ENCRYPTION_KEY</code> (<a href="/rules/dkr015.html">DKR015</a>), and missing <code>read_only: true</code> (<a href="/rules/dkr017.html">DKR017</a>).
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I run the exact same checks in my local terminal or GitHub Actions CI?</h3>
+          <p>
+            Run <code>npx @oriancy/stackguard@0.3.1 scan .</code> locally in any repository, or add <code>uses: oriancy/stackguard@v0.3.1</code> to your GitHub Actions workflow to fail risky pull requests and publish SARIF 2.1.0 alerts to GitHub Code Scanning.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the difference between this free checker and StackGuard Pro?</h3>
+          <p>
+            This browser checker is free with 0 upload for instant single-file checks. StackGuard Pro is a one-time payment ($29 Solo / $39.20 Team Founding -20%, no subscription) that unlocks all 74 rules across multi-repo workspaces in VS Code, Cursor, Windsurf, and CLI, plus SARIF 2.1.0 PR gates and SHA-256 sealed SOC 2 / ISO 27001 / DORA executive reports.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          © 2026 <a href="https://oriancy.com/"><svg class="oriancy-mark" aria-hidden="true" focusable="false" width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#141413"/><path d="M 17.61 11.42 A 6.2 6.2 0 1 1 12.58 6.39" fill="none" stroke="#F7F5F0" stroke-width="2.3" stroke-linecap="butt"/><line x1="14.47" y1="9.53" x2="16.80" y2="7.20" stroke="#F7F5F0" stroke-width="2.15" stroke-linecap="butt"/><circle cx="11.5" cy="12.5" r="2.55" fill="#2F6CA3"/></svg>Oriancy</a> · <a href="https://oriancy.com/legal.html">Legal notice</a> ·
+          <a href="mailto:support@oriancy.com">support@oriancy.com</a>
+        </div>
+        <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/checker.html">Interactive Checker</a>
+          <a href="/rules.html">74 Rules Hub</a>
+          <a href="/mcp-security-scanner.html">MCP Scanner</a>
+          <a href="/docker-compose-security-checker.html">Docker Linter</a>
+          <a href="/n8n-workflow-security-audit.html">n8n Auditor</a>
+          <a href="/caddy-traefik-hardening.html">Caddy &amp; Traefik</a>
+          <a href="/sample-audit-report.html">Sample PDF Report</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/support.html">Support &amp; Docs</a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="/scanner-bundle.js"></script>
+    <script defer src="/checker-ui.js"></script>
+  </body>
+</html>

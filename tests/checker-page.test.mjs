@@ -1,0 +1,145 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const SITE_DIR = path.join(ROOT, "site");
+const POLAR_SOLO = "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe";
+const POLAR_TEAM = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+
+const EXPECTED_RULE_IDS = [
+  "MCP001",
+  "MCP002",
+  "MCP006",
+  "MCP007",
+  "MCP011",
+  "MCP012",
+  "DKR001",
+  "DKR002",
+  "DKR003",
+  "DKR004",
+  "DKR009",
+  "DKR011",
+  "DKR015",
+  "DKR017",
+];
+
+function loadCheckerContext() {
+  const bundleCode = fs.readFileSync(path.join(SITE_DIR, "scanner-bundle.js"), "utf8");
+  const uiCode = fs.readFileSync(path.join(SITE_DIR, "checker-ui.js"), "utf8");
+  const sandbox = {
+    console,
+    performance: globalThis.performance,
+    document: {
+      readyState: "complete",
+      getElementById: () => null,
+      querySelectorAll: () => [],
+      addEventListener: () => {},
+    },
+    URLSearchParams,
+    URL,
+  };
+  sandbox.window = sandbox;
+  sandbox.self = sandbox;
+  sandbox.globalThis = sandbox;
+  vm.runInNewContext(bundleCode, sandbox, { filename: "scanner-bundle.js" });
+  vm.runInNewContext(uiCode, sandbox, { filename: "checker-ui.js" });
+  return {
+    scanner: sandbox.StackGuardScanner,
+    samples: sandbox.StackGuardCheckerSamples,
+  };
+}
+
+test("checker.html has valid SEO metadata, WebApplication + FAQPage JSON-LD, CSP safety, zero glow, and all 14 verified /rules/<id>.html links", () => {
+  const html = fs.readFileSync(path.join(SITE_DIR, "checker.html"), "utf8");
+  const sitemap = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+  const llms = fs.readFileSync(path.join(SITE_DIR, "llms.txt"), "utf8");
+  const indexHtml = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
+
+  assert.ok(html.includes('<link rel="canonical" href="https://stackguard.oriancy.com/checker.html" />'));
+  assert.ok(html.includes('content="https://stackguard.oriancy.com/og.png"'));
+  assert.ok(html.includes('href="/favicon.ico"'));
+  assert.ok(html.includes('<script defer src="/scanner-bundle.js"></script>'));
+  assert.ok(html.includes('<script defer src="/checker-ui.js"></script>'));
+  assert.ok(html.includes("npx @oriancy/stackguard@0.3.1"));
+  assert.ok(html.includes("uses: oriancy/stackguard@v0.3.1"));
+  assert.ok(html.includes(POLAR_SOLO));
+  assert.ok(html.includes(POLAR_TEAM));
+
+  // 3 one-click preset buttons
+  assert.ok(html.includes('data-checker-sample="vulnMcp"'));
+  assert.ok(html.includes('data-checker-sample="vulnDocker"'));
+  assert.ok(html.includes('data-checker-sample="hardened"'));
+
+  // CSP compliance: zero inline JS scripts (only application/ld+json) & zero inline event handlers
+  const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/gi)];
+  assert.equal(inlineScripts.length, 0, "checker.html must not contain inline JS scripts blocked by CSP");
+  assert.doesNotMatch(html, /\bon(?:click|input|change|submit|load)=/i, "checker.html must not use inline event handlers");
+
+  // Matte v5.0 design: zero neon glow
+  assert.doesNotMatch(html, /radial-gradient\s*\(/i, "checker.html must not use radial-gradient");
+  assert.doesNotMatch(html, /(?:box-shadow|text-shadow|drop-shadow)\s*[^;]*0\s+0\s+\d+px/i, "checker.html must not use neon glow shadows");
+
+  // JSON-LD WebApplication + FAQPage
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "checker.html must include JSON-LD");
+  const ld = JSON.parse(ldMatch[1].trim());
+  assert.equal(ld["@context"], "https://schema.org");
+  const types = new Set(ld["@graph"].map((n) => n["@type"]));
+  assert.ok(types.has("WebApplication"), "JSON-LD must include WebApplication");
+  assert.ok(types.has("FAQPage"), "JSON-LD must include FAQPage");
+  const faq = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+  assert.ok(faq.mainEntity.length >= 3, "FAQPage must have >= 3 Q&As");
+
+  // Verify every single /rules/<id>.html link exists in site/rules/ and matches RULE_CATALOG
+  const { scanner } = loadCheckerContext();
+  const catalogIds = new Set(scanner.RULE_CATALOG.map((r) => r.id));
+  const linkedRulePaths = [...new Set([...html.matchAll(/href="(\/rules\/[a-z0-9]+\.html)"/g)].map((m) => m[1]))];
+  assert.ok(linkedRulePaths.length >= 14, `Expected >= 14 unique /rules/<id>.html links, got ${linkedRulePaths.length}`);
+
+  for (const id of EXPECTED_RULE_IDS) {
+    assert.ok(catalogIds.has(id), `${id} must exist in RULE_CATALOG`);
+    const relPath = `/rules/${id.toLowerCase()}.html`;
+    assert.ok(html.includes(`href="${relPath}"`), `checker.html must link to ${relPath}`);
+    assert.equal(fs.existsSync(path.join(SITE_DIR, "rules", `${id.toLowerCase()}.html`)), true, `Missing site${relPath}`);
+  }
+
+  // Sitemap, llms.txt & index.html links
+  assert.ok(sitemap.includes("<loc>https://stackguard.oriancy.com/checker.html</loc>"));
+  assert.ok(llms.includes("https://stackguard.oriancy.com/checker.html"));
+  assert.ok(indexHtml.includes('href="/checker.html"'));
+});
+
+test("checker-ui.js sample payloads trigger exact critical MCP & Docker AST rules and score 100 CLEAN on hardened config", () => {
+  const { scanner, samples } = loadCheckerContext();
+  assert.ok(samples && samples.vulnMcp && samples.vulnDocker && samples.hardened);
+
+  const mcpReport = scanner.scanConfig(samples.vulnMcp.content, "auto");
+  assert.equal(mcpReport.targetType, "mcp");
+  assert.equal(mcpReport.bytesSentOverNetwork, 0);
+  assert.equal(mcpReport.riskLabel, "CRITICAL");
+  assert.ok(mcpReport.score < 30, `Expected vulnerable mcp.json score < 30, got ${mcpReport.score}`);
+  const mcpIds = new Set(mcpReport.findings.map((f) => f.ruleId));
+  for (const id of ["MCP001", "MCP002", "MCP006", "MCP007", "MCP011", "MCP012"]) {
+    assert.ok(mcpIds.has(id), `Vulnerable mcp.json sample must trigger ${id}`);
+  }
+
+  const dockerReport = scanner.scanConfig(samples.vulnDocker.content, "auto");
+  assert.equal(dockerReport.targetType, "docker");
+  assert.equal(dockerReport.bytesSentOverNetwork, 0);
+  assert.equal(dockerReport.riskLabel, "CRITICAL");
+  assert.ok(dockerReport.score < 30, `Expected vulnerable docker-compose.yml score < 30, got ${dockerReport.score}`);
+  const dockerIds = new Set(dockerReport.findings.map((f) => f.ruleId));
+  for (const id of ["DKR001", "DKR002", "DKR003", "DKR004", "DKR009", "DKR011", "DKR015", "DKR017"]) {
+    assert.ok(dockerIds.has(id), `Vulnerable docker-compose.yml sample must trigger ${id}`);
+  }
+
+  const cleanReport = scanner.scanConfig(samples.hardened.content, "auto");
+  assert.equal(cleanReport.targetType, "docker");
+  assert.equal(cleanReport.bytesSentOverNetwork, 0);
+  assert.equal(cleanReport.score, 100);
+  assert.equal(cleanReport.riskLabel, "CLEAN");
+  assert.equal(cleanReport.findings.length, 0);
+});
