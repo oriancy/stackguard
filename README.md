@@ -12,30 +12,30 @@
 [![Rules: 74](https://img.shields.io/badge/Rules-74%20Static%20AST-0f172a.svg)](https://stackguard.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)** · **[npm (`@oriancy/stackguard`)](https://www.npmjs.com/package/@oriancy/stackguard)** · **[Unlock Pro Team — $39.20 Founding (-20%, first 25 · reg. $49)](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING)** · **[Pro Solo ($29)](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)**
->
-> **14-day no-questions-asked money-back guarantee** via Polar.sh (Merchant of Record · instant VAT/Sales Tax invoice · one-time license, zero subscription).
+> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)** · **[npm (`@oriancy/stackguard`)](https://www.npmjs.com/package/@oriancy/stackguard)** · **[Compare Free vs. Pro Pack](https://stackguard.oriancy.com/?s=gh-sg#pricing)**
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/?s=gh-sg#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 
 ---
 
-## Free Core (MIT) vs. Pro Pack ($29 Solo / $39.20 Founding Team)
+## Free Core (MIT) vs. Pro Pack (One-Time License, Zero Subscription)
 
-| Capability | Free Core (MIT) | Pro Pack — Solo (`$29`) / Team (`$49` → `$39.20` Founding) |
-|---|---|---|
-| Browser diagnostics ([stackguard.oriancy.com](https://stackguard.oriancy.com/?s=gh-sg)) | **All 74 rules (0 upload)** | **All 74 rules (0 upload)** |
-| IDE diagnostics & Quick Fixes (VS Code Marketplace & Open VSX) | 25 critical rules | **All 74 rules + 30+ 1-click Quick Fixes** |
-| CLI scanning (`stackguard scan .`) | `--free` (25 critical rules, offline) | **All 74 rules + multi-repo workspace** |
-| **Executive HTML / Print-PDF Client Audit Report** (`--html-out`) | Free 25-rule preview | **Full 74-rule white-label `--client` / `--agency` PDF + SHA-256 seal** |
-| **SARIF 2.1.0 export** (GitHub Code Scanning PR gate) | 3-line browser preview | **Full CLI & CI SARIF 2.1.0 export** |
-| **SOC 2 / ISO 27001 / DORA** compliance dossier + 5 field playbooks | 3-line browser preview | **Full auditor dossier + 4–6 KB Playbooks + AI Agency Audit Kit** |
-| License (one-time via Polar.sh · **14-day no-questions-asked refund** · 0 subscription) | MIT (`$0`) | **3 seats (`$29`) / 10 seats (`$39.20` Founding -20% · reg. `$49`)** |
+The open-source CLI, browser scanner, and core IDE rules are MIT-licensed and free to run locally with zero telemetry. Optional Pro packs add full 74-rule local/CI enforcement, SARIF 2.1.0, white-label client PDF reports, and compliance dossiers under a one-time license (no recurring subscription).
 
-- **StackGuard Pro Team — Founding Batch `-20%` (`$39.20` · reg. `$49`, 10 seats, first 25 licenses, auto-applied):** [Buy Team via Polar.sh](https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?s=gh-sg&discount_code=FOUNDING) · [See full details & live sample report](https://stackguard.oriancy.com/?s=gh-sg&discount_code=FOUNDING#pricing)
-- **StackGuard Pro Solo (`$29` one-time, 3 seats):** [Buy Solo via Polar.sh](https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe)
-- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/oriancy/complyproof) + RunnerProof + LeastProof — all 4 local CLIs & auditor packs, one-time): [**Solo `$111.20` Founding (-20% · reg. `$139`, save `$47+`)**](https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?s=gh-sg&discount_code=FOUNDING) · [Team `$249` (save `$147`)](https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1)
-- **Risk-free purchase:** Instant Polar.sh Merchant of Record VAT/Sales Tax invoice + **14-day no-questions-asked money-back guarantee** + 14-day offline license grace cache.
+| Capability | Free (MIT Open Source · `$0`) | Pro Solo (`$29` one-time) | Pro Team (`$49` one-time) |
+|---|:---:|:---:|:---:|
+| Browser diagnostics ([stackguard.oriancy.com](https://stackguard.oriancy.com/?s=gh-sg#scanner)) | All 74 rules (0 upload) | All 74 rules (0 upload) | All 74 rules (0 upload) |
+| IDE diagnostics & Quick Fixes (VS Code & Open VSX) | 25 critical rules | All 74 rules + 30+ Quick Fixes | All 74 rules + 30+ Quick Fixes |
+| Local CLI scanning (`stackguard scan .`) | `--free` (25 critical rules) | All 74 rules | All 74 rules + multi-repo CI |
+| Executive HTML / Print-PDF audit report (`--html-out`) | 25-rule preview | Full 74-rule + SHA-256 seal | Full white-label `--client` / `--agency` |
+| SARIF 2.1.0 export (GitHub Code Scanning PR gate) | Browser preview | Full CLI & CI export | Full CLI & CI export |
+| SOC 2 / ISO 27001 / DORA dossier + 5 field playbooks | Browser preview | Full auditor dossier & playbooks | Full dossier + AI Agency Audit Kit |
+| Activations (14-day offline grace, no recurring fees) | Unlimited (MIT) | 3 seats | 10 seats |
+
+- **Free browser scanner & sample deliverables:** [stackguard.oriancy.com/#scanner](https://stackguard.oriancy.com/?s=gh-sg#scanner) · [Sample HTML/PDF Report](https://stackguard.oriancy.com/sample-audit-report.html)
+- **Full tier comparison & Pro Pack licensing (`$29` Solo / `$49` Team):** [stackguard.oriancy.com/#pricing](https://stackguard.oriancy.com/?s=gh-sg#pricing)
+- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/oriancy/complyproof) + [RunnerProof](https://github.com/oriancy/runnerproof) + [LeastProof](https://github.com/oriancy/leastproof) — all 4 local CLIs & auditor packs, one-time): `$139` Solo (3 seats) / `$249` Team (15 seats) — details at [stackguard.oriancy.com/#pricing](https://stackguard.oriancy.com/?s=gh-sg#pricing).
+- **Billing terms:** One-time purchase processed via Polar.sh (Merchant of Record, VAT/Sales Tax invoice, 14-day refund policy, 14-day offline license cache).
 
 <details>
 <summary><strong>Sample Output Preview — Real SARIF 2.1.0 + Executive Fix Plan (0 email required)</strong></summary>
