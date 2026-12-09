@@ -3,11 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Fix Docker Compose Exposed Ports (0.0.0.0:5432) &amp; docker.sock Mounts — DKR001–DKR006 | StackGuard</title>
-    <meta
-      name="description"
-      content="Fix Docker Compose UFW bypass (0.0.0.0:5432 -> 127.0.0.1:5432), privileged containers, /var/run/docker.sock mounts, :latest tags, host networking, and cap_add (DKR001–DKR006). Includes free 0-upload browser linter."
-    />
+    <title>Fix Docker Compose 0.0.0.0 Ports &amp; docker.sock | StackGuard</title>
+    <meta name="description" content="Fix Docker Compose UFW bypass (0.0.0.0:5432 to 127.0.0.1), privileged mode, docker.sock mounts, :latest tags &amp; cap_add (DKR001–DKR006). 0-upload linter." />
     <link rel="canonical" href="https://stackguard.oriancy.com/fix-docker-compose-exposed-ports.html" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="StackGuard" />
@@ -126,7 +123,8 @@
           <span>StackGuard</span>
         </a>
         <nav class="top-nav" aria-label="Primary">
-          <a href="/">All 74 Rules</a>
+          <a href="/checker.html">Interactive Checker</a>
+        <a href="/">All 74 Rules</a>
           <a href="/docker-compose-security-checker.html">Docker Linter</a>
           <a href="/fix-mcp-json-hardcoded-secrets.html">Fix MCP</a>
           <a href="/fix-n8n-unauthenticated-webhooks.html">Fix n8n</a>

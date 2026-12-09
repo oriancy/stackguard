@@ -3,11 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Interactive MCP &amp; Docker Compose Security Checker (0-Upload) | StackGuard</title>
-    <meta
-      name="description"
-      content="Free 100% browser-local security checker for mcp.json and docker-compose.yml. 0 egress, 0 login: catch hardcoded secrets, unpinned npx -y, 0.0.0.0 ports, privileged containers, docker.sock mounts, and :latest tags instantly."
-    />
+    <title>MCP &amp; Docker Compose Security Checker | StackGuard</title>
+    <meta name="description" content="Free 100% browser-local checker for mcp.json &amp; docker-compose.yml. 0 upload, 0 login: catch hardcoded secrets, unpinned npx, 0.0.0.0 ports &amp; docker.sock." />
     <link rel="canonical" href="https://stackguard.oriancy.com/checker.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="StackGuard" />
@@ -113,12 +110,44 @@
         color: var(--ink-muted);
         font-size: 0.95rem;
       }
+      .checker-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin-top: 16px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+      }
       .checker-table {
         width: 100%;
+        min-width: 520px;
         border-collapse: collapse;
         font-size: 0.9rem;
         background: var(--surface);
-        border: 1px solid var(--border);
+        border: 0;
+      }
+      .pro-alt-links {
+        margin: 10px 0 0;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+      @media (max-width: 600px) {
+        .checker-sample-row {
+          gap: 6px;
+        }
+        .checker-sample-row .sample-btn {
+          padding: 6px 10px;
+          font-size: 0.78rem;
+        }
+        .pro-band .cta-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .pro-band .cta-row .btn {
+          width: 100%;
+          text-align: center;
+        }
       }
       .checker-table th,
       .checker-table td {
@@ -222,10 +251,27 @@
           }
         }
       ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "StackGuard",
+          "item": "https://stackguard.oriancy.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Interactive Checker",
+          "item": "https://stackguard.oriancy.com/checker.html"
+        }
+      ]
     }
   ]
 }
-    </script>
+  </script>
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -275,7 +321,7 @@
           Click a preset below or paste your own config. Every finding links directly to its verified StackGuard rule documentation (<code>/rules/&lt;id&gt;.html</code>).
         </p>
 
-        <div class="sample-row" role="group" aria-label="One-click example configurations">
+        <div class="sample-row checker-sample-row" role="group" aria-label="One-click example configurations">
           <button
             type="button"
             class="sample-btn is-active"
@@ -336,7 +382,7 @@
         <p class="scanner-sub">
           The checker runs StackGuard's full 74-rule AST engine (all 18 MCP rules + 18 Docker Compose rules + n8n &amp; Proxy). Below are the 14 critical production risks checked on every paste—click any rule ID for full before/after remediation docs.
         </p>
-        <div class="table-wrap">
+        <div class="checker-table-wrap">
           <table class="checker-table">
             <thead>
               <tr>
@@ -474,30 +520,25 @@
         </p>
         <div class="cta-row">
           <a
-            class="btn btn-green"
+            class="btn btn-primary"
             href="/go/team"
             rel="noopener"
             data-cta="checker-pro-team-founding"
           >
-            Get StackGuard Pro Team — $39.20 Founding (-20%, Code FOUNDING) &rarr;
+            Get StackGuard Pro Team — $39.20 Founding (-20%) &rarr;
           </a>
           <a
-            class="btn btn-primary"
+            class="btn btn-secondary"
             href="/go/solo"
             rel="noopener"
             data-cta="checker-pro-solo"
           >
-            Pro Solo — $29 One-Time (3 seats)
-          </a>
-          <a
-            class="btn btn-secondary"
-            href="/go/quartet"
-            rel="noopener"
-            data-cta="checker-quartet-founding"
-          >
-            Quartet (All 4 Scanners) — $111.20 Founding (-20%)
+            Pro Solo — $29 (3 seats)
           </a>
         </div>
+        <p class="pro-alt-links">
+          Also available: <a href="/go/quartet" rel="noopener" data-cta="checker-quartet-founding">Quartet (All 4 Scanners) — $111.20 Founding (-20%)</a> · One-time payment, 14-day refund.
+        </p>
       </section>
 
       <section class="faq-list" aria-labelledby="faq-heading" style="margin-top: 36px;">
