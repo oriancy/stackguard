@@ -307,6 +307,20 @@
     const actions = document.createElement("div");
     actions.className = "wl-unlock-actions";
 
+    if (form.dataset && form.dataset.pdfExport === "1") {
+      const printBtn = document.createElement("button");
+      printBtn.type = "button";
+      printBtn.className = "wl-unlock-btn wl-unlock-print";
+      printBtn.setAttribute("data-testid", "waitlist-pdf-print");
+      printBtn.textContent = form.dataset.pdfLabel || "Print / Save Audit PDF";
+      printBtn.addEventListener("click", () => {
+        if (typeof window !== "undefined" && typeof window.print === "function") {
+          window.print();
+        }
+      });
+      actions.appendChild(printBtn);
+    }
+
     const dlBtn = document.createElement("button");
     dlBtn.type = "button";
     dlBtn.className = "wl-unlock-btn wl-unlock-download";
@@ -386,15 +400,22 @@
       }
 
       try {
+        const bodyPayload = {
+          email: capturedEmail,
+          product,
+          source,
+          website_hp: hpInput ? hpInput.value : "",
+        };
+        if (typeof window !== "undefined" && typeof window.OriancyWaitlistSummary === "function") {
+          const summary = window.OriancyWaitlistSummary(product, source, form);
+          if (typeof summary === "string" && summary.trim()) {
+            bodyPayload.summary = summary.trim().slice(0, 240);
+          }
+        }
         const res = await fetch(form.action || "https://waitlist.oriancy.com/api/waitlist", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            email: capturedEmail,
-            product,
-            source,
-            website_hp: hpInput ? hpInput.value : "",
-          }),
+          body: JSON.stringify(bodyPayload),
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
@@ -402,14 +423,31 @@
         }
         if (statusEl) {
           statusEl.dataset.state = "ok";
+          const isPdf = form.dataset && form.dataset.pdfExport === "1";
           statusEl.textContent =
             data.status === "already_subscribed"
-              ? form.dataset.alreadyMsg || "Already subscribed — your checklist and prefilled checkout are ready below."
-              : form.dataset.successMsg || "Confirmed — your checklist and prefilled checkout are unlocked below.";
+              ? form.dataset.alreadyMsg ||
+                (isPdf
+                  ? "Already subscribed — Audit PDF export & hardening checklist are unlocked below."
+                  : "Already subscribed — your checklist and prefilled checkout are ready below.")
+              : form.dataset.successMsg ||
+                (isPdf
+                  ? "Audit PDF export unlocked — click \"Print / Save Audit PDF\" below (0 files uploaded)."
+                  : "Confirmed — your checklist and prefilled checkout are unlocked below.");
         }
         if (emailInput) emailInput.value = "";
 
         renderUnlockCard(form, statusEl, capturedEmail, data.status || "subscribed");
+
+        if (
+          form.dataset &&
+          form.dataset.pdfExport === "1" &&
+          typeof window !== "undefined" &&
+          typeof window.print === "function" &&
+          !(typeof navigator !== "undefined" && navigator.webdriver)
+        ) {
+          setTimeout(() => window.print(), 180);
+        }
 
         if (typeof window !== "undefined" && typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") {
           window.dispatchEvent(

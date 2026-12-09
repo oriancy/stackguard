@@ -377,6 +377,56 @@
         <div id="checker-results" aria-live="polite"></div>
       </section>
 
+      <section id="audit-pdf-export" class="pdf-export-band" aria-labelledby="audit-pdf-heading">
+        <div class="pdf-export-copy">
+          <span class="kicker">FREE AUDIT PDF + HARDENING CHECKLIST · 0-EGRESS PRESERVED</span>
+          <h2 id="audit-pdf-heading">Export Audit Summary Report (PDF + Hardening Checklist)</h2>
+          <p class="scanner-sub">
+            The AST scanner stays 100% free with zero upload. Enter your email to unlock a print-ready Audit Summary PDF plus our 2026 MCP, Docker &amp; n8n hardening checklist — <strong>zero config files ever leave your browser</strong>.
+          </p>
+          <p id="checker-pdf-summary-preview" class="pdf-summary-preview" aria-live="polite">
+            Local audit snapshot: ready
+          </p>
+        </div>
+        <form
+          class="capture-form"
+          action="https://waitlist.oriancy.com/api/waitlist"
+          method="post"
+          data-waitlist-form
+          data-product="stackguard"
+          data-source="stackguard-checker"
+          data-pdf-export="1"
+          data-pdf-label="Print / Save Audit PDF"
+          data-polar-url="/go/team"
+          data-polar-label="StackGuard Pro Team — $39.20 Founding (-20%)"
+          data-secondary-url="/go/quartet"
+          data-secondary-label="Quartet (All 4 Scanners) — $111.20 Founding (-20%)"
+          novalidate
+        >
+          <label class="sr-only" for="sg-checker-email">Work or personal email for Audit PDF export</label>
+          <input
+            id="sg-checker-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@company.com"
+            required
+          />
+          <div class="hp-field" aria-hidden="true">
+            <label for="sg-checker-website-hp">Website</label>
+            <input id="sg-checker-website-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary">Unlock Audit PDF + Checklist</button>
+          <label class="pdf-optin-label" for="sg-include-score">
+            <input id="sg-include-score" type="checkbox" checked />
+            <span>Include aggregate score only (zero config text or secrets sent)</span>
+          </label>
+          <p class="capture-meta">0-egress guarantee: your YAML/JSON never leaves this tab. 1-click unsubscribe anytime.</p>
+          <p class="capture-status" data-waitlist-status role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <section aria-labelledby="critical-rules-heading" style="margin-top: 36px;">
         <h2 id="critical-rules-heading">14 High-Impact MCP &amp; Docker Compose Rules Checked Live</h2>
         <p class="scanner-sub">
@@ -593,5 +643,6 @@
 
     <script defer src="/scanner-bundle.js"></script>
     <script defer src="/checker-ui.js"></script>
+    <script defer src="/waitlist.js"></script>
   </body>
 </html>

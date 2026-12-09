@@ -404,11 +404,39 @@
       resultsEl.appendChild(list);
     }
 
+    var latestAuditSummary = "";
+
+    function formatAuditSummary(report) {
+      if (!report) return "";
+      var target = String(report.targetType || "config").toUpperCase();
+      var total = Array.isArray(report.findings) ? report.findings.length : 0;
+      var score = typeof report.score === "number" ? report.score : 0;
+      var risk = report.riskLabel || "AUDITED";
+      return "StackGuard " + target + " audit: " + score + "/100 (" + risk + ") · " + total + " findings (0 files uploaded)";
+    }
+
+    function updateAuditPdfPreview(report) {
+      latestAuditSummary = formatAuditSummary(report);
+      var preview = document.getElementById("checker-pdf-summary-preview");
+      if (preview) {
+        preview.textContent = latestAuditSummary
+          ? "Local audit snapshot: " + latestAuditSummary
+          : "Run an audit above to generate your local score summary.";
+      }
+    }
+
+    window.OriancyWaitlistSummary = function () {
+      var optIn = document.getElementById("sg-include-score");
+      if (optIn && !optIn.checked) return "";
+      return latestAuditSummary;
+    };
+
     function runAudit() {
       var mode = modeSelect ? modeSelect.value : "auto";
       var raw = textarea.value || "";
       var report = api.scanConfig(raw, mode);
       renderReport(report, raw);
+      updateAuditPdfPreview(report);
     }
 
     for (var s = 0; s < sampleBtns.length; s++) {
