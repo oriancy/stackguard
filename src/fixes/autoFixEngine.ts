@@ -30,27 +30,30 @@ export interface AutoFixResult {
   unifiedDiff: string;
 }
 
-const PINNED_DOCKER_IMAGES: Record<string, string> = {
-  postgres: "postgres:16.4-alpine",
-  redis: "redis:7.4-alpine",
-  "n8nio/n8n": "n8nio/n8n:1.78.0",
-  nginx: "nginx:1.27.3-alpine",
-  node: "node:22.12.0-alpine",
-  mysql: "mysql:8.4.3",
-  mariadb: "mariadb:11.4",
-  mongo: "mongo:7.0.15",
-  caddy: "caddy:2.8.4-alpine",
-  traefik: "traefik:v3.2.1",
-  "ollama/ollama": "ollama/ollama:0.5.7",
-  "qdrant/qdrant": "qdrant/qdrant:v1.13.0",
+// Verified HTTP 200 on hub.docker.com/v2 and checked against api.osv.dev + upstream advisories on 2026-12-11.
+// Never pin n8nio/n8n:1.78.0 (CVE-2025-68613 CVSS 9.9, CVE-2026-21858 CVSS 10.0) or nginx:1.27.3-alpine (CVE-2025-23419).
+export const PINNED_DOCKER_IMAGES: Record<string, string> = {
+  postgres: "postgres:16.16-alpine",
+  redis: "redis:8.12.2-alpine",
+  "n8nio/n8n": "n8nio/n8n:2.50.10",
+  nginx: "nginx:1.30.9-alpine",
+  node: "node:22.24.0-alpine",
+  mysql: "mysql:8.4.13",
+  mariadb: "mariadb:11.4.14",
+  mongo: "mongo:7.0.50",
+  caddy: "caddy:2.11.9-alpine",
+  traefik: "traefik:v3.8.2",
+  "ollama/ollama": "ollama/ollama:0.40.22",
+  "qdrant/qdrant": "qdrant/qdrant:v1.20.3",
 };
 
-const KNOWN_MCP_PACKAGES: Record<string, string> = {
-  // Verified on registry.npmjs.org 2026-12-11. Never pin server-filesystem < 0.6.4 / 2025.7.1 (CVE-2025-53109, CVE-2025-53110).
+export const KNOWN_MCP_PACKAGES: Record<string, string> = {
+  // Verified on registry.npmjs.org & api.osv.dev 2026-12-11 (2.4.3 tarball diff audited: hardens --read-only-dir rename TOCTOU + symlink-swap checks).
+  // Never pin server-filesystem < 0.6.4 / 2025.7.1 (CVE-2025-53109, CVE-2025-53110).
   // `@modelcontextprotocol/server-fetch` does not exist on npm (Python `mcp-server-fetch` via uvx).
   // `@modelcontextprotocol/server-github` and `@modelcontextprotocol/server-postgres` are archived/deprecated upstream on npm: intentionally not mapped.
-  "mcp-server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
-  "@modelcontextprotocol/server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
+  "mcp-server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.3",
+  "@modelcontextprotocol/server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.3",
   "@modelcontextprotocol/server-memory": "@modelcontextprotocol/server-memory@2.2.3",
 };
 

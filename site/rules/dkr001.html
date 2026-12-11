@@ -192,7 +192,7 @@
           <div class="code-card-head"><span>Vulnerable — Triggers DKR001</span><span>docker-compose.yml</span></div>
           <pre><code>services:
   postgres:
-    image: postgres:16.4-alpine
+    image: postgres:16.16-alpine
     ports:
       - &quot;5432:5432&quot;</code></pre>
         </div>
@@ -200,7 +200,7 @@
           <div class="code-card-head"><span>Hardened — Passes DKR001</span><span>docker-compose.yml</span></div>
           <pre><code>services:
   postgres:
-    image: postgres:16.4-alpine
+    image: postgres:16.16-alpine
     ports:
       - &quot;127.0.0.1:5432:5432&quot;</code></pre>
         </div>

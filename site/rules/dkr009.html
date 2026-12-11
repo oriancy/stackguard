@@ -192,7 +192,7 @@
           <div class="code-card-head"><span>Vulnerable — Triggers DKR009</span><span>docker-compose.yml</span></div>
           <pre><code>services:
   postgres:
-    image: postgres:16.4-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_PASSWORD: &quot;SuperSecretDbPassword123!&quot;</code></pre>
         </div>
@@ -200,7 +200,7 @@
           <div class="code-card-head"><span>Hardened — Passes DKR009</span><span>docker-compose.yml</span></div>
           <pre><code>services:
   postgres:
-    image: postgres:16.4-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
     secrets:

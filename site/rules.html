@@ -163,7 +163,7 @@
         <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Replace the literal value with a VS Code/Cursor secret input (${input:SECRET_NAME}) or environment variable reference (${ENV_VAR}).</p>
         <div class="rule-tags"><span class="rule-tag">CWE-798</span><span class="rule-tag">SOC 2 CC6.1</span><span class="rule-tag">SOC 2 CC6.7</span><span class="rule-tag">ISO 27001 A.8.24</span><span class="rule-tag">ISO 27001 A.5.17</span><span class="rule-tag">DORA Art. 9(4)</span></div>
       </article>
-      <article id="MCP002" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp002 unpinned npx package in mcp server mcp error free an mcp server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain rce. pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@2.4.2). cwe-829 soc 2 cc7.1 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.5.21 dora art. 28">
+      <article id="MCP002" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp002 unpinned npx package in mcp server mcp error free an mcp server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain rce. pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@2.4.3). cwe-829 soc 2 cc7.1 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.5.21 dora art. 28">
         <div class="rule-card-head">
           <a class="rule-id" href="/rules/mcp002.html" style="text-decoration:none;">MCP002</a>
           <span class="rule-pill rule-pill-err">error</span>
@@ -173,7 +173,7 @@
         </div>
         <h2 style="font-size:1.08rem;margin:6px 0;">Unpinned npx package in MCP server</h2>
         <p style="margin:6px 0;">An MCP server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain RCE.</p>
-        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@2.4.2).</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@2.4.3).</p>
         <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">SOC 2 CC7.1</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.8</span><span class="rule-tag">ISO 27001 A.5.21</span><span class="rule-tag">DORA Art. 28</span></div>
       </article>
       <article id="MCP003" class="rule-card" data-rule-card data-category="mcp" data-severity="error" data-search="mcp003 dangerous remote shell pipe in mcp command mcp error free mcp command executes remote code via curl/wget piped to sh/bash/zsh, enabling arbitrary code execution without integrity verification. install the mcp server from a version-pinned package or verified local binary instead of piping remote scripts to a shell. cwe-78 soc 2 cc6.6 soc 2 cc8.1 iso 27001 a.8.9 dora art. 9(2)">
@@ -709,7 +709,7 @@
         <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Remove the docker.sock bind mount or place a strict read-only Docker socket proxy in front of it.</p>
         <div class="rule-tags"><span class="rule-tag">CWE-269</span><span class="rule-tag">SOC 2 CC6.3</span><span class="rule-tag">ISO 27001 A.8.2</span><span class="rule-tag">DORA Art. 9(4)</span></div>
       </article>
-      <article id="DKR004" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr004 unpinned container image tag (:latest or missing tag) docker warning free service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure. pin an explicit immutable version tag (e.g. postgres:16.4-alpine) or @sha256 digest. cwe-829 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.8.9 dora art. 9(2)">
+      <article id="DKR004" class="rule-card" data-rule-card data-category="docker" data-severity="warning" data-search="dkr004 unpinned container image tag (:latest or missing tag) docker warning free service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure. pin an explicit immutable version tag (e.g. postgres:16.16-alpine) or @sha256 digest. cwe-829 soc 2 cc8.1 iso 27001 a.8.8 iso 27001 a.8.9 dora art. 9(2)">
         <div class="rule-card-head">
           <a class="rule-id" href="/rules/dkr004.html" style="text-decoration:none;">DKR004</a>
           <span class="rule-pill rule-pill-warn">warning</span>
@@ -719,7 +719,7 @@
         </div>
         <h2 style="font-size:1.08rem;margin:6px 0;">Unpinned container image tag (:latest or missing tag)</h2>
         <p style="margin:6px 0;">Service image uses :latest or omits a version tag/digest, breaking deterministic deployments and increasing supply-chain exposure.</p>
-        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin an explicit immutable version tag (e.g. postgres:16.4-alpine) or @sha256 digest.</p>
+        <p style="margin:8px 0 0;font-size:0.92rem;"><strong>Remediation:</strong> Pin an explicit immutable version tag (e.g. postgres:16.16-alpine) or @sha256 digest.</p>
         <div class="rule-tags"><span class="rule-tag">CWE-829</span><span class="rule-tag">SOC 2 CC8.1</span><span class="rule-tag">ISO 27001 A.8.8</span><span class="rule-tag">ISO 27001 A.8.9</span><span class="rule-tag">DORA Art. 9(2)</span></div>
       </article>
       <article id="DKR005" class="rule-card" data-rule-card data-category="docker" data-severity="error" data-search="dkr005 host network mode enabled (network_mode: host) docker error pro network_mode: host disables docker network namespace isolation, exposing all host loopback services to the container. use an isolated user-defined bridge network and publish only required ports. cwe-668 soc 2 cc6.6 iso 27001 a.8.20 iso 27001 a.8.22 dora art. 9(3)">
