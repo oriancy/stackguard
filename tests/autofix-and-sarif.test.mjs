@@ -175,3 +175,40 @@ test("StackGuard autoFixConfig never fabricates 1.0.0 versions on uvx, pipx, bun
   const fixCompose = core.autoFixConfig("docker-compose.yml", compose);
   assert.equal(fixCompose.fixed.includes(":1.0.0"), false, "Must never fabricate :1.0.0 on unknown Docker images");
 });
+
+test("Anti-regression: zero known-CVE Docker/MCP pins in PINNED_DOCKER_IMAGES, KNOWN_MCP_PACKAGES, checker-ui.js & scanner-bundle.js", () => {
+  const forbidden = [
+    "n8nio/n8n:1.78.0",
+    "nginx:1.27.3-alpine",
+    "server-filesystem@0.6.2",
+    "postgres:16.4-alpine",
+    "qdrant/qdrant:v1.13.0",
+    "traefik:v3.2.1",
+  ];
+
+  const pinValues = Object.values(core.PINNED_DOCKER_IMAGES);
+  const mcpValues = Object.values(core.KNOWN_MCP_PACKAGES);
+  assert.equal(pinValues.length, 12, "PINNED_DOCKER_IMAGES must cover all 12 core images");
+  for (const [img, pinned] of Object.entries(core.PINNED_DOCKER_IMAGES)) {
+    assert.match(pinned, /:v?\d+\.\d+(?:\.\d+)?(?:-[a-z0-9.]+)?$/, `${img} pin must include explicit version tag: ${pinned}`);
+    assert.equal(/:latest$/i.test(pinned), false, `${img} must not pin to :latest`);
+    const out = core.autoFixConfig("docker-compose.yml", `services:\n  svc:\n    image: ${img}:latest\n`);
+    assert.ok(out.fixed.includes(`image: ${pinned}`), `autoFixConfig must pin ${img}:latest -> ${pinned}`);
+  }
+
+  assert.equal(core.KNOWN_MCP_PACKAGES["@modelcontextprotocol/server-filesystem"], "@modelcontextprotocol/server-filesystem@2.4.3");
+
+  const uiCode = fs.readFileSync(path.join(SITE_DIR, "checker-ui.js"), "utf8");
+  const bundleCode = fs.readFileSync(path.join(SITE_DIR, "scanner-bundle.js"), "utf8");
+  const haystacks = [
+    ["PINNED_DOCKER_IMAGES", pinValues.join("\n")],
+    ["KNOWN_MCP_PACKAGES", mcpValues.join("\n")],
+    ["site/checker-ui.js", uiCode],
+    ["site/scanner-bundle.js", bundleCode],
+  ];
+  for (const [label, text] of haystacks) {
+    for (const bad of forbidden) {
+      assert.equal(text.includes(bad), false, `${label} must not contain vulnerable pin ${bad}`);
+    }
+  }
+});

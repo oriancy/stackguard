@@ -61,7 +61,7 @@
         "    volumes:",
         "      - /var/run/docker.sock:/var/run/docker.sock",
         "  n8n_worker:",
-        "    image: n8nio/n8n:1.78.0",
+        "    image: n8nio/n8n:2.50.10",
         "    environment:",
         "      QUEUE_BULL_REDIS_HOST: redis"
       ].join("\n")
@@ -98,7 +98,7 @@
       content: [
         "services:",
         "  postgres:",
-        "    image: postgres:16.4-alpine",
+        "    image: postgres:16.16-alpine",
         '    user: "70:70"',
         "    read_only: true",
         "    restart: unless-stopped",
