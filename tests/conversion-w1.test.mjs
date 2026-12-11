@@ -36,7 +36,7 @@ test("StackGuard index.html includes 20s ungated demo, Trust Block Option B, and
   assert.ok(trustHtml.includes("0 Network Calls"), "trust block must state 0 Network Calls");
   assert.ok(trustHtml.includes("Polar.sh Merchant of Record"), "trust block must state Polar.sh MoR");
   assert.ok(trustHtml.includes("14-day refund"), "trust block must state 14-day refund");
-  assert.ok(trustHtml.includes("173+"), "trust block must include verified 173+ Open VSX installs");
+  assert.ok(trustHtml.includes("450+"), "trust block must include verified 450+ Open VSX installs");
   assert.ok(!trustHtml.includes("<img"), "Option B trust block must contain 0 personal photos");
 
   const sampleMatch = html.match(/<section id="sample-audit"[\s\S]*?<\/section>/);
@@ -145,4 +145,27 @@ test("StackGuard site-worker /go/* propagates validated customer_email, UTMs, ?s
     env,
   );
   assert.equal(ghResp.headers.get("Location"), "https://github.com/oriancy/stackguard");
+
+  const htmlEnv = {
+    ASSETS: {
+      fetch: async () =>
+        new Response("<!doctype html><html><body><h1>Hi</h1></body></html>", {
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+    },
+  };
+  const pageResp = await worker.fetch(new Request("https://stackguard.oriancy.com/"), htmlEnv);
+  const pageHtml = await pageResp.text();
+  assert.ok(
+    pageHtml.includes("https://static.cloudflareinsights.com/beacon.min.js"),
+    "HTML response must include explicit Cloudflare Web Analytics beacon for EU/UK parity",
+  );
+  assert.ok(
+    pageHtml.includes("4e2fe4a50f3c48669179b553328a9cf2"),
+    "HTML response must include oriancy.com RUM token",
+  );
+  assert.ok(
+    (pageResp.headers.get("Content-Security-Policy") || "").includes("https://static.cloudflareinsights.com"),
+    "CSP script-src must allow Cloudflare beacon",
+  );
 });

@@ -306,7 +306,7 @@
       "applicationCategory": "DeveloperApplication",
       "applicationSubCategory": "Security Linter",
       "operatingSystem": "Web, Windows, macOS, Linux",
-      "softwareVersion": "0.3.1",
+      "softwareVersion": "0.3.3",
       "url": "https://stackguard.oriancy.com/checker.html",
       "browserRequirements": "Modern browser with JavaScript enabled; runs 100% locally with zero network egress.",
       "description": "Free 100% client-side security checker for mcp.json and docker-compose.yml configurations. Runs StackGuard's deterministic TypeScript AST engine directly in your browser with 0 bytes uploaded and instant line-by-line remediation links.",
@@ -352,7 +352,7 @@
           "name": "Does this MCP and Docker Compose security checker upload my config to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The StackGuard v0.3.2 AST engine runs 100% inside your browser tab via scanner-bundle.js. Zero bytes of your mcp.json or docker-compose.yml ever leave your device, and no login or API key is required."
+            "text": "No. The StackGuard v0.3.3 AST engine runs 100% inside your browser tab via scanner-bundle.js. Zero bytes of your mcp.json or docker-compose.yml ever leave your device, and no login or API key is required."
           }
         },
         {
@@ -368,7 +368,7 @@
           "name": "How do I run the exact same checks in my local terminal or GitHub Actions CI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run npx @oriancy/stackguard@0.3.2 scan . locally in any repository, or add uses: oriancy/stackguard@v0.3.2 to your GitHub Actions workflow to block risky pull requests and upload SARIF 2.1.0 alerts to GitHub Code Scanning."
+            "text": "Run npx @oriancy/stackguard@0.3.3 scan . locally in any repository, or add uses: oriancy/stackguard@v0.3.3 to your GitHub Actions workflow to block risky pull requests and upload SARIF 2.1.0 alerts to GitHub Code Scanning."
           }
         },
         {
@@ -435,7 +435,7 @@
     </header>
 
     <main class="wrap">
-      <span class="kicker">v0.3.2 · 100% Client-Side AST Checker · 0 Egress · 0 Login</span>
+      <span class="kicker">v0.3.3 · 100% Client-Side AST Checker · 0 Egress · 0 Login</span>
       <h1>Interactive <code>mcp.json</code> &amp; <code>docker-compose.yml</code> Security Checker</h1>
       <p class="lead">
         Paste your Cursor / Claude Desktop <code>mcp.json</code> or production <code>docker-compose.yml</code> below to get an instant <strong>/100 security score</strong>, line-by-line findings, and direct remediation guides. Runs <strong>100% locally in your browser</strong> with <strong>0 bytes sent over the network</strong>.
@@ -708,7 +708,7 @@
               <h3>1. Local CLI (npm / npx)</h3>
               <button type="button" class="copy-btn" data-copy-target="snippet-npx">Copy</button>
             </div>
-            <pre id="snippet-npx" class="code-block">npx @oriancy/stackguard@0.3.2 scan .</pre>
+            <pre id="snippet-npx" class="code-block">npx @oriancy/stackguard@0.3.3 scan .</pre>
           </div>
 
           <div class="copy-card">
@@ -716,7 +716,7 @@
               <h3>2. GitHub Actions PR Gate (SARIF 2.1.0)</h3>
               <button type="button" class="copy-btn" data-copy-target="snippet-gha">Copy</button>
             </div>
-            <pre id="snippet-gha" class="code-block">- uses: oriancy/stackguard@v0.3.2
+            <pre id="snippet-gha" class="code-block">- uses: oriancy/stackguard@v0.3.3
   with:
     path: .
     fail-on: error
@@ -726,10 +726,29 @@
       </section>
 
       <section class="pro-band" aria-labelledby="pro-cta-heading">
-        <h2 id="pro-cta-heading">Need All 74 Rules in IDE, Multi-Repo CI &amp; Client PDF Dossiers?</h2>
-        <p>
-          <strong>StackGuard Pro</strong> is a one-time license (0 subscription, instant Polar.sh MoR VAT invoice, 14-day refund guarantee). Unlocks all 74 rules across VS Code, Cursor, Windsurf, and headless CLI, SARIF 2.1.0 PR gates, and SHA-256 sealed SOC 2 / ISO 27001 / DORA executive HTML/PDF reports. Code <code>FOUNDING</code> (-20%) is auto-applied on Pro Team ($39.20 vs $49) and Quartet Solo ($111.20 vs $139).
-        </p>
+        <h2 id="pro-cta-heading">Free Manual Check vs. StackGuard Pro (All 74 CLI/IDE Rules + Client PDF Dossiers)</h2>
+        <div class="checker-promo-strip">
+          <strong>Launch Promo · Code <span class="promo-code-chip">FOUNDING</span> = 20% OFF</strong>
+          <span>Auto-applied on Pro Team ($39.20 vs $49 · 10 seats) &amp; Quartet Solo ($111.20 vs $139) · Pro Solo flat $29 one-time · 0 subscription · 14-day refund.</span>
+        </div>
+        <div class="checker-pro-diff">
+          <div class="checker-pro-col">
+            <strong>Free (MIT · $0)</strong>
+            <ul>
+              <li>Manual single-file browser paste (0 upload)</li>
+              <li>25 critical rules in CLI &amp; IDE (Open VSX / .vsix)</li>
+              <li>No CI SARIF upload or client compliance report</li>
+            </ul>
+          </div>
+          <div class="checker-pro-col">
+            <strong>Pro ($29 Solo / $39.20 Team Founding — One-Time)</strong>
+            <ul>
+              <li><strong>All 74 rules</strong> in IDE &amp; CLI (<code>npx @oriancy/stackguard@0.3.3</code>)</li>
+              <li>Automated GitHub / GitLab <strong>CI SARIF 2.1.0</strong> PR gates</li>
+              <li><strong>Client Compliance HTML/PDF Report</strong> (SOC 2 / ISO / DORA, SHA-256) · <a href="/sample-audit-report.html">Preview sample report &rarr;</a></li>
+            </ul>
+          </div>
+        </div>
         <div class="cta-row">
           <a
             class="btn btn-primary"
@@ -737,7 +756,7 @@
             rel="noopener"
             data-cta="checker-pro-team-founding"
           >
-            Get StackGuard Pro Team — $39.20 Founding (-20%) &rarr;
+            Get Pro Team — $39.20 (Code FOUNDING -20%) &rarr;
           </a>
           <a
             class="btn btn-secondary"
@@ -745,11 +764,18 @@
             rel="noopener"
             data-cta="checker-pro-solo"
           >
-            Pro Solo — $29 (3 seats)
+            Pro Solo — $29 One-Time (3 seats)
+          </a>
+          <a
+            class="btn btn-secondary"
+            href="/sample-audit-report.html"
+            data-cta="checker-sample-report"
+          >
+            Preview Sample PDF Report
           </a>
         </div>
         <p class="pro-alt-links">
-          Also available: <a href="/go/quartet" rel="noopener" data-cta="checker-quartet-founding">Quartet (All 4 Scanners) — $111.20 Founding (-20%)</a> · One-time payment, 14-day refund.
+          Also available: <a href="/go/quartet" rel="noopener" data-cta="checker-quartet-founding">Quartet (All 4 Scanners) — $111.20 Founding (-20% · reg. $139)</a> · Instant Polar.sh MoR VAT invoice · 0 subscription · 14-day refund.
         </p>
       </section>
 
@@ -758,7 +784,7 @@
         <div class="faq-item">
           <h3>Does this MCP and Docker Compose security checker upload my config to a server?</h3>
           <p>
-            No. The StackGuard v0.3.2 AST engine runs 100% inside your browser tab via <code>scanner-bundle.js</code>. Zero bytes of your <code>mcp.json</code> or <code>docker-compose.yml</code> ever leave your device, and no login or API key is required.
+            No. The StackGuard v0.3.3 AST engine runs 100% inside your browser tab via <code>scanner-bundle.js</code>. Zero bytes of your <code>mcp.json</code> or <code>docker-compose.yml</code> ever leave your device, and no login or API key is required.
           </p>
         </div>
         <div class="faq-item">
@@ -770,7 +796,7 @@
         <div class="faq-item">
           <h3>How do I run the exact same checks in my local terminal or GitHub Actions CI?</h3>
           <p>
-            Run <code>npx @oriancy/stackguard@0.3.2 scan .</code> locally in any repository, or add <code>uses: oriancy/stackguard@v0.3.2</code> to your GitHub Actions workflow to fail risky pull requests and publish SARIF 2.1.0 alerts to GitHub Code Scanning.
+            Run <code>npx @oriancy/stackguard@0.3.3 scan .</code> locally in any repository, or add <code>uses: oriancy/stackguard@v0.3.3</code> to your GitHub Actions workflow to fail risky pull requests and publish SARIF 2.1.0 alerts to GitHub Code Scanning.
           </p>
         </div>
         <div class="faq-item">
