@@ -415,7 +415,7 @@ export const SAMPLE_PAYLOADS: Record<
         mcpServers: {
           filesystem: {
             command: "npx",
-            args: ["@modelcontextprotocol/server-filesystem@0.6.2", "${workspaceFolder}"],
+            args: ["@modelcontextprotocol/server-filesystem@2.4.2", "${workspaceFolder}"],
             env: {
               API_TOKEN: "${input:API_TOKEN}",
             },

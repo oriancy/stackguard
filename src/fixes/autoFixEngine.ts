@@ -46,12 +46,13 @@ const PINNED_DOCKER_IMAGES: Record<string, string> = {
 };
 
 const KNOWN_MCP_PACKAGES: Record<string, string> = {
-  "mcp-server-filesystem": "@modelcontextprotocol/server-filesystem@0.6.2",
-  "@modelcontextprotocol/server-filesystem": "@modelcontextprotocol/server-filesystem@0.6.2",
-  "@modelcontextprotocol/server-github": "@modelcontextprotocol/server-github@0.6.2",
+  // Verified on registry.npmjs.org 2026-12-11. Never pin server-filesystem < 0.6.4 / 2025.7.1 (CVE-2025-53109, CVE-2025-53110).
+  // `@modelcontextprotocol/server-fetch` does not exist on npm (Python `mcp-server-fetch` via uvx): intentionally not mapped.
+  "mcp-server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
+  "@modelcontextprotocol/server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
+  "@modelcontextprotocol/server-github": "@modelcontextprotocol/server-github@2025.4.8",
   "@modelcontextprotocol/server-postgres": "@modelcontextprotocol/server-postgres@0.6.2",
-  "@modelcontextprotocol/server-memory": "@modelcontextprotocol/server-memory@0.6.2",
-  "@modelcontextprotocol/server-fetch": "@modelcontextprotocol/server-fetch@0.6.2",
+  "@modelcontextprotocol/server-memory": "@modelcontextprotocol/server-memory@2.2.3",
 };
 
 const SENSITIVE_PORTS = new Set([
@@ -224,8 +225,11 @@ function autoFixMcp(content: string): { fixed: string; changes: AutoFixChange[] 
         if (isNpx && !pinnedNpx && !arg.startsWith("-") && !arg.startsWith("/") && !arg.startsWith("./") && arg.length > 0) {
           pinnedNpx = true;
           const clean = arg.trim().replace(/@(?:latest|next|canary|beta|alpha|\*)$/i, "");
-          if (!isPinnedNpmSpec(arg.trim()) || !arg.startsWith("@")) {
-            const pinned = KNOWN_MCP_PACKAGES[clean] ?? `${clean}@1.0.0`;
+          const knownPin = KNOWN_MCP_PACKAGES[clean];
+          // Never re-pin an already pinned spec (unscoped `pkg@2.3.1` used to become `pkg@2.3.1@1.0.0`).
+          if (!isPinnedNpmSpec(arg.trim()) || (knownPin !== undefined && !arg.startsWith("@"))) {
+            // Unknown package: never invent a version (`@1.0.0` may not exist); leave it flagged for a manual pin.
+            const pinned = knownPin ?? arg;
             if (pinned !== arg) {
               changes.push({ ruleId: "MCP002", description: `Pinned npx package '${arg}' -> '${pinned}' in '${name}'` });
               arg = pinned;

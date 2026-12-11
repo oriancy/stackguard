@@ -262,7 +262,7 @@ test("Zero false positives on hardened MCP config", () => {
       mcpServers: {
         filesystem: {
           command: "npx",
-          args: ["-y", "@modelcontextprotocol/server-filesystem@0.6.2", "${workspaceFolder}"],
+          args: ["-y", "@modelcontextprotocol/server-filesystem@2.4.2", "${workspaceFolder}"],
           env: {
             GITHUB_TOKEN: "${input:GITHUB_TOKEN}",
             HOST: "127.0.0.1",

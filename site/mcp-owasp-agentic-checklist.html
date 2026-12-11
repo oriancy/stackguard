@@ -95,7 +95,7 @@
           "name": "Why is running 'npx -y' inside .cursor/mcp.json dangerous?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Using 'npx -y' without an exact pinned version silently downloads and executes the latest upstream npm package with your local workstation privileges every time your editor starts. Pin exact versions (e.g. '@modelcontextprotocol/server-filesystem@0.6.2') to prevent supply-chain RCE (rules MCP002 and MCP011)."
+            "text": "Using 'npx -y' without an exact pinned version silently downloads and executes the latest upstream npm package with your local workstation privileges every time your editor starts. Pin exact versions (e.g. '@modelcontextprotocol/server-filesystem@2.4.2') to prevent supply-chain RCE (rules MCP002 and MCP011)."
           }
         },
         {
@@ -218,7 +218,7 @@
   "mcpServers": {
     "filesystem": {
       "command": "npx",
-      "args": ["@modelcontextprotocol/server-filesystem@0.6.2", "./workspace"],
+      "args": ["@modelcontextprotocol/server-filesystem@2.4.2", "./workspace"],
       "env": {
         "OPENAI_API_KEY": "${input:OPENAI_API_KEY}"
       }
