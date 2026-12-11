@@ -5,7 +5,7 @@ import { Finding, RuleCategory, Severity } from "../engine/types";
 import { RULE_CATALOG } from "../rules/catalog";
 import { looksLikeNginxConf } from "../rules/proxyRules";
 
-const DEFAULT_TOOL_VERSION = "0.3.1";
+const DEFAULT_TOOL_VERSION = "0.3.2";
 
 export interface DiffLine {
   type: "context" | "removed" | "added";

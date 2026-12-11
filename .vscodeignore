@@ -17,3 +17,9 @@ docs/**
 assets/**
 scripts/**
 .DS_Store
+.brain/**
+.agents/**
+.claude/**
+.env*
+*.token
+*.secret

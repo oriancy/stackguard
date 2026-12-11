@@ -87,13 +87,13 @@ See the full interactive print-to-PDF HTML client deliverable at **[stackguard.o
 
 ```bash
 # Audit the current workspace locally (0 bytes uploaded)
-npx @oriancy/stackguard@0.3.1 scan . --free
+npx @oriancy/stackguard@0.3.2 scan . --free
 
 # Generate a client-ready executive HTML / Print-PDF audit report in 1 command
-npx @oriancy/stackguard@0.3.1 scan . --free --html-out audit-report.html --client "Acme Corp" --agency "Your Agency"
+npx @oriancy/stackguard@0.3.2 scan . --free --html-out audit-report.html --client "Acme Corp" --agency "Your Agency"
 
 # List all 74 built-in AST rules
-npx @oriancy/stackguard@0.3.1 --list-rules
+npx @oriancy/stackguard@0.3.2 --list-rules
 ```
 
 ### Homebrew (macOS & Linux)

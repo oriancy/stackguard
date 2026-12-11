@@ -103,7 +103,7 @@
         },
         {
           "@type": "Question",
-          "name": "How fast does npx @oriancy/stackguard@0.3.1 run compared to Semgrep in CI?",
+          "name": "How fast does npx @oriancy/stackguard@0.3.2 run compared to Semgrep in CI?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "StackGuard runs locally with zero registry downloads and zero cloud login, finishing typical MCP, n8n, Docker Compose, and Caddy/Traefik repository scans in under 1 second (core AST engine under 50 ms)."
@@ -198,7 +198,7 @@
             <tr>
               <td><strong>Execution Latency</strong></td>
               <td>Rule download + multi-language AST parse (typically seconds to minutes on large repos)</td>
-              <td><strong>Sub-second CLI run</strong> (core AST scan &lt; 50 ms) via <code>npx @oriancy/stackguard@0.3.1</code></td>
+              <td><strong>Sub-second CLI run</strong> (core AST scan &lt; 50 ms) via <code>npx @oriancy/stackguard@0.3.2</code></td>
             </tr>
             <tr>
               <td><strong>Pricing Model</strong></td>
@@ -212,10 +212,10 @@
       <h2>Zero-Config CLI Audit in 1 Command</h2>
       <p>No YAML rule files to author, no account token, and no telemetry upload:</p>
       <pre class="code-block"># Run all 74 rules locally across MCP, n8n, Docker Compose, Caddy &amp; Traefik
-npx @oriancy/stackguard@0.3.1 scan . --fail-on error
+npx @oriancy/stackguard@0.3.2 scan . --fail-on error
 
 # Export SARIF 2.1.0 for GitHub Code Scanning or local CI gates
-npx @oriancy/stackguard@0.3.1 scan . --sarif stackguard.sarif --fail-on warning</pre>
+npx @oriancy/stackguard@0.3.2 scan . --sarif stackguard.sarif --fail-on warning</pre>
 
       <h2>Where Semgrep Still Wins (Honest Boundaries)</h2>
       <ul>
@@ -234,7 +234,7 @@ npx @oriancy/stackguard@0.3.1 scan . --sarif stackguard.sarif --fail-on warning<
           <p>No. StackGuard focuses strictly on MCP, n8n, Docker Compose, and Caddy/Traefik configuration security. Pair it with Semgrep when you also need multi-language application SAST.</p>
         </div>
         <div class="faq-item">
-          <h3>How fast does npx @oriancy/stackguard@0.3.1 run compared to Semgrep in CI?</h3>
+          <h3>How fast does npx @oriancy/stackguard@0.3.2 run compared to Semgrep in CI?</h3>
           <p>StackGuard runs locally with zero registry downloads and zero cloud login, finishing typical config scans in under 1 second (core AST engine under 50 ms).</p>
         </div>
       </div>

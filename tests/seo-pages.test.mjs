@@ -309,7 +309,7 @@ test("BOFU /vs/* and /guides/* pages have TechArticle + FAQPage JSON-LD, exact c
     const html = fs.readFileSync(path.join(SITE_DIR, page.rel), "utf8");
     const canonical = `https://stackguard.oriancy.com/${page.rel}`;
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}" />`), `${page.rel} canonical mismatch`);
-    assert.ok(html.includes("npx @oriancy/stackguard@0.3.1"), `${page.rel} missing npx @oriancy/stackguard@0.3.1 snippet`);
+    assert.ok(html.includes("npx @oriancy/stackguard@0.3.2"), `${page.rel} missing npx @oriancy/stackguard@0.3.2 snippet`);
     assert.ok(html.includes(POLAR_SOLO), `${page.rel} missing Polar Solo link`);
     assert.ok(html.includes(POLAR_TEAM), `${page.rel} missing Polar Team link`);
     assert.ok(html.includes('content="https://stackguard.oriancy.com/og.png"'), `${page.rel} missing og:image`);
