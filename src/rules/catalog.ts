@@ -24,7 +24,7 @@ export const RULE_CATALOG: readonly RuleDefinition[] = [
     severity: "error",
     tier: "free",
     description: "An MCP server launched via npx does not pin an exact package version (or uses @latest), exposing developer machines to silent supply-chain RCE.",
-    remediation: "Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@0.6.2).",
+    remediation: "Pin an exact verified semver version (e.g. @modelcontextprotocol/server-filesystem@2.4.2).",
     compliance: { cwe: "CWE-829", soc2: ["CC7.1", "CC8.1"], iso27001: ["A.8.8", "A.5.21"], dora: ["Art. 28"] },
     helpUri: `${DOCS_BASE}MCP002`,
   },

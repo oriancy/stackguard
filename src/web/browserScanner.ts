@@ -1,10 +1,16 @@
 import { computeHealthScore, detectTargetType } from "../engine/textUtils";
 import { Finding, RuleCategory } from "../engine/types";
 import { getRule, getRulesByCategory, RULE_CATALOG } from "../rules/catalog";
-import { auditDockerCompose } from "../rules/dockerRules";
+import { auditDockerCompose, auditDotEnv } from "../rules/dockerRules";
 import { auditMcp } from "../rules/mcpRules";
 import { auditN8n } from "../rules/n8nRules";
-import { auditProxyConfig, detectProxyFlavor } from "../rules/proxyRules";
+import { auditProxyConfig, detectProxyFlavor, looksLikeNginxConf } from "../rules/proxyRules";
+import {
+  autoFixConfig,
+  buildBrowserSarifReport,
+  computeLineDiff,
+  formatUnifiedDiff,
+} from "../fixes/autoFixEngine";
 
 export type RiskLevel = "CRITICAL" | "HIGH" | "MEDIUM" | "LOW";
 export type InputMode = "auto" | RuleCategory;
@@ -79,7 +85,13 @@ export function detectInputTarget(
   if (mode === "proxy") {
     const flavor = detectProxyFlavor("", content);
     const virtualFile =
-      flavor === "caddy" ? "Caddyfile" : flavor === "traefik-toml" ? "traefik.toml" : "traefik.yml";
+      flavor === "caddy"
+        ? "Caddyfile"
+        : flavor === "nginx"
+          ? "nginx.conf"
+          : flavor === "traefik-toml"
+            ? "traefik.toml"
+            : "traefik.yml";
     return { targetType: "proxy", virtualFile };
   }
 
@@ -135,6 +147,11 @@ export function detectInputTarget(
     return { targetType: "proxy", virtualFile: "Caddyfile" };
   }
 
+  // Nginx reverse proxy config
+  if (looksLikeNginxConf(trimmed)) {
+    return { targetType: "proxy", virtualFile: "nginx.conf" };
+  }
+
   // YAML-like content -> Docker Compose
   const yamlType = detectTargetType("docker-compose.yml", trimmed);
   if (yamlType === "docker" && (/^\s*services\s*:/m.test(trimmed) || /^\s*version\s*:/m.test(trimmed))) {
@@ -143,6 +160,18 @@ export function detectInputTarget(
 
   if (/^\s*services\s*:/m.test(trimmed) || /\b(?:image|ports|volumes|privileged|cap_add)\s*:/m.test(trimmed)) {
     return { targetType: "docker", virtualFile: "docker-compose.yml" };
+  }
+
+  // .env file detection (KEY=VALUE lines)
+  const envMeaningful = trimmed
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l.length > 0 && !l.startsWith("#"));
+  if (envMeaningful.length > 0) {
+    const envMatches = envMeaningful.filter((l) => /^(?:export\s+)?[A-Z][A-Z0-9_]{1,}\s*=/.test(l)).length;
+    if (envMatches > 0 && envMatches >= Math.ceil(envMeaningful.length * 0.6)) {
+      return { targetType: "docker", virtualFile: ".env" };
+    }
   }
 
   return { targetType: "unknown", virtualFile: "untitled" };
@@ -189,7 +218,7 @@ export function scanConfig(content: string, mode: InputMode = "auto"): BrowserSc
   } else if (targetType === "n8n") {
     rawFindings = auditN8n(virtualFile, content);
   } else if (targetType === "docker") {
-    rawFindings = auditDockerCompose(virtualFile, content);
+    rawFindings = virtualFile === ".env" ? auditDotEnv(virtualFile, content) : auditDockerCompose(virtualFile, content);
   } else if (targetType === "proxy") {
     rawFindings = auditProxyConfig(virtualFile, content);
   }
@@ -386,7 +415,7 @@ export const SAMPLE_PAYLOADS: Record<
         mcpServers: {
           filesystem: {
             command: "npx",
-            args: ["@modelcontextprotocol/server-filesystem@0.6.2", "${workspaceFolder}"],
+            args: ["@modelcontextprotocol/server-filesystem@2.4.2", "${workspaceFolder}"],
             env: {
               API_TOKEN: "${input:API_TOKEN}",
             },
@@ -546,4 +575,10 @@ export const SAMPLE_PAYLOADS: Record<
   },
 };
 
-export { RULE_CATALOG };
+export {
+  RULE_CATALOG,
+  autoFixConfig,
+  computeLineDiff,
+  formatUnifiedDiff,
+  buildBrowserSarifReport,
+};

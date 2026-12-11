@@ -1396,12 +1396,370 @@ function auditTraefikToml(filePath: string, content: string): Finding[] {
 }
 
 // ============================================================================
+// NGINX.CONF AUDITOR (reuses PRX001, PRX003-PRX008, PRX014, PRX016)
+// ============================================================================
+
+interface NginxServerBlock {
+  headerStart: number;
+  headerEnd: number;
+  bodyStart: number;
+  bodyEnd: number;
+  bodyText: string;
+}
+
+function parseNginxServerBlocks(content: string, lines: LineSpan[]): NginxServerBlock[] {
+  const blocks: NginxServerBlock[] = [];
+  let inServer = false;
+  let depth = 0;
+  let current: { headerStart: number; headerEnd: number; bodyStart: number } | null = null;
+
+  for (const ln of lines) {
+    const code = ln.code;
+    const trimmed = code.trim();
+    if (!trimmed) continue;
+
+    if (!inServer) {
+      const m = code.match(/\bserver\s*\{/);
+      if (m && typeof m.index === "number") {
+        const headerStart = ln.start + m.index;
+        const braceOffset = ln.start + m.index + m[0].length - 1;
+        inServer = true;
+        depth = 1;
+        current = {
+          headerStart,
+          headerEnd: braceOffset + 1,
+          bodyStart: braceOffset + 1,
+        };
+        // Scan remainder of line for nested/closing braces
+        for (let i = m.index + m[0].length; i < code.length; i++) {
+          if (code[i] === "{") depth++;
+          else if (code[i] === "}") {
+            depth--;
+            if (depth === 0 && current) {
+              const bodyEnd = ln.start + i;
+              blocks.push({
+                ...current,
+                bodyEnd,
+                bodyText: content.slice(current.bodyStart, bodyEnd),
+              });
+              inServer = false;
+              current = null;
+              break;
+            }
+          }
+        }
+        continue;
+      }
+    } else {
+      for (let i = 0; i < code.length; i++) {
+        if (code[i] === "{") depth++;
+        else if (code[i] === "}") {
+          depth--;
+          if (depth === 0 && current) {
+            const bodyEnd = ln.start + i;
+            blocks.push({
+              ...current,
+              bodyEnd,
+              bodyText: content.slice(current.bodyStart, bodyEnd),
+            });
+            inServer = false;
+            current = null;
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  return blocks;
+}
+
+export function looksLikeNginxConf(content: string): boolean {
+  const hasServerOrLocation = /\b(?:server|location|upstream|http)\s*(?:[^{;\n]+)?\{/.test(content);
+  const hasNginxDirective =
+    /\b(?:proxy_pass|server_name|ssl_protocols|autoindex|server_tokens|proxy_ssl_verify|stub_status|limit_req_zone|limit_req|add_header|listen\s+(?:0\.0\.0\.0:|127\.0\.0\.1:|\[::\]:)?\d+)/i.test(
+      content,
+    );
+  const hasSemicolons = /;\s*(?:#.*)?$/m.test(content);
+  return hasNginxDirective && (hasServerOrLocation || hasSemicolons);
+}
+
+function auditNginxConf(filePath: string, content: string): Finding[] {
+  const findings: Finding[] = [];
+  const lineIndex = new LineIndex(content);
+  const lines = splitLineSpans(content);
+  const serverBlocks = parseNginxServerBlocks(content, lines);
+
+  // Line-level checks across whole file
+  for (const ln of lines) {
+    const code = ln.code;
+    const trimmed = code.trim();
+    if (!trimmed) continue;
+
+    // PRX001: Exposed 0.0.0.0 admin/status/internal port or stub_status without allow 127.0.0.1 + deny all
+    const bindAllMatch = code.match(/\blisten\s+(0\.0\.0\.0:(?:8080|8081|8443|9000|9090|2019|5678|3000))\b/);
+    if (bindAllMatch && typeof bindAllMatch.index === "number") {
+      const s = ln.start + bindAllMatch.index;
+      const e = s + bindAllMatch[0].length;
+      findings.push(
+        makeFinding({
+          ruleId: "PRX001",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: `Nginx admin/internal listener '${bindAllMatch[1]}' is bound to 0.0.0.0. Restrict to 127.0.0.1.`,
+        }),
+      );
+    }
+
+    // PRX004: Upstream TLS verification disabled
+    const sslVerifyOff = code.match(/\bproxy_ssl_verify\s+off\s*;/i);
+    if (sslVerifyOff && typeof sslVerifyOff.index === "number") {
+      const s = ln.start + sslVerifyOff.index;
+      const e = s + sslVerifyOff[0].length;
+      findings.push(
+        makeFinding({
+          ruleId: "PRX004",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: "Nginx disables upstream TLS certificate verification (proxy_ssl_verify off;).",
+          quickFix: {
+            title: "Enable proxy_ssl_verify on;",
+            startOffset: s,
+            endOffset: e,
+            replacement: "proxy_ssl_verify on;",
+          },
+        }),
+      );
+    }
+
+    // PRX007: Directory listing enabled
+    const autoindexOn = code.match(/\bautoindex\s+on\s*;/i);
+    if (autoindexOn && typeof autoindexOn.index === "number") {
+      const s = ln.start + autoindexOn.index;
+      const e = s + autoindexOn[0].length;
+      findings.push(
+        makeFinding({
+          ruleId: "PRX007",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: "Nginx directory browsing is enabled (autoindex on;), exposing server files.",
+          quickFix: {
+            title: "Disable directory browsing (autoindex off;)",
+            startOffset: s,
+            endOffset: e,
+            replacement: "autoindex off;",
+          },
+        }),
+      );
+    }
+
+    // PRX008: server_tokens on or debug error_log
+    const tokensOn = code.match(/\bserver_tokens\s+on\s*;/i);
+    if (tokensOn && typeof tokensOn.index === "number") {
+      const s = ln.start + tokensOn.index;
+      const e = s + tokensOn[0].length;
+      findings.push(
+        makeFinding({
+          ruleId: "PRX008",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: "Nginx exposes exact version banner via server_tokens on;. Set server_tokens off;.",
+          quickFix: {
+            title: "Set server_tokens off;",
+            startOffset: s,
+            endOffset: e,
+            replacement: "server_tokens off;",
+          },
+        }),
+      );
+    }
+    const debugLog = code.match(/\berror_log\s+\S+\s+debug\s*;/i);
+    if (debugLog && typeof debugLog.index === "number") {
+      const s = ln.start + debugLog.index;
+      const e = s + debugLog[0].length;
+      findings.push(
+        makeFinding({
+          ruleId: "PRX008",
+          filePath,
+          lineIndex,
+          startOffset: s,
+          endOffset: e,
+          message: "Nginx debug logging is enabled in production (error_log ... debug;).",
+        }),
+      );
+    }
+
+    // PRX014: Weak SSL/TLS protocol versions
+    const sslProtoMatch = code.match(/\bssl_protocols\s+([^;]+);/i);
+    if (sslProtoMatch && typeof sslProtoMatch.index === "number") {
+      const protos = sslProtoMatch[1];
+      if (/\b(?:SSLv2|SSLv3|TLSv1(?!\.[23])|TLSv1\.0|TLSv1\.1)\b/i.test(protos)) {
+        const s = ln.start + sslProtoMatch.index;
+        const e = s + sslProtoMatch[0].length;
+        findings.push(
+          makeFinding({
+            ruleId: "PRX014",
+            filePath,
+            lineIndex,
+            startOffset: s,
+            endOffset: e,
+            message: `Nginx allows deprecated TLS/SSL protocols (${protos.trim()}). Restrict to TLSv1.2 TLSv1.3.`,
+            quickFix: {
+              title: "Enforce ssl_protocols TLSv1.2 TLSv1.3;",
+              startOffset: s,
+              endOffset: e,
+              replacement: "ssl_protocols TLSv1.2 TLSv1.3;",
+            },
+          }),
+        );
+      }
+    }
+  }
+
+  // Server-block level checks
+  const hasGlobalTokensOff = /\bserver_tokens\s+off\s*;/i.test(content);
+  const hasGlobalTokensOn = /\bserver_tokens\s+on\s*;/i.test(content);
+  const hasGlobalLimitReq = /\blimit_req\s+/i.test(content);
+
+  for (const blk of serverBlocks) {
+    const body = blk.bodyText;
+    const listensPort80 = /\blisten\s+(?:0\.0\.0\.0:|\[::\]:)?80\b(?![0-9])/i.test(body);
+    const listensTls = /\blisten\s+[^;]*\b(?:443|ssl)\b/i.test(body);
+    const hasHttpsRedirect = /\breturn\s+30[18]\s+https:\/\//i.test(body);
+    const hasProxyPass = /\bproxy_pass\b/i.test(body);
+
+    // Pure HTTP->HTTPS redirect block is clean on its own
+    const isRedirectOnlyBlock = listensPort80 && !listensTls && hasHttpsRedirect && !hasProxyPass;
+
+    // PRX003: Cleartext HTTP port 80 serving traffic without HTTPS redirect
+    if (listensPort80 && !hasHttpsRedirect) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX003",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx server block listens on cleartext port 80 without redirecting to HTTPS (return 301 https://...).",
+        }),
+      );
+    }
+
+    // PRX001: Exposed stub_status or /admin location without allow 127.0.0.1 + deny all
+    if (/\bstub_status\s+on\s*;/i.test(body) || /location\s+[^\n{]*\/(?:admin|metrics|status|internal)\b/i.test(body)) {
+      const hasLoopbackAllow = /\ballow\s+(?:127\.0\.0\.1|::1)\s*;/i.test(body);
+      const hasDenyAll = /\bdeny\s+all\s*;/i.test(body);
+      if (!hasLoopbackAllow || !hasDenyAll) {
+        findings.push(
+          makeFinding({
+            ruleId: "PRX001",
+            filePath,
+            lineIndex,
+            startOffset: blk.headerStart,
+            endOffset: blk.headerEnd,
+            message: "Nginx exposes an admin/status endpoint without 'allow 127.0.0.1; deny all;' access controls.",
+          }),
+        );
+      }
+    }
+
+    if (isRedirectOnlyBlock) continue;
+
+    // PRX005: Missing HSTS header
+    if (!/\bStrict-Transport-Security\b/i.test(body) && !/\bStrict-Transport-Security\b/i.test(content)) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX005",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx server block is missing the Strict-Transport-Security (HSTS) response header.",
+        }),
+      );
+    }
+
+    // PRX006: Missing X-Content-Type-Options or X-Frame-Options
+    const hasNoSniff = /\bX-Content-Type-Options\b/i.test(body) || /\bX-Content-Type-Options\b/i.test(content);
+    const hasFrameOpts = /\bX-Frame-Options\b/i.test(body) || /\bX-Frame-Options\b/i.test(content);
+    if (!hasNoSniff || !hasFrameOpts) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX006",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx server block is missing X-Content-Type-Options ('nosniff') and/or X-Frame-Options ('DENY') headers.",
+        }),
+      );
+    }
+
+    // PRX008: Missing server_tokens off (if not already flagged via server_tokens on)
+    if (!hasGlobalTokensOff && !hasGlobalTokensOn) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX008",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx does not disable version disclosure (add 'server_tokens off;').",
+        }),
+      );
+    }
+
+    // PRX014: TLS block missing explicit ssl_protocols
+    if (listensTls && !/\bssl_protocols\b/i.test(body) && !/\bssl_protocols\b/i.test(content)) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX014",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx HTTPS server block does not explicitly restrict ssl_protocols to TLSv1.2 TLSv1.3.",
+        }),
+      );
+    }
+
+    // PRX016: Reverse proxy without limit_req rate limiting
+    if (hasProxyPass && !/\blimit_req\s+/i.test(body) && !hasGlobalLimitReq) {
+      findings.push(
+        makeFinding({
+          ruleId: "PRX016",
+          filePath,
+          lineIndex,
+          startOffset: blk.headerStart,
+          endOffset: blk.headerEnd,
+          message: "Nginx reverse proxy server block does not configure rate limiting (limit_req).",
+        }),
+      );
+    }
+  }
+
+  return findings;
+}
+
+// ============================================================================
 // PUBLIC DISPATCHER
 // ============================================================================
 
-export function detectProxyFlavor(filePath: string, content: string): "caddy" | "traefik-yaml" | "traefik-toml" {
+export function detectProxyFlavor(
+  filePath: string,
+  content: string,
+): "caddy" | "traefik-yaml" | "traefik-toml" | "nginx" {
   const lower = filePath.toLowerCase();
   if (/caddyfile|\.caddy(?:file)?$/i.test(lower)) return "caddy";
+  if (/nginx|default\.conf$|\.nginx\.conf$/i.test(lower)) return "nginx";
   if (/\.toml$/i.test(lower)) return "traefik-toml";
   if (/\.ya?ml$/i.test(lower)) return "traefik-yaml";
 
@@ -1417,12 +1775,16 @@ export function detectProxyFlavor(filePath: string, content: string): "caddy" | 
   ) {
     return "traefik-yaml";
   }
+  if (looksLikeNginxConf(content)) {
+    return "nginx";
+  }
   return "caddy";
 }
 
 export function auditProxyConfig(filePath: string, content: string): Finding[] {
   const flavor = detectProxyFlavor(filePath, content);
   if (flavor === "caddy") return auditCaddyfile(filePath, content);
+  if (flavor === "nginx") return auditNginxConf(filePath, content);
   if (flavor === "traefik-toml") return auditTraefikToml(filePath, content);
   return auditTraefikYaml(filePath, content);
 }
