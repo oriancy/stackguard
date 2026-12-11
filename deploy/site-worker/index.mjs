@@ -22,6 +22,52 @@ const GO_REDIRECTS = {
   "/go/report": "https://stackguard.oriancy.com/sample-audit-report.html"
 };
 
+const EMAIL_RE = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+const TRACKING_VALUE_RE = /^[a-zA-Z0-9._-]{1,64}$/;
+const DISCOUNT_CODE_RE = /^[A-Za-z0-9_-]{2,32}$/;
+
+function isPolarHost(hostname) {
+  return hostname === "buy.polar.sh" || hostname === "polar.sh";
+}
+
+function normalizeCustomerEmail(raw) {
+  if (typeof raw !== "string") return null;
+  const cleaned = raw.trim().toLowerCase();
+  if (!cleaned || cleaned.length > 254 || /[\r\n\s]/.test(cleaned)) return null;
+  if (!EMAIL_RE.test(cleaned)) return null;
+  const [, domain] = cleaned.split("@");
+  if (!domain || domain.length > 253 || domain.includes("..")) return null;
+  const tld = domain.split(".").pop();
+  if (!tld || tld.length < 2 || !/^[a-z0-9-]+$/.test(tld)) return null;
+  return cleaned;
+}
+
+function buildRedirectLocation(baseLocation, incomingUrl) {
+  const targetUrl = new URL(baseLocation);
+  if (isPolarHost(targetUrl.hostname)) {
+    const customerEmail = normalizeCustomerEmail(incomingUrl.searchParams.get("customer_email"));
+    if (customerEmail && !targetUrl.searchParams.has("customer_email")) {
+      targetUrl.searchParams.set("customer_email", customerEmail);
+    }
+    const discountCode = incomingUrl.searchParams.get("discount_code") ?? "";
+    if (DISCOUNT_CODE_RE.test(discountCode) && !targetUrl.searchParams.has("discount_code")) {
+      targetUrl.searchParams.set("discount_code", discountCode.toUpperCase());
+    }
+    for (const key of TRACKING_KEYS) {
+      const val = incomingUrl.searchParams.get(key) ?? "";
+      if (TRACKING_VALUE_RE.test(val) && !targetUrl.searchParams.has(key)) {
+        targetUrl.searchParams.set(key, val);
+      }
+    }
+    const shortSource = incomingUrl.searchParams.get("s") ?? "";
+    if (TRACKING_VALUE_RE.test(shortSource) && !targetUrl.searchParams.has("utm_source")) {
+      targetUrl.searchParams.set("utm_source", shortSource);
+    }
+  }
+  return targetUrl.href;
+}
+
 function cacheControlFor(pathname) {
   if (pathname.endsWith(".html")) return "public, max-age=300, must-revalidate";
   if (/\.(?:m?js|css)$/.test(pathname)) return "public, max-age=3600, stale-while-revalidate=86400";
@@ -34,8 +80,9 @@ export default {
     const cleanPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
     if (Object.prototype.hasOwnProperty.call(GO_REDIRECTS, cleanPath)) {
       const headers = new Headers(SECURITY_HEADERS);
-      headers.set("Location", GO_REDIRECTS[cleanPath]);
+      headers.set("Location", buildRedirectLocation(GO_REDIRECTS[cleanPath], url));
       headers.set("Cache-Control", "no-store");
+      headers.set("Referrer-Policy", "no-referrer");
       return new Response(null, { status: 302, headers });
     }
     if (url.pathname === "/") url.pathname = "/index.html";

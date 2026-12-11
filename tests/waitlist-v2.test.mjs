@@ -33,4 +33,20 @@ test("waitlist.js v2 unlocks stackguard-mcp-security-checklist-2026.md via Blob 
   const payload = api.buildChecklistPayload(pack, "dev@acme.io");
   assert.equal(payload.filename, "stackguard-mcp-security-checklist-2026.md");
   assert.ok(payload.content.includes("mcp.json") && payload.content.includes("docker-compose.yml"));
+
+  const checkerPack = api.resolvePack({
+    dataset: {
+      product: "stackguard",
+      source: "stackguard-checker",
+      polarUrl: "/go/team",
+      polarSecondaryUrl: "/go/quartet",
+      polarSecondaryLabel: "Quartet (All 4 Scanners) — $111.20 Founding (-20%)",
+    },
+  });
+  assert.equal(checkerPack.polarUrl, "/go/team");
+  assert.equal(checkerPack.secondaryUrl, "/go/quartet");
+
+  const checkerHtml = fs.readFileSync(path.join(ROOT, "site", "checker.html"), "utf8");
+  assert.doesNotMatch(checkerHtml, /href="https:\/\/buy\.polar\.sh/i, "checker.html visible CTAs must route through /go/*");
+  assert.ok(checkerHtml.includes('data-polar-secondary-url="/go/quartet"'));
 });
