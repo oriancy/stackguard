@@ -112,3 +112,37 @@ test("StackGuard scanner-ui.js propagates validated ?discount_code=FOUNDING stri
     "Non-Polar links must never be rewritten",
   );
 });
+
+test("StackGuard site-worker /go/* propagates validated customer_email, UTMs, ?s=, and discount_code strictly to Polar", async () => {
+  const { default: worker } = await import("../deploy/site-worker/index.mjs");
+  const env = { ASSETS: { fetch: async () => new Response("ok") } };
+
+  const teamResp = await worker.fetch(
+    new Request("https://stackguard.oriancy.com/go/team?customer_email=CTO%2BSec%40Acme.IO&utm_source=checker_pdf&utm_campaign=audit&next=https://evil.example"),
+    env,
+  );
+  assert.equal(teamResp.status, 302);
+  assert.equal(teamResp.headers.get("Referrer-Policy"), "no-referrer");
+  const teamLoc = new URL(teamResp.headers.get("Location"));
+  assert.equal(teamLoc.hostname, "buy.polar.sh");
+  assert.equal(teamLoc.searchParams.get("discount_code"), "FOUNDING");
+  assert.equal(teamLoc.searchParams.get("customer_email"), "cto+sec@acme.io");
+  assert.equal(teamLoc.searchParams.get("utm_source"), "checker_pdf");
+  assert.equal(teamLoc.searchParams.get("utm_campaign"), "audit");
+  assert.equal(teamLoc.searchParams.has("next"), false);
+
+  const soloResp = await worker.fetch(
+    new Request("https://stackguard.oriancy.com/go/solo?s=yt-sb01&discount_code=founding&customer_email=bad-email"),
+    env,
+  );
+  const soloLoc = new URL(soloResp.headers.get("Location"));
+  assert.equal(soloLoc.searchParams.get("utm_source"), "yt-sb01");
+  assert.equal(soloLoc.searchParams.get("discount_code"), "FOUNDING");
+  assert.equal(soloLoc.searchParams.has("customer_email"), false);
+
+  const ghResp = await worker.fetch(
+    new Request("https://stackguard.oriancy.com/go/github?customer_email=cto@acme.io&utm_source=leak"),
+    env,
+  );
+  assert.equal(ghResp.headers.get("Location"), "https://github.com/oriancy/stackguard");
+});
