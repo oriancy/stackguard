@@ -111,11 +111,10 @@ stackguard scan . --free --html-out audit-report.html --client "Acme Corp" --age
 stackguard --list-rules
 ```
 
-### IDE Extension (VS Code, Cursor, Windsurf, VSCodium)
+### IDE Extension (Cursor, Windsurf, VSCodium, VS Code)
 
-- **VS Code Marketplace:** Install [`oriancy.stackguard`](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard) directly from the Extensions panel or via `code --install-extension oriancy.stackguard`.
-- **Cursor / Windsurf / VSCodium (Open VSX):** Install [`oriancy.stackguard`](https://open-vsx.org/extension/oriancy/stackguard) directly from the Extensions panel.
-- **Offline `.vsix` (GitHub Release `v0.3.1`):**
+- **Cursor / Windsurf / VSCodium (Open VSX — 400+ installs):** Install [`oriancy.stackguard`](https://open-vsx.org/extension/oriancy/stackguard) directly from the Extensions panel.
+- **VS Code / Offline `.vsix` (GitHub Release `v0.3.1`):**
   ```bash
   curl -fsSLO https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix
   code --install-extension stackguard-0.3.1.vsix
