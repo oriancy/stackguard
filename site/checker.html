@@ -166,6 +166,135 @@
       .checker-table tr:last-child td {
         border-bottom: 0;
       }
+      .autofix-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 0;
+        padding: 12px 14px;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+      }
+      .autofix-bar-meta {
+        margin-left: auto;
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+      .btn-matte-green {
+        background: var(--green);
+        color: #ffffff;
+        border: 1px solid var(--green);
+      }
+      .btn-matte-green:hover {
+        background: #17573e;
+        border-color: #17573e;
+      }
+      .autofix-diff-panel {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+        overflow: hidden;
+      }
+      .autofix-diff-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.86rem;
+      }
+      .autofix-diff-head strong {
+        color: var(--ink);
+      }
+      .autofix-diff-scroll {
+        overflow-x: auto;
+        max-height: 360px;
+        overflow-y: auto;
+        font-family: var(--mono);
+        font-size: 0.79rem;
+        line-height: 1.5;
+        background: var(--surface);
+      }
+      .diff-line {
+        display: flex;
+        gap: 10px;
+        padding: 1px 12px;
+        white-space: pre;
+        border-left: 3px solid transparent;
+      }
+      .diff-line-sign {
+        flex: 0 0 14px;
+        user-select: none;
+        font-weight: 700;
+      }
+      .diff-line-ctx {
+        color: var(--ink-muted);
+        background: var(--surface);
+      }
+      .diff-line-del {
+        color: var(--crimson);
+        background: #fbeee9;
+        border-left-color: var(--crimson);
+      }
+      .diff-line-add {
+        color: var(--green);
+        background: #eaf5ef;
+        border-left-color: var(--green);
+      }
+      .autofix-banner {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border: 1px solid var(--green);
+        border-left: 4px solid var(--green);
+        border-radius: 4px;
+        background: #eaf5ef;
+        color: var(--ink);
+        font-size: 0.88rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      @media (max-width: 600px) {
+        .autofix-bar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .autofix-bar .btn {
+          width: 100%;
+          text-align: center;
+        }
+        .autofix-bar-meta {
+          margin-left: 0;
+        }
+      }
+      @media print {
+        .site-header,
+        .site-footer,
+        .checker-sample-row,
+        .scanner-toolbar,
+        .autofix-bar,
+        #audit-pdf-export,
+        .pro-band,
+        .faq-list {
+          display: none !important;
+        }
+        body {
+          background: #ffffff;
+        }
+        .scanner-shell {
+          border: 0;
+          padding: 0;
+        }
+      }
     </style>
     <script type="application/ld+json">
 {
@@ -328,7 +457,7 @@
             data-checker-sample="vulnMcp"
             aria-pressed="true"
           >
-            Load vulnerable <code>mcp.json</code>
+            1. Vulnerable <code>mcp.json</code>
           </button>
           <button
             type="button"
@@ -336,7 +465,15 @@
             data-checker-sample="vulnDocker"
             aria-pressed="false"
           >
-            Load vulnerable <code>docker-compose.yml</code>
+            2. Vulnerable <code>docker-compose.yml</code>
+          </button>
+          <button
+            type="button"
+            class="sample-btn"
+            data-checker-sample="vulnNginx"
+            aria-pressed="false"
+          >
+            3. Vulnerable <code>nginx.conf</code>
           </button>
           <button
             type="button"
@@ -344,27 +481,28 @@
             data-checker-sample="hardened"
             aria-pressed="false"
           >
-            Load hardened config
+            Hardened baseline
           </button>
         </div>
 
-        <label class="sr-only" for="checker-input">Paste mcp.json or docker-compose.yml configuration</label>
+        <label class="sr-only" for="checker-input">Paste mcp.json, docker-compose.yml, .env, or nginx.conf configuration</label>
         <textarea
           id="checker-input"
           class="scanner-textarea"
           spellcheck="false"
           autocomplete="off"
-          aria-label="Paste mcp.json or docker-compose.yml configuration"
-          placeholder="Paste your .cursor/mcp.json, claude_desktop_config.json, or docker-compose.yml here..."
+          aria-label="Paste mcp.json, docker-compose.yml, .env, or nginx.conf configuration"
+          placeholder="Paste your .cursor/mcp.json, docker-compose.yml, .env, nginx.conf, Caddyfile, or traefik.yml here..."
         ></textarea>
 
         <div class="scanner-toolbar">
           <label class="scanner-mode-wrap" for="checker-mode">
             <span>Format:</span>
             <select id="checker-mode" class="scanner-select">
-              <option value="auto" selected>Auto-detect (mcp.json / docker-compose.yml / n8n / Proxy)</option>
+              <option value="auto" selected>Auto-detect (mcp.json / docker-compose.yml / .env / nginx.conf / Proxy)</option>
               <option value="mcp">MCP Config (mcp.json)</option>
-              <option value="docker">Docker Compose (docker-compose.yml)</option>
+              <option value="docker">Docker Compose / .env</option>
+              <option value="proxy">Reverse Proxy (nginx.conf / Caddyfile / Traefik)</option>
             </select>
           </label>
           <div class="scanner-actions">
@@ -372,6 +510,30 @@
             <button type="button" id="checker-clear" class="btn btn-secondary btn-sm">Clear</button>
           </div>
         </div>
+
+        <div class="autofix-bar" id="checker-autofix-bar" role="group" aria-label="Local Auto-Fix Diff and Export Tools">
+          <button type="button" id="checker-preview-diff" class="btn btn-secondary btn-sm">
+            Preview Auto-Fix Diff
+          </button>
+          <button type="button" id="checker-apply-fix" class="btn btn-matte-green btn-sm">
+            Apply &amp; Re-Scan (&rarr; 100/100)
+          </button>
+          <button type="button" id="checker-copy-fixed" class="btn btn-secondary btn-sm">
+            Copy Hardened Config
+          </button>
+          <button type="button" id="checker-download-sarif" class="btn btn-secondary btn-sm">
+            Download SARIF 2.1.0
+          </button>
+          <button type="button" id="checker-print-report" class="btn btn-secondary btn-sm">
+            Print Audit Report
+          </button>
+          <span id="checker-autofix-status" class="autofix-bar-meta" aria-live="polite">
+            100% local · 0 egress
+          </span>
+        </div>
+
+        <div id="checker-autofix-banner" hidden></div>
+        <div id="checker-diff-panel" class="autofix-diff-panel" hidden aria-live="polite"></div>
 
         <div id="checker-summary" class="scanner-summary" aria-live="polite"></div>
         <div id="checker-results" aria-live="polite"></div>

@@ -163,7 +163,8 @@ export function detectTargetType(filePath: string, content?: string): RuleCatego
     /^caddyfile(?:[.-][^/]+)?$/i.test(base) ||
     base.endsWith(".caddy") ||
     base.endsWith(".caddyfile") ||
-    /^traefik(?:[.-][^/]+)?\.(?:ya?ml|toml)$/i.test(base)
+    /^traefik(?:[.-][^/]+)?\.(?:ya?ml|toml)$/i.test(base) ||
+    /^nginx(?:[.-][^/]+)?\.conf$/i.test(base)
   ) {
     return "proxy";
   }

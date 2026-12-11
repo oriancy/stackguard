@@ -702,3 +702,96 @@ export function auditDockerCompose(filePath: string, content: string): Finding[]
 
   return findings;
 }
+
+/**
+ * Deterministic security auditor for .env files (reuses DKR009, DKR016, MCP006, MCP018).
+ */
+export function auditDotEnv(filePath: string, content: string): Finding[] {
+  const findings: Finding[] = [];
+  const lineIndex = new LineIndex(content);
+  const lines = content.split("\n");
+  let offset = 0;
+
+  for (const raw of lines) {
+    const lineStart = offset;
+    const lineEnd = lineStart + raw.length;
+    offset = lineEnd + 1;
+
+    const trimmed = raw.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+
+    const m = raw.match(/^\s*(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*(.*)$/);
+    if (!m) continue;
+    const key = m[1];
+    let val = m[2].trim();
+    // Strip trailing inline comment for unquoted values
+    if (!val.startsWith('"') && !val.startsWith("'")) {
+      const hashIdx = val.indexOf(" #");
+      if (hashIdx !== -1) val = val.slice(0, hashIdx).trim();
+    }
+    const unquoted = val.replace(/^["']|["']$/g, "").trim();
+    const valStart = lineStart + raw.indexOf("=") + 1;
+
+    if (
+      (key === "NODE_TLS_REJECT_UNAUTHORIZED" && unquoted === "0") ||
+      (key === "PYTHONHTTPSVERIFY" && unquoted === "0") ||
+      (key === "N8N_SECURE_COOKIE" && unquoted.toLowerCase() === "false")
+    ) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR016",
+          filePath,
+          lineIndex,
+          startOffset: valStart,
+          endOffset: lineEnd,
+          message: `.env weakens transport/cookie security with ${key}=${unquoted}.`,
+        }),
+      );
+      continue;
+    }
+
+    if (key === "LD_PRELOAD" || key === "DYLD_INSERT_LIBRARIES" || key === "LD_LIBRARY_PATH") {
+      findings.push(
+        makeFinding({
+          ruleId: "MCP018",
+          filePath,
+          lineIndex,
+          startOffset: lineStart,
+          endOffset: lineEnd,
+          message: `.env sets process-injection variable '${key}'.`,
+        }),
+      );
+      continue;
+    }
+
+    if (/^(?:HOST|BIND_ADDR|LISTEN_ADDR|SERVER_HOST|APP_HOST)$/i.test(key) && unquoted === "0.0.0.0") {
+      findings.push(
+        makeFinding({
+          ruleId: "MCP006",
+          filePath,
+          lineIndex,
+          startOffset: valStart,
+          endOffset: lineEnd,
+          message: `.env binds ${key} to 0.0.0.0 (all interfaces). Restrict to 127.0.0.1.`,
+        }),
+      );
+      continue;
+    }
+
+    const secretKind = detectHardcodedSecret(unquoted, key);
+    if (secretKind) {
+      findings.push(
+        makeFinding({
+          ruleId: "DKR009",
+          filePath,
+          lineIndex,
+          startOffset: valStart,
+          endOffset: lineEnd,
+          message: `.env hardcodes ${secretKind} in '${key}'. Replace with \${${key}} secret injection.`,
+        }),
+      );
+    }
+  }
+
+  return findings;
+}

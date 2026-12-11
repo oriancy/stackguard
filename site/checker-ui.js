@@ -66,6 +66,30 @@
         "      QUEUE_BULL_REDIS_HOST: redis"
       ].join("\n")
     },
+    vulnNginx: {
+      id: "vulnNginx",
+      label: "Load vulnerable nginx.conf",
+      mode: "proxy",
+      fileName: "nginx.conf",
+      content: [
+        "server {",
+        "  listen 0.0.0.0:80;",
+        "  server_name api.example.com;",
+        "  server_tokens on;",
+        "  autoindex on;",
+        "  ssl_protocols TLSv1 TLSv1.1;",
+        "",
+        "  location /admin {",
+        "    stub_status on;",
+        "  }",
+        "",
+        "  location / {",
+        "    proxy_pass https://backend.internal:8443;",
+        "    proxy_ssl_verify off;",
+        "  }",
+        "}"
+      ].join("\n")
+    },
     hardened: {
       id: "hardened",
       label: "Load hardened config",
@@ -223,10 +247,198 @@
     var summaryEl = document.getElementById("checker-summary");
     var resultsEl = document.getElementById("checker-results");
     var sampleBtns = document.querySelectorAll("[data-checker-sample]");
+    var previewDiffBtn = document.getElementById("checker-preview-diff");
+    var applyFixBtn = document.getElementById("checker-apply-fix");
+    var copyFixedBtn = document.getElementById("checker-copy-fixed");
+    var downloadSarifBtn = document.getElementById("checker-download-sarif");
+    var printReportBtn = document.getElementById("checker-print-report");
+    var autofixStatusEl = document.getElementById("checker-autofix-status");
+    var diffPanelEl = document.getElementById("checker-diff-panel");
+    var autofixBannerEl = document.getElementById("checker-autofix-banner");
 
     if (!api || !textarea || !summaryEl || !resultsEl) return;
 
     var debounceTimer = null;
+    var latestReport = null;
+    var latestFix = null;
+    var previousUnfixedContent = null;
+    var diffVisible = false;
+
+    function copyTextToClipboard(text, btn, defaultLabel) {
+      if (!btn) return;
+      var finish = function (label) {
+        btn.textContent = label;
+        setTimeout(function () {
+          btn.textContent = defaultLabel;
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            finish("Copied!");
+          },
+          function () {
+            finish("Copy failed");
+          }
+        );
+      } else {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          finish("Copied!");
+        } catch (_) {
+          finish("Copy failed");
+        }
+      }
+    }
+
+    function downloadLocalFile(filename, content, mimeType) {
+      var blob = new Blob([content], { type: mimeType });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }
+
+    function renderDiffPanel(report, fix) {
+      if (!diffPanelEl) return;
+      diffPanelEl.textContent = "";
+      if (!diffVisible || !fix || !fix.changed) {
+        diffPanelEl.hidden = true;
+        return;
+      }
+
+      var projected = api.scanConfig(fix.fixed, modeSelect ? modeSelect.value : "auto");
+      var head = el("div", "autofix-diff-head");
+      var titleWrap = el("div", "");
+      titleWrap.appendChild(
+        el(
+          "strong",
+          "",
+          "Auto-Fix Diff (" +
+            fix.filename +
+            ") · " +
+            report.score +
+            "/100 \u2192 " +
+            projected.score +
+            "/100 (" +
+            fix.changes.length +
+            " deterministic fixes)"
+        )
+      );
+      head.appendChild(titleWrap);
+
+      var closeBtn = el("button", "copy-btn", "Hide Diff");
+      closeBtn.setAttribute("type", "button");
+      closeBtn.addEventListener("click", function () {
+        diffVisible = false;
+        diffPanelEl.hidden = true;
+        if (previewDiffBtn) previewDiffBtn.textContent = "Preview Auto-Fix Diff";
+      });
+      head.appendChild(closeBtn);
+      diffPanelEl.appendChild(head);
+
+      var scroll = el("div", "autofix-diff-scroll");
+      var lines = fix.diffLines || [];
+      for (var i = 0; i < lines.length; i++) {
+        var dl = lines[i];
+        var cls =
+          dl.type === "added"
+            ? "diff-line diff-line-add"
+            : dl.type === "removed"
+              ? "diff-line diff-line-del"
+              : "diff-line diff-line-ctx";
+        var sign = dl.type === "added" ? "+" : dl.type === "removed" ? "-" : " ";
+        var row = el("div", cls);
+        row.appendChild(el("span", "diff-line-sign", sign));
+        row.appendChild(el("span", "", dl.text));
+        scroll.appendChild(row);
+      }
+      diffPanelEl.appendChild(scroll);
+      diffPanelEl.hidden = false;
+    }
+
+    function updateAutofixControls(report, raw) {
+      latestReport = report;
+      latestFix =
+        api.autoFixConfig && report && report.targetType !== "unknown" && raw.trim()
+          ? api.autoFixConfig(report.virtualFile, raw)
+          : null;
+
+      var canFix = !!(latestFix && latestFix.changed);
+      if (previewDiffBtn) {
+        previewDiffBtn.disabled = !canFix;
+        previewDiffBtn.textContent = diffVisible && canFix ? "Hide Auto-Fix Diff" : "Preview Auto-Fix Diff";
+      }
+      if (applyFixBtn) {
+        applyFixBtn.disabled = !canFix;
+      }
+      if (copyFixedBtn) {
+        copyFixedBtn.disabled = !raw.trim();
+      }
+      if (downloadSarifBtn) {
+        downloadSarifBtn.disabled = !report || report.targetType === "unknown" || !raw.trim();
+      }
+      if (autofixStatusEl) {
+        if (!raw.trim()) {
+          autofixStatusEl.textContent = "100% local \u00b7 0 egress";
+        } else if (canFix) {
+          autofixStatusEl.textContent =
+            latestFix.changes.length + " local auto-fixes ready \u00b7 0 bytes uploaded";
+        } else if (report && report.score === 100 && report.findings.length === 0) {
+          autofixStatusEl.textContent = "100/100 hardened \u00b7 0 bytes uploaded";
+        } else {
+          autofixStatusEl.textContent = "100% local \u00b7 0 egress";
+        }
+      }
+      renderDiffPanel(report, latestFix);
+    }
+
+    function showAppliedBanner(beforeScore, afterScore, changesCount) {
+      if (!autofixBannerEl) return;
+      autofixBannerEl.textContent = "";
+      autofixBannerEl.className = "autofix-banner";
+      autofixBannerEl.appendChild(
+        el(
+          "span",
+          "",
+          "Applied " +
+            changesCount +
+            " deterministic fixes locally: " +
+            beforeScore +
+            "/100 \u2192 " +
+            afterScore +
+            "/100 (0 bytes uploaded)."
+        )
+      );
+      if (previousUnfixedContent !== null) {
+        var undoBtn = el("button", "copy-btn", "Undo Fix");
+        undoBtn.setAttribute("type", "button");
+        undoBtn.addEventListener("click", function () {
+          if (previousUnfixedContent !== null) {
+            textarea.value = previousUnfixedContent;
+            previousUnfixedContent = null;
+            autofixBannerEl.hidden = true;
+            runAudit();
+          }
+        });
+        autofixBannerEl.appendChild(undoBtn);
+      }
+      autofixBannerEl.hidden = false;
+    }
 
     function setActiveButton(activeKey) {
       for (var i = 0; i < sampleBtns.length; i++) {
@@ -437,6 +649,62 @@
       var report = api.scanConfig(raw, mode);
       renderReport(report, raw);
       updateAuditPdfPreview(report);
+      updateAutofixControls(report, raw);
+    }
+
+    if (previewDiffBtn) {
+      previewDiffBtn.addEventListener("click", function () {
+        if (!latestFix || !latestFix.changed) return;
+        diffVisible = !diffVisible;
+        previewDiffBtn.textContent = diffVisible ? "Hide Auto-Fix Diff" : "Preview Auto-Fix Diff";
+        renderDiffPanel(latestReport, latestFix);
+      });
+    }
+
+    if (applyFixBtn) {
+      applyFixBtn.addEventListener("click", function () {
+        if (!latestFix || !latestFix.changed || !latestReport) return;
+        var beforeScore = latestReport.score;
+        var changesCount = latestFix.changes.length;
+        previousUnfixedContent = textarea.value;
+        textarea.value = latestFix.fixed;
+        diffVisible = false;
+        setActiveButton("");
+        runAudit();
+        var afterScore = latestReport ? latestReport.score : 100;
+        showAppliedBanner(beforeScore, afterScore, changesCount);
+      });
+    }
+
+    if (copyFixedBtn) {
+      copyFixedBtn.addEventListener("click", function () {
+        var textToCopy = latestFix && latestFix.changed ? latestFix.fixed : textarea.value || "";
+        if (!textToCopy.trim()) return;
+        copyTextToClipboard(textToCopy, copyFixedBtn, "Copy Hardened Config");
+      });
+    }
+
+    if (downloadSarifBtn) {
+      downloadSarifBtn.addEventListener("click", function () {
+        if (!latestReport || !api.buildBrowserSarifReport) return;
+        var sarif = api.buildBrowserSarifReport(latestReport.virtualFile, latestReport.findings || []);
+        downloadLocalFile(
+          "stackguard-report.sarif",
+          JSON.stringify(sarif, null, 2),
+          "application/sarif+json;charset=utf-8"
+        );
+        if (autofixStatusEl) {
+          autofixStatusEl.textContent = "Downloaded stackguard-report.sarif locally (0 network calls)";
+        }
+      });
+    }
+
+    if (printReportBtn) {
+      printReportBtn.addEventListener("click", function () {
+        if (typeof window !== "undefined" && typeof window.print === "function") {
+          window.print();
+        }
+      });
     }
 
     for (var s = 0; s < sampleBtns.length; s++) {
@@ -445,6 +713,9 @@
           var key = btn.getAttribute("data-checker-sample");
           var sample = CHECKER_SAMPLES[key];
           if (!sample) return;
+          previousUnfixedContent = null;
+          diffVisible = false;
+          if (autofixBannerEl) autofixBannerEl.hidden = true;
           textarea.value = sample.content;
           if (modeSelect) modeSelect.value = "auto";
           setActiveButton(key);
@@ -455,6 +726,7 @@
 
     textarea.addEventListener("input", function () {
       setActiveButton("");
+      if (autofixBannerEl) autofixBannerEl.hidden = true;
       if (debounceTimer) clearTimeout(debounceTimer);
       debounceTimer = setTimeout(runAudit, 140);
     });
@@ -470,6 +742,9 @@
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
         textarea.value = "";
+        previousUnfixedContent = null;
+        diffVisible = false;
+        if (autofixBannerEl) autofixBannerEl.hidden = true;
         setActiveButton("");
         runAudit();
         textarea.focus();

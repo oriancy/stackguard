@@ -7,6 +7,7 @@ export * from "./rules/n8nRules";
 export * from "./rules/dockerRules";
 export * from "./rules/proxyRules";
 export * from "./fixes/quickFixEngine";
+export * from "./fixes/autoFixEngine";
 export * from "./exporters/sarifExporter";
 export * from "./exporters/complianceReport";
 export * from "./exporters/htmlReport";
