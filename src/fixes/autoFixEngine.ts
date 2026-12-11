@@ -47,11 +47,10 @@ const PINNED_DOCKER_IMAGES: Record<string, string> = {
 
 const KNOWN_MCP_PACKAGES: Record<string, string> = {
   // Verified on registry.npmjs.org 2026-12-11. Never pin server-filesystem < 0.6.4 / 2025.7.1 (CVE-2025-53109, CVE-2025-53110).
-  // `@modelcontextprotocol/server-fetch` does not exist on npm (Python `mcp-server-fetch` via uvx): intentionally not mapped.
+  // `@modelcontextprotocol/server-fetch` does not exist on npm (Python `mcp-server-fetch` via uvx).
+  // `@modelcontextprotocol/server-github` and `@modelcontextprotocol/server-postgres` are archived/deprecated upstream on npm: intentionally not mapped.
   "mcp-server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
   "@modelcontextprotocol/server-filesystem": "@modelcontextprotocol/server-filesystem@2.4.2",
-  "@modelcontextprotocol/server-github": "@modelcontextprotocol/server-github@2025.4.8",
-  "@modelcontextprotocol/server-postgres": "@modelcontextprotocol/server-postgres@0.6.2",
   "@modelcontextprotocol/server-memory": "@modelcontextprotocol/server-memory@2.2.3",
 };
 
@@ -237,16 +236,15 @@ function autoFixMcp(content: string): { fixed: string; changes: AutoFixChange[] 
           }
         }
 
-        // MCP009: Pin uvx / pipx / bunx / pnpx / docker run packages
-        if ((cmd === "uvx" || cmd === "pipx") && !arg.startsWith("-") && !/==\d+\.\d+/.test(arg) && i === 0) {
-          const pinned = `${arg}==1.0.0`;
-          changes.push({ ruleId: "MCP009", description: `Pinned ${cmd} package '${arg}' -> '${pinned}'` });
-          arg = pinned;
-        } else if ((cmd === "bunx" || cmd === "pnpx") && !arg.startsWith("-") && !isPinnedNpmSpec(arg) && i === 0) {
-          const clean = arg.replace(/@(?:latest|next|canary|beta|alpha|\*)$/i, "");
-          const pinned = `${clean}@1.0.0`;
-          changes.push({ ruleId: "MCP009", description: `Pinned ${cmd} package '${arg}' -> '${pinned}'` });
-          arg = pinned;
+        // MCP009: Never fabricate `==1.0.0` (uvx/pipx) or `@1.0.0` (bunx/pnpx) versions.
+        // Only pin bunx/pnpx when an exact verified npm version exists in KNOWN_MCP_PACKAGES; otherwise leave flagged for manual pinning.
+        if ((cmd === "bunx" || cmd === "pnpx") && !arg.startsWith("-") && !isPinnedNpmSpec(arg.trim()) && i === 0) {
+          const clean = arg.trim().replace(/@(?:latest|next|canary|beta|alpha|\*)$/i, "");
+          const knownPin = KNOWN_MCP_PACKAGES[clean];
+          if (knownPin && knownPin !== arg) {
+            changes.push({ ruleId: "MCP009", description: `Pinned ${cmd} package '${arg}' -> '${knownPin}'` });
+            arg = knownPin;
+          }
         }
 
         // MCP006: Restrict 0.0.0.0 to 127.0.0.1
@@ -406,7 +404,8 @@ function pinDockerImage(imageStr: string): string {
   if (PINNED_DOCKER_IMAGES[lower]) return PINNED_DOCKER_IMAGES[lower];
   const shortName = lower.split("/").pop() ?? lower;
   if (PINNED_DOCKER_IMAGES[shortName]) return PINNED_DOCKER_IMAGES[shortName];
-  return `${baseName}:1.0.0`;
+  // Never fabricate `:1.0.0` for unknown images; leave flagged by DKR001 for manual digest/tag pinning.
+  return cleaned;
 }
 
 function fixDockerPort(rawPort: string): { changed: boolean; fixed: string } {

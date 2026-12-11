@@ -21,9 +21,9 @@
                 DATABASE_URL: "postgres://admin:demo_db_pass_2026@db.internal:5432/prod"
               }
             },
-            github_tools: {
+            memory_tools: {
               command: "npx",
-              args: ["-y", "@modelcontextprotocol/server-github"],
+              args: ["-y", "@modelcontextprotocol/server-memory"],
               env: {
                 GITHUB_TOKEN: "demo_hardcoded_github_token_4a3b2c1d"
               }

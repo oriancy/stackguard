@@ -151,3 +151,27 @@ test("StackGuard buildBrowserSarifReport produces valid SARIF 2.1.0 locally and 
     assert.ok(html.includes(id), `checker.html missing ${id}`);
   }
 });
+
+test("StackGuard autoFixConfig never fabricates 1.0.0 versions on uvx, pipx, bunx, pnpx, unknown npx, or unknown Docker images", () => {
+  const mcp = JSON.stringify(
+    {
+      mcpServers: {
+        pyFetch: { command: "uvx", args: ["mcp-server-fetch"] },
+        pipxSrv: { command: "pipx", args: ["custom-mcp-tool"] },
+        bunSrv: { command: "bunx", args: ["custom-bun-mcp@latest"] },
+        pnpmSrv: { command: "pnpx", args: ["custom-pnpm-mcp"] },
+        npxUnknown: { command: "npx", args: ["some-private-mcp@latest"] },
+      },
+    },
+    null,
+    2,
+  );
+  const fixMcp = core.autoFixConfig(".cursor/mcp.json", mcp);
+  assert.equal(fixMcp.fixed.includes("==1.0.0"), false, "Must never fabricate ==1.0.0 on uvx/pipx");
+  assert.equal(fixMcp.fixed.includes("@1.0.0"), false, "Must never fabricate @1.0.0 on bunx/pnpx/npx");
+  assert.equal(fixMcp.fixed.includes("0.6.2"), false, "Must never emit deprecated/vulnerable 0.6.2");
+
+  const compose = "services:\n  app:\n    image: ghcr.io/acme/custom-worker:latest\n";
+  const fixCompose = core.autoFixConfig("docker-compose.yml", compose);
+  assert.equal(fixCompose.fixed.includes(":1.0.0"), false, "Must never fabricate :1.0.0 on unknown Docker images");
+});
