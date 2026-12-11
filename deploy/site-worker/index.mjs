@@ -74,6 +74,22 @@ function cacheControlFor(pathname) {
   return null;
 }
 
+const CF_BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"4e2fe4a50f3c48669179b553328a9cf2"}\'></script>';
+async function withBeacon(resp, headers) {
+  if (!(headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+    return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  }
+  headers.delete("content-length");
+  if (typeof HTMLRewriter === "function") {
+    return new HTMLRewriter()
+      .on("body", { element(el) { el.append(CF_BEACON, { html: true }); } })
+      .transform(new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers }));
+  }
+  const html = await resp.text();
+  const out = html.includes("static.cloudflareinsights.com/beacon.min.js") ? html : html.replace(/<\/body>/i, `${CF_BEACON}\n</body>`);
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -93,10 +109,6 @@ export default {
     }
     const cc = cacheControlFor(url.pathname);
     if (cc) headers.set("Cache-Control", cc);
-    return new Response(resp.body, {
-      status: resp.status,
-      statusText: resp.statusText,
-      headers,
-    });
+    return withBeacon(resp, headers);
   },
 };

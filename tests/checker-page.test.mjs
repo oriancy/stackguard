@@ -63,8 +63,8 @@ test("checker.html has valid SEO metadata, WebApplication + FAQPage JSON-LD, CSP
   assert.ok(html.includes('href="/favicon.ico"'));
   assert.ok(html.includes('<script defer src="/scanner-bundle.js"></script>'));
   assert.ok(html.includes('<script defer src="/checker-ui.js"></script>'));
-  assert.ok(html.includes("npx @oriancy/stackguard@0.3.2"));
-  assert.ok(html.includes("uses: oriancy/stackguard@v0.3.2"));
+  assert.ok(html.includes("npx @oriancy/stackguard@0.3.3"));
+  assert.ok(html.includes("uses: oriancy/stackguard@v0.3.3"));
   assert.ok(html.includes(POLAR_SOLO));
   assert.ok(html.includes(POLAR_TEAM));
 
