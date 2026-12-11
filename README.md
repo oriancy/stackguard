@@ -5,14 +5,13 @@
 [![CI](https://github.com/oriancy/stackguard/actions/workflows/ci.yml/badge.svg)](https://github.com/oriancy/stackguard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![npm](https://img.shields.io/npm/v/@oriancy/stackguard?label=npm)](https://www.npmjs.com/package/@oriancy/stackguard)
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/oriancy.stackguard?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)
 [![Open VSX](https://img.shields.io/open-vsx/v/oriancy/stackguard?label=Open%20VSX)](https://open-vsx.org/extension/oriancy/stackguard)
 [![Open VSX Downloads](https://img.shields.io/open-vsx/dt/oriancy/stackguard?label=Open%20VSX%20Downloads)](https://open-vsx.org/extension/oriancy/stackguard)
 [![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-Action%20v0.3.1-2088FF?logo=githubactions&logoColor=white)](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)
 [![Rules: 74](https://img.shields.io/badge/Rules-74%20Static%20AST-0f172a.svg)](https://stackguard.oriancy.com/rules.html)
 [![Zero Telemetry](https://img.shields.io/badge/Egress-0%20bytes-brightgreen.svg)](https://stackguard.oriancy.com/#scanner)
 
-> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard)** · **[Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)** · **[npm (`@oriancy/stackguard`)](https://www.npmjs.com/package/@oriancy/stackguard)** · **[Compare Free vs. Pro Pack](https://stackguard.oriancy.com/?s=gh-sg#pricing)**
+> **[Try Free 0-Upload Browser Scanner (All 74 Rules, < 10 ms)](https://stackguard.oriancy.com/?s=gh-sg#scanner)** · **[View Sample HTML/PDF Client Report](https://stackguard.oriancy.com/sample-audit-report.html)** · **[Open VSX (Cursor / Windsurf / VSCodium)](https://open-vsx.org/extension/oriancy/stackguard)** · **[GitHub Marketplace Action](https://github.com/marketplace/actions/stackguard-security-audit-mcp-n8n-docker-proxy)** · **[npm (`@oriancy/stackguard`)](https://www.npmjs.com/package/@oriancy/stackguard)** · **[Homebrew (`oriancy/tap/stackguard`)](https://github.com/oriancy/homebrew-tap)** · **[Pro Team (-20% Founding · $39.20)](https://stackguard.oriancy.com/go/team?s=gh-sg)**
 
 Verify the zero-egress guarantee yourself: open **DevTools → Network** on [stackguard.oriancy.com](https://stackguard.oriancy.com/?s=gh-sg#scanner), paste any config or click a vulnerable preset — **0 bytes** leave your device.
 
@@ -33,8 +32,8 @@ The open-source CLI, browser scanner, and core IDE rules are MIT-licensed and fr
 | Activations (14-day offline grace, no recurring fees) | Unlimited (MIT) | 3 seats | 10 seats |
 
 - **Free browser scanner & sample deliverables:** [stackguard.oriancy.com/#scanner](https://stackguard.oriancy.com/?s=gh-sg#scanner) · [Sample HTML/PDF Report](https://stackguard.oriancy.com/sample-audit-report.html)
-- **Full tier comparison & Pro Pack licensing (`$29` Solo / `$49` Team):** [stackguard.oriancy.com/#pricing](https://stackguard.oriancy.com/?s=gh-sg#pricing)
-- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/oriancy/complyproof) + [RunnerProof](https://github.com/oriancy/runnerproof) + [LeastProof](https://github.com/oriancy/leastproof) — all 4 local CLIs & auditor packs, one-time): `$139` Solo (3 seats) / `$249` Team (15 seats) — details at [stackguard.oriancy.com/#pricing](https://stackguard.oriancy.com/?s=gh-sg#pricing).
+- **Direct 1-click Pro Pack licensing (zero subscription):** [Pro Solo — `$29`](https://stackguard.oriancy.com/go/solo?s=gh-sg) · [Pro Team — `$39.20` Founding (`-20%`, reg. `$49`)](https://stackguard.oriancy.com/go/team?s=gh-sg) · [Compare all tiers](https://stackguard.oriancy.com/?s=gh-sg#pricing)
+- **Oriancy DevSecOps Quartet Bundle** (StackGuard + [ComplyProof](https://github.com/oriancy/complyproof) + [RunnerProof](https://github.com/oriancy/runnerproof) + [LeastProof](https://github.com/oriancy/leastproof) — all 4 local CLIs & auditor packs, one-time): [Quartet Solo — `$111.20` Founding (`-20%`, reg. `$139`, 3 seats)](https://stackguard.oriancy.com/go/quartet?s=gh-sg) · [Quartet Team — `$249` (15 seats)](https://stackguard.oriancy.com/go/quartet-team?s=gh-sg).
 - **Billing terms:** One-time purchase processed via Polar.sh (Merchant of Record, VAT/Sales Tax invoice, 14-day refund policy, 14-day offline license cache).
 
 <details>
