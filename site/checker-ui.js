@@ -548,7 +548,7 @@
           el(
             "p",
             "",
-            "Lock this baseline in CI with npx @oriancy/stackguard@0.3.2 or uses: oriancy/stackguard@v0.3.1 so future PRs cannot re-introduce exposed ports, :latest tags, or hardcoded secrets."
+            "Lock this baseline in CI with npx @oriancy/stackguard@0.3.3 or uses: oriancy/stackguard@v0.3.3 so future PRs cannot re-introduce exposed ports, :latest tags, or hardcoded secrets."
           )
         );
         resultsEl.appendChild(cleanBox);
