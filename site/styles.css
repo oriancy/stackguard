@@ -460,7 +460,8 @@ footer.site-footer {
   color: var(--ink);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 7px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
   font-family: var(--sans);
   font-size: 0.85rem;
   font-weight: 600;
@@ -1595,8 +1596,14 @@ table.rules-table td.col-sev {
 }
 
 .table-scroll {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin-top: 12px;
+}
+
+.table-scroll > table.spec-table {
+  min-width: 620px;
 }
 
 .expense-email-btn {
@@ -1923,9 +1930,9 @@ table.rules-table td.col-sev {
   background: #141920;
   color: #edf2f7;
   border-radius: 4px;
-  padding: 4px 10px;
-  min-height: 30px;
-  font: 600 0.78rem/1 var(--sans);
+  padding: 8px 12px;
+  min-height: 42px;
+  font: 600 0.8rem/1 var(--sans);
   cursor: pointer;
 }
 
@@ -2512,6 +2519,34 @@ table.rules-table td.col-sev {
   .agency-roi-actions .btn {
     width: 100%;
     text-align: center;
+  }
+}
+
+/* DR-84: Zero overflow on SARIF/code previews & accessible >=44px touch targets */
+.sample-audit-shell,
+.sample-audit-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+.sample-audit-pre,
+.sample-audit-pre code {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.sample-audit-tab,
+.btn-sm {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .sample-audit-tab,
+  .demo-ctrl-btn,
+  .btn-sm {
+    min-height: 44px;
   }
 }
 

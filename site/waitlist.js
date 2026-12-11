@@ -213,8 +213,11 @@
       filename: (form && form.dataset && form.dataset.unlockFilename) || base.filename,
       polarUrl: (form && form.dataset && form.dataset.polarUrl) || base.polarUrl,
       polarLabel: (form && form.dataset && form.dataset.polarLabel) || base.polarLabel,
-      secondaryUrl: (form && form.dataset && form.dataset.polarSecondaryUrl) || base.secondaryUrl,
-      secondaryLabel: (form && form.dataset && form.dataset.polarSecondaryLabel) || base.secondaryLabel,
+      secondaryUrl:
+        (form && form.dataset && (form.dataset.polarSecondaryUrl || form.dataset.secondaryUrl)) || base.secondaryUrl,
+      secondaryLabel:
+        (form && form.dataset && (form.dataset.polarSecondaryLabel || form.dataset.secondaryLabel)) ||
+        base.secondaryLabel,
       buildMarkdown: base.buildMarkdown,
     };
   }

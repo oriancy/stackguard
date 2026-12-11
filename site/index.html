@@ -679,45 +679,57 @@
         </div>
       </section>
 
-      <section class="compare-section" aria-label="Honest Comparison with Free Tools">
-        <h2 id="compare">Honest Comparison: Free OSS Tools (mcp-scan / Trivy / Semgrep) vs. StackGuard</h2>
+      <section class="compare-section" aria-label="Honest Comparison with 2026 MCP & AI Security Tools">
+        <h2 id="compare">Honest Comparison: Snyk Agent Scan, Trail of Bits &amp; Semgrep vs. StackGuard</h2>
         <p class="lead">
-          Great free scanners already exist for single slices of your stack. Use them when you only need a raw CLI linter—use StackGuard when you want unified 4-stack IDE Quick Fixes, 0-upload browser triage, and auditor-ready SOC 2 / ISO / DORA evidence in one perpetual pack.
+          Strong open-source and enterprise security tools already exist for single slices of your stack. Use them when you need runtime proxying or enterprise SaaS governance—use StackGuard when you want unified 4-stack static AST auditing (MCP + n8n + Docker + Proxy), 0-upload browser triage, IDE Quick Fixes, and perpetual SOC 2 / ISO / DORA evidence without recurring per-seat bills.
         </p>
         <div class="table-scroll">
           <table class="spec-table">
             <thead>
               <tr>
                 <th>Capability</th>
-                <th>mcp-scan (Invariant/Snyk) &amp; mcp-shield</th>
-                <th>Trivy / Semgrep (FOSS)</th>
-                <th>StackGuard ($0 / $29 / $49)</th>
+                <th>Snyk Agent Scan (ex-Invariant <code>mcp-scan</code>)</th>
+                <th>Trail of Bits <code>mcp-context-protector</code></th>
+                <th>Semgrep Teams / Lakera / Cisco AI Defense</th>
+                <th>StackGuard ($0 / $29 / $39.20)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Unified AI-Agent + Infra Scope</td>
-                <td>MCP configs &amp; tool descriptions only</td>
-                <td>Containers / IaC / SAST (no n8n or Caddyfile/MCP rules)</td>
-                <td><strong>MCP + n8n + Docker Compose + Caddy/Traefik (74 rules)</strong></td>
+                <td>MCP servers &amp; agent skills (Python/<code>uvx</code> CLI &amp; binary)</td>
+                <td>MCP runtime proxy wrapper (TOFU pinning, ANSI filter)</td>
+                <td>Code SAST / cloud LLM runtime guardrails (no n8n or Caddyfile rules)</td>
+                <td><strong>MCP + n8n + Docker Compose + Caddy/Traefik (74 static rules)</strong></td>
               </tr>
               <tr>
                 <td>Zero-Upload Browser Triage</td>
-                <td>CLI install required</td>
-                <td>CLI install / SaaS upload</td>
-                <td><strong>Yes — 100% in-browser, 0 bytes sent</strong></td>
+                <td>CLI install required (no browser triage)</td>
+                <td>Manual per-server wrapper setup in <code>mcp.json</code></td>
+                <td>Cloud API / SaaS dashboard</td>
+                <td><strong>Yes &mdash; 100% in-browser, 0 bytes sent</strong></td>
               </tr>
               <tr>
                 <td>IDE 1-Click Quick Fixes</td>
                 <td>No native IDE Quick Fixes</td>
-                <td>Partial / separate plugins</td>
+                <td>No IDE linter / Quick Fixes</td>
+                <td>Separate IDE plugins / cloud triage</td>
                 <td><strong>Built-in VS Code, Cursor &amp; Windsurf Quick Fixes</strong></td>
               </tr>
               <tr>
-                <td>SARIF 2.1.0 + SOC 2 / ISO / DORA Pack</td>
-                <td>Raw terminal / JSON output</td>
-                <td>SARIF only (compliance reports in paid SaaS)</td>
-                <td><strong>SHA-256 sealed HTML/MD + SARIF + GitHub Action (one-time)</strong></td>
+                <td>SARIF 2.1.0 + Compliance Pack</td>
+                <td>CLI JSON output; enterprise governance via Snyk Evo</td>
+                <td>Runtime quarantine only (no SARIF / audit dossier)</td>
+                <td>Enterprise SaaS tiers only</td>
+                <td><strong>Deterministic SARIF 2.1.0 + SHA-256 SOC 2 / ISO / DORA HTML/PDF</strong></td>
+              </tr>
+              <tr>
+                <td>Pricing Model (2026)</td>
+                <td>OSS CLI / Enterprise quote (Snyk Evo)</td>
+                <td>Free OSS (Python)</td>
+                <td>Semgrep Teams ($30&ndash;$75/contributor/mo); Lakera &amp; Cisco AI Defense (custom enterprise quote)</td>
+                <td><strong>$0 MIT Core · $29 Solo / $39.20 Team one-time (0 sub)</strong></td>
               </tr>
             </tbody>
           </table>
