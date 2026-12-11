@@ -202,7 +202,8 @@ test("Site includes live Pro Output Preview (SARIF/SOC2/CI), $49 Team featured c
   assert.ok(proBlockLine > 0 && proBlockLine < 45, `README Free vs Pro Pack block must appear near top (found at line ${proBlockLine + 1})`);
   assert.ok(
     readme.includes("https://github.com/oriancy/stackguard/releases/download/v0.3.1/stackguard-0.3.1.vsix") &&
-      readme.includes("https://marketplace.visualstudio.com/items?itemName=oriancy.stackguard"),
-    "README links direct v0.3.1 .vsix Release asset and live VS Code Marketplace listing",
+      readme.includes("https://open-vsx.org/extension/oriancy/stackguard") &&
+      !readme.includes("marketplace.visualstudio.com"),
+    "README links direct v0.3.1 .vsix Release asset and live Open VSX listing without dead 404 VS Marketplace URL",
   );
 });
