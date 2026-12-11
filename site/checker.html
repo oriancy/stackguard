@@ -352,7 +352,7 @@
           "name": "Does this MCP and Docker Compose security checker upload my config to a server?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The StackGuard v0.3.1 AST engine runs 100% inside your browser tab via scanner-bundle.js. Zero bytes of your mcp.json or docker-compose.yml ever leave your device, and no login or API key is required."
+            "text": "No. The StackGuard v0.3.2 AST engine runs 100% inside your browser tab via scanner-bundle.js. Zero bytes of your mcp.json or docker-compose.yml ever leave your device, and no login or API key is required."
           }
         },
         {
@@ -368,7 +368,7 @@
           "name": "How do I run the exact same checks in my local terminal or GitHub Actions CI?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Run npx @oriancy/stackguard@0.3.2 scan . locally in any repository, or add uses: oriancy/stackguard@v0.3.1 to your GitHub Actions workflow to block risky pull requests and upload SARIF 2.1.0 alerts to GitHub Code Scanning."
+            "text": "Run npx @oriancy/stackguard@0.3.2 scan . locally in any repository, or add uses: oriancy/stackguard@v0.3.2 to your GitHub Actions workflow to block risky pull requests and upload SARIF 2.1.0 alerts to GitHub Code Scanning."
           }
         },
         {
@@ -435,7 +435,7 @@
     </header>
 
     <main class="wrap">
-      <span class="kicker">v0.3.1 · 100% Client-Side AST Checker · 0 Egress · 0 Login</span>
+      <span class="kicker">v0.3.2 · 100% Client-Side AST Checker · 0 Egress · 0 Login</span>
       <h1>Interactive <code>mcp.json</code> &amp; <code>docker-compose.yml</code> Security Checker</h1>
       <p class="lead">
         Paste your Cursor / Claude Desktop <code>mcp.json</code> or production <code>docker-compose.yml</code> below to get an instant <strong>/100 security score</strong>, line-by-line findings, and direct remediation guides. Runs <strong>100% locally in your browser</strong> with <strong>0 bytes sent over the network</strong>.
@@ -716,7 +716,7 @@
               <h3>2. GitHub Actions PR Gate (SARIF 2.1.0)</h3>
               <button type="button" class="copy-btn" data-copy-target="snippet-gha">Copy</button>
             </div>
-            <pre id="snippet-gha" class="code-block">- uses: oriancy/stackguard@v0.3.1
+            <pre id="snippet-gha" class="code-block">- uses: oriancy/stackguard@v0.3.2
   with:
     path: .
     fail-on: error
@@ -758,7 +758,7 @@
         <div class="faq-item">
           <h3>Does this MCP and Docker Compose security checker upload my config to a server?</h3>
           <p>
-            No. The StackGuard v0.3.1 AST engine runs 100% inside your browser tab via <code>scanner-bundle.js</code>. Zero bytes of your <code>mcp.json</code> or <code>docker-compose.yml</code> ever leave your device, and no login or API key is required.
+            No. The StackGuard v0.3.2 AST engine runs 100% inside your browser tab via <code>scanner-bundle.js</code>. Zero bytes of your <code>mcp.json</code> or <code>docker-compose.yml</code> ever leave your device, and no login or API key is required.
           </p>
         </div>
         <div class="faq-item">
@@ -770,7 +770,7 @@
         <div class="faq-item">
           <h3>How do I run the exact same checks in my local terminal or GitHub Actions CI?</h3>
           <p>
-            Run <code>npx @oriancy/stackguard@0.3.2 scan .</code> locally in any repository, or add <code>uses: oriancy/stackguard@v0.3.1</code> to your GitHub Actions workflow to fail risky pull requests and publish SARIF 2.1.0 alerts to GitHub Code Scanning.
+            Run <code>npx @oriancy/stackguard@0.3.2 scan .</code> locally in any repository, or add <code>uses: oriancy/stackguard@v0.3.2</code> to your GitHub Actions workflow to fail risky pull requests and publish SARIF 2.1.0 alerts to GitHub Code Scanning.
           </p>
         </div>
         <div class="faq-item">
