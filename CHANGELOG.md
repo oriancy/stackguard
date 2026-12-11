@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3 — 2026-12-11
+
+- **Auto-fix CVE & supply-chain pin hardening (`autoFixEngine.ts`):** Updated all 12 Docker image pins (`n8nio/n8n:2.50.10`, `nginx:1.30.9-alpine`, `postgres:16.16-alpine`, `redis:8.12.2-alpine`, `node:22.24.0-alpine`, `mysql:8.4.13`, `mariadb:11.4.14`, `mongo:7.0.50`, `caddy:2.11.9-alpine`, `traefik:v3.8.2`, `ollama/ollama:0.40.22`, `qdrant/qdrant:v1.20.3`) and MCP server pins (`@modelcontextprotocol/server-filesystem@2.4.3`, `@modelcontextprotocol/server-memory@2.2.3`) verified against Docker Hub, npm registry, and OSV advisories — eliminating vulnerable `n8nio/n8n:1.78.0` (CVE-2025-68613 / CVE-2026-21858) and `nginx:1.27.3-alpine` (CVE-2025-23419) defaults.
+- **Site & Conversion:** Added side-by-side Free vs Pro comparison, clear `FOUNDING` (-20%) Launch Promo banner on Team & Quartet, and explicit cookieless Cloudflare Web Analytics beacon in the site worker for EU/UK parity.
+
+## 0.3.2 — 2026-12-11
+
+- **Safe MCP/Docker auto-fix guardrails:** Prevented fabricated `@1.0.0` / `==1.0.0` version pins on unknown `uvx`, `pipx`, `bunx`, `pnpx`, `npx`, and Docker targets; dropped deprecated/nonexistent MCP package mappings.
+- **Distribution:** Published `@oriancy/stackguard@0.3.2` on npm and `oriancy.stackguard` `0.3.2` on Open VSX.
+
 ## 0.3.1 — 2026-12-08
 
 - **Secret detection accuracy (`textUtils.ts`):** Ordered Anthropic API key matching (`sk-ant-...`) ahead of OpenAI (`sk-...`) so Anthropic keys are accurately labeled `Anthropic API key` rather than `OpenAI API key`.
