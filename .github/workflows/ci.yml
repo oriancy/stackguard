@@ -62,21 +62,19 @@ jobs:
       - name: Install project dependencies & build
         run: npm ci && npm run build
 
-      - name: Install Playwright, Axe & fast-check (isolated QA bench)
+      - name: Install Playwright, Axe & fast-check (CI-only, no lockfile mutation)
         run: |
-          mkdir -p /tmp/qa-bench
-          npm --prefix /tmp/qa-bench install --no-audit --no-fund @playwright/test @axe-core/playwright fast-check
-          /tmp/qa-bench/node_modules/.bin/playwright install --with-deps chromium
+          npm install --no-save --no-audit --no-fund @playwright/test @axe-core/playwright fast-check
+          npx playwright install --with-deps chromium
 
       - name: Run Property-Based Fuzzing (fast-check 500+ runs)
-        run: NODE_PATH=/tmp/qa-bench/node_modules node --test tests/property/*.test.mjs
+        run: node --test tests/property/*.test.mjs
 
       - name: Run Real Browser Playwright E2E (CSP + Axe WCAG AA + 390px + 0-Egress)
         env:
           CI: "true"
-          NODE_PATH: /tmp/qa-bench/node_modules
           E2E_OUT_DIR: test-results/e2e
-        run: /tmp/qa-bench/node_modules/.bin/playwright test -c playwright.config.mjs
+        run: npx playwright test -c playwright.config.mjs
 
       - name: Upload E2E Machine Reports & Visual Artifacts
         if: always()
