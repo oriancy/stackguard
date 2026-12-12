@@ -78,9 +78,16 @@ test.describe("StackGuard Web Real Browser E2E (CSP + Mobile 390px + Axe + 0-Egr
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/?discount_code=FOUNDING", { waitUntil: "networkidle" });
 
-    // Landmark & semantic ARIA check
-    await expect(page.locator("header, nav").first()).toBeVisible();
-    await expect(page.locator("h1").first()).toBeVisible();
+    // Landmark & semantic ARIA snapshot check (refactor-resilient UI structure regression)
+    await expect(page.locator("header").first()).toMatchAriaSnapshot(`
+      - banner:
+        - link /StackGuard/
+        - navigation "Primary":
+          - link "Interactive Checker"
+          - link "Live Scanner"
+          - link "Pricing"
+        - link /Team \\$39\\.20/
+    `);
 
     // Verify FOUNDING discount code propagated to Polar checkout links
     const polarHrefs = await page.locator('a[href*="buy.polar.sh"]').evaluateAll((els) => els.map((e) => e.getAttribute("href")));
@@ -127,9 +134,15 @@ test.describe("StackGuard Web Real Browser E2E (CSP + Mobile 390px + Axe + 0-Egr
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/checker.html?discount_code=FOUNDING", { waitUntil: "networkidle" });
 
-    // Boots with vulnerable mcp.json automatically scanned
+    // Boots with vulnerable mcp.json automatically scanned + semantic ARIA toolbar structure
     await expect(page.locator("#checker-summary")).toContainText(/\d+\s*\/\s*100/);
     await expect(page.locator("#checker-results")).toContainText("MCP001");
+    await expect(page.locator("#checker-autofix-bar")).toMatchAriaSnapshot(`
+      - button "Preview Auto-Fix Diff"
+      - button /Apply/
+      - button "Copy Hardened Config"
+      - button /Download SARIF/
+    `);
 
     // Preview Auto-Fix Diff renders real diff panel
     await page.locator("#checker-preview-diff").click();

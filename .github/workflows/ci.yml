@@ -67,14 +67,29 @@ jobs:
           npm install --no-save --no-audit --no-fund @playwright/test @axe-core/playwright fast-check
           npx playwright install --with-deps chromium
 
+      - name: Anti-Tamper Gate (block .skip/.only additions in PR tests)
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          DIFF=$(git diff "origin/${{ github.base_ref }}...HEAD" -- tests/ || true)
+          if echo "$DIFF" | grep -E '^\+\s*(test|it|describe)\.(skip|only)\s*\(|^\+\s*(xit|xtest|xdescribe)\s*\('; then
+            echo "::error::Reward-hacking blocked: adding .skip()/.only() in tests/ is forbidden."
+            exit 1
+          fi
+
       - name: Run Property-Based Fuzzing (fast-check 500+ runs)
         run: node --test tests/property/*.test.mjs
 
-      - name: Run Real Browser Playwright E2E (CSP + Axe WCAG AA + 390px + 0-Egress)
+      - name: Run Real Browser Playwright E2E (CSP + Axe WCAG AA + 390px + ARIA + 0-Egress)
         env:
           CI: "true"
           E2E_OUT_DIR: test-results/e2e
         run: npx playwright test -c playwright.config.mjs
+
+      - name: Run Real VS Code Extension Host E2E (xvfb-run + @vscode/test-electron)
+        run: |
+          npm install --no-save --no-audit --no-fund @vscode/test-electron
+          xvfb-run -a node tests/vscode/runTest.mjs
 
       - name: Upload E2E Machine Reports & Visual Artifacts
         if: always()
