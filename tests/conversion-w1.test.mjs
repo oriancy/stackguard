@@ -156,16 +156,19 @@ test("StackGuard site-worker /go/* propagates validated customer_email, UTMs, ?s
   };
   const pageResp = await worker.fetch(new Request("https://stackguard.oriancy.com/"), htmlEnv);
   const pageHtml = await pageResp.text();
-  assert.ok(
+  assert.equal(
     pageHtml.includes("https://static.cloudflareinsights.com/beacon.min.js"),
-    "HTML response must include explicit Cloudflare Web Analytics beacon for EU/UK parity",
+    false,
+    "HTML response must NOT inject dead 404 CORS Cloudflare RUM beacon",
   );
-  assert.ok(
+  assert.equal(
     pageHtml.includes("4e2fe4a50f3c48669179b553328a9cf2"),
-    "HTML response must include oriancy.com RUM token",
+    false,
+    "HTML response must NOT expose dead RUM token",
   );
-  assert.ok(
-    (pageResp.headers.get("Content-Security-Policy") || "").includes("https://static.cloudflareinsights.com"),
-    "CSP script-src must allow Cloudflare beacon",
+  assert.equal(
+    (pageResp.headers.get("Content-Security-Policy") || "").includes("cloudflareinsights.com"),
+    false,
+    "CSP must NOT allow dead cloudflareinsights.com origin",
   );
 });
