@@ -5,7 +5,7 @@ const SECURITY_HEADERS = {
   "X-Frame-Options": "DENY",
   "Referrer-Policy": "strict-origin-when-cross-origin",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-7agNj98gaeIFadD5Bz67ZHC5taMxrQfVo6GFyIjtCww=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.polar.sh https://cloudflareinsights.com https://waitlist.oriancy.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://buy.polar.sh https://waitlist.oriancy.com"
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-7agNj98gaeIFadD5Bz67ZHC5taMxrQfVo6GFyIjtCww='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.polar.sh https://waitlist.oriancy.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://buy.polar.sh https://waitlist.oriancy.com"
 };
 
 const GO_REDIRECTS = {
@@ -75,16 +75,15 @@ function cacheControlFor(pathname) {
   return null;
 }
 
-const CF_BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token":"4e2fe4a50f3c48669179b553328a9cf2"}\'></script>';
-async function withBeacon(resp, headers) {
+// Dead third-party CF beacon removed (was returning HTTP 404 CORS errors and breaking zero-egress console cleanliness).
+// Traffic analytics are collected 100% server-side at Cloudflare Edge with zero client JS.
+async function stripDeadBeacon(resp, headers) {
   if (!(headers.get("content-type") || "").toLowerCase().includes("text/html")) {
     return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
   }
   headers.delete("content-length");
   const html = await resp.text();
-  const out = html.includes("static.cloudflareinsights.com/beacon.min.js")
-    ? html
-    : html.replace(/<\/body>/i, `${CF_BEACON}\n</body>`);
+  const out = html.replace(/<script[^>]*static\.cloudflareinsights\.com\/beacon\.min\.js[^>]*><\/script>\s*/gi, "");
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 
@@ -110,6 +109,6 @@ export default {
     if (url.pathname === "/checker.html" || url.pathname === "/checker") {
       return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
     }
-    return withBeacon(resp, headers);
+    return stripDeadBeacon(resp, headers);
   },
 };

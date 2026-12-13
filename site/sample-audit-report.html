@@ -405,7 +405,7 @@
         </div>
 
         <h2 class="report-section-title">1. Executive Risk Summary by Stack Layer</h2>
-        <div class="vs-table-wrap">
+        <div class="vs-table-wrap" tabindex="0" role="region" aria-label="Scrollable audit table">
           <table class="vs-table">
             <thead>
               <tr>
@@ -450,7 +450,7 @@
         </div>
 
         <h2 class="report-section-title">2. Compliance Control Mapping (SOC 2 · ISO 27001 · EU DORA · OWASP Agentic)</h2>
-        <div class="vs-table-wrap">
+        <div class="vs-table-wrap" tabindex="0" role="region" aria-label="Scrollable audit table">
           <table class="vs-table">
             <thead>
               <tr>
@@ -520,7 +520,7 @@
           <div class="report-diff-grid">
             <div class="report-diff-box">
               <div class="report-diff-head is-bad">Before (Vulnerable)</div>
-              <pre class="report-diff-pre">services:
+              <pre class="report-diff-pre" tabindex="0">services:
   postgres:
     image: postgres:16-alpine
     ports:
@@ -532,7 +532,7 @@
             </div>
             <div class="report-diff-box">
               <div class="report-diff-head is-good">After (Hardened Fix)</div>
-              <pre class="report-diff-pre">services:
+              <pre class="report-diff-pre" tabindex="0">services:
   postgres:
     image: postgres:16-alpine
     networks: [internal]
@@ -562,14 +562,14 @@
           <div class="report-diff-grid">
             <div class="report-diff-box">
               <div class="report-diff-head is-bad">Before (Vulnerable)</div>
-              <pre class="report-diff-pre">  n8n:
+              <pre class="report-diff-pre" tabindex="0">  n8n:
     environment:
       - DB_TYPE=postgresdb
       - N8N_HOST=n8n.acme-logistics.example</pre>
             </div>
             <div class="report-diff-box">
               <div class="report-diff-head is-good">After (Hardened Fix)</div>
-              <pre class="report-diff-pre">  n8n:
+              <pre class="report-diff-pre" tabindex="0">  n8n:
     environment:
       - DB_TYPE=postgresdb
       - N8N_HOST=n8n.acme-logistics.example
@@ -595,7 +595,7 @@
           <div class="report-diff-grid">
             <div class="report-diff-box">
               <div class="report-diff-head is-bad">Before (Vulnerable)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   "type": "n8n-nodes-base.webhook",
   "parameters": {
     "path": "customer-intake",
@@ -606,7 +606,7 @@
             </div>
             <div class="report-diff-box">
               <div class="report-diff-head is-good">After (Hardened Fix)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   "type": "n8n-nodes-base.webhook",
   "parameters": {
     "path": "customer-intake",
@@ -636,7 +636,7 @@
           <div class="report-diff-grid">
             <div class="report-diff-box">
               <div class="report-diff-head is-bad">Before (Vulnerable)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   "command": "npx",
   "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"],
   "env": { "OPENAI_API_KEY": "demo_hardcoded_key_redacted" }
@@ -644,7 +644,7 @@
             </div>
             <div class="report-diff-box">
               <div class="report-diff-head is-good">After (Hardened Fix)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   "command": "npx",
   "args": ["@modelcontextprotocol/server-filesystem@2.4.3", "./workspace"],
   "env": { "OPENAI_API_KEY": "${input:OPENAI_API_KEY}" }
@@ -671,7 +671,7 @@
           <div class="report-diff-grid">
             <div class="report-diff-box">
               <div class="report-diff-head is-bad">Before (Vulnerable)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   admin 0.0.0.0:2019
 }
 n8n.acme-logistics.example {
@@ -680,7 +680,7 @@ n8n.acme-logistics.example {
             </div>
             <div class="report-diff-box">
               <div class="report-diff-head is-good">After (Hardened Fix)</div>
-              <pre class="report-diff-pre">{
+              <pre class="report-diff-pre" tabindex="0">{
   admin off
 }
 n8n.acme-logistics.example {
@@ -694,7 +694,7 @@ n8n.acme-logistics.example {
         </section>
 
         <h2 class="report-section-title">4. Verification Commands &amp; Integrity Seal</h2>
-        <pre class="code-block"># Re-run locally after applying remediations (target: 0 blocking errors, exit code 0)
+        <pre class="code-block" tabindex="0"># Re-run locally after applying remediations (target: 0 blocking errors, exit code 0)
 stackguard scan . --fail-on error
 
 # Verify zero public listeners on Postgres (5432) and Caddy Admin (2019)
