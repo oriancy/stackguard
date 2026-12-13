@@ -6,8 +6,8 @@ import vm from "node:vm";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE_DIR = path.join(ROOT, "site");
-const POLAR_SOLO = "https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe";
-const POLAR_TEAM = "https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF";
+const POLAR_SOLO = "/go/solo";
+const POLAR_TEAM = "/go/team";
 
 function loadScannerApi() {
   const code = fs.readFileSync(path.join(SITE_DIR, "scanner-bundle.js"), "utf8");
@@ -226,8 +226,8 @@ test("site/llms.txt documents all 74 exact rules (18 MCP, 22 n8n, 18 Docker, 16 
 });
 
 test("Wave 4 remediation guide pages have TechArticle + FAQPage JSON-LD, Polar/Quartet CTAs, embedded scanners, sitemap, llms.txt & index links", () => {
-  const QUARTET_SOLO = "https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y";
-  const QUARTET_TEAM = "https://buy.polar.sh/polar_cl_hnJpkutnVnBghDVEi8mMHl9kWItLkTCf6kN440UiWh1";
+  const QUARTET_SOLO = "/go/quartet";
+  const QUARTET_TEAM = "/go/quartet-team";
   const guides = [
     {
       file: "fix-mcp-json-hardcoded-secrets.html",

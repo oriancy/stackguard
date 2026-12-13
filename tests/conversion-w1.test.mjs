@@ -23,8 +23,8 @@ test("StackGuard index.html includes 20s ungated demo, Trust Block Option B, and
   assert.ok(demoHtml.includes('id="sg-demo-replay"'), "#demo must include Replay button");
   assert.ok(demoHtml.includes('href="#scanner"'), "#demo must link to #scanner");
   assert.ok(
-    demoHtml.includes("https://buy.polar.sh/polar_cl_J6TytmtWdq3JO9G8bSFp3F1WDjXFwAsrcxGHB3FglYe"),
-    "#demo must link to Polar Pro Solo ($29)",
+    demoHtml.includes("/go/solo"),
+    "#demo must link to Polar Pro Solo ($29) via /go/solo",
   );
 
   const trustMatch = html.match(/<section class="trust-block-b"[\s\S]*?<\/section>/);
@@ -46,12 +46,12 @@ test("StackGuard index.html includes 20s ungated demo, Trust Block Option B, and
   assert.ok(sampleHtml.includes('id="sa-panel-sarif"'), "#sample-audit must include SARIF 2.1.0 panel");
   assert.ok(sampleHtml.includes('id="sa-panel-plan"'), "#sample-audit must include Executive Fix Plan panel");
   assert.ok(
-    html.includes("https://buy.polar.sh/polar_cl_ZWxJuhHR2xyzovQIGU9TqwcuymtwDGlgdkMIv14TOuF?discount_code=FOUNDING"),
-    "Team checkout must auto-propagate ?discount_code=FOUNDING",
+    html.includes("/go/team"),
+    "Team checkout must route through /go/team (which auto-propagates ?discount_code=FOUNDING)",
   );
   assert.ok(
-    html.includes("https://buy.polar.sh/polar_cl_xiP6MgTNEa7FvtiUf53Vh8FB3UvMM1QYjR0mH0VbT6Y?discount_code=FOUNDING"),
-    "Quartet Solo checkout must auto-propagate ?discount_code=FOUNDING",
+    html.includes("/go/quartet"),
+    "Quartet Solo checkout must route through /go/quartet (which auto-propagates ?discount_code=FOUNDING)",
   );
 });
 
